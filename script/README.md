@@ -39,7 +39,7 @@ The system considers **user-specific priorities**:
 | Parameter                                | Priority | User Value |
 |------------------------------------------|----------|------------|
 | price                                    | 3        | 2000 €     |
-| bedrooms                                 | 3        | 2          |
+| number_of_rooms                          | 3        | 2          |
 | parks                                    | 1        | N/A        |
 | distination_to_the_nearest_park          | 2        | 0.9 km     |
 | distination_to_the_nearest_wellness_center | 2      | 0.9 km     |
