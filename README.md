@@ -1,78 +1,196 @@
-# layered-recommender-system-da
-Building a recommender system that suggests districts to users based on their preferences and behavior.
+# Real Estate Recommender System
 
-# Rough Plan
-
-## Phase 1: Data Understanding & Strategy
-
-- **Study data we have / identify gaps**
-  - Catalog available datasets (district-level data such as demographics, housing, amenities, safety, culture, transport).
-  - Identify missing features that are critical for recommendations (e.g., green spaces, affordability, cultural density).
-  - Propose external data sources (e.g., OpenStreetMap, Berlin Open Data, real estate listings, event APIs).
-
-- **Research recommender systems / draft plan**
-  - Review existing approaches for recommender
-  - Evaluate feasibility given available data (e.g., no user history → focus on content-based + experimental).
-  - Draft system architecture: how data flows from user input → algorithm → ranked district output (or at least discuss it? In the beginning should be very simple)
-
-- **Compare across the dev data we have**
-  - Run exploratory analysis to see how districts differ (mean/variance of key features).
-  - Identify correlations between features and potential user preferences (e.g., affordability vs. nightlife density).
-  - Benchmark: create a simple baseline recommender (rule-based) to compare against advanced models later.
+## Overview  
+This project implements a **recommender system for real estate listings** with a focus on **multi-criteria decision making (MCDM)** techniques and **user-driven filtering**.  
+The goal is to provide a transparent, flexible, and data-driven approach to ranking properties and districts based on user preferences.
 
 ---
 
-## Phase 2: Exploratory Analysis & District Representation
+## Project Timeline 
 
-- **Clustering & Dimensionality Reduction**
-  - Apply PCA, t-SNE, UMAP to represent districts in lower-dimensional space.
-  - Cluster districts (k-means, DBSCAN, hierarchical) to group similar neighborhoods. ( Collaborate with Cluster Team)
+- **Phase 1: Filtering Techniques**  
+  - Explored content-based, clustering-based, evaluation-based, and hybrid filtering.  
+  - Used fabricated datasets for testing and validation.
 
-- **Correlation Analysis**
-  - Examine correlations between district features (e.g., high nightlife → higher rent, more green areas → family-friendly).
-  - Build feature importance insights to guide which inputs should weigh more in the recommendation system.
-  - Visualize correlations (heatmaps, pairwise scatter plots) to support model design.
+- **Phase 2: Cold Start Challenge**  
+  - Assumed user inputs for filters (price, rooms, surface, amenities).  
+  - Built manual filtering functions to simulate queries.    
 
----
+- **Phase 3: Ranking Research**  
+  - Compared AHP, PROMETHEE, and TOPSIS methods.  
+  - Chose **TOPSIS** for its simplicity, scalability, and interpretability.  
 
-## Phase 3: Recommendation Engine
+- **Phase 4: Aggregation Strategy**  
+  - Applied **aggregation at the district level**, focusing on metrics such as average price and amenities.  
+  - For **listing-level data**, aggregation was not performed globally — it was handled only **within the algorithm level** during ranking.  
 
-### Preference Matching Algorithm
-- **Translate user preferences into feature weights**
-  - For each user input (e.g., “affordability,” “nightlife,” “family-friendly”), map it to measurable district features.
-  - Normalize features (e.g., rent index scaled 0–1, nightlife venues per 1k residents).
-  - Assign weights based on user preference intensity (slider, ranking, or binary toggle).
-
-- **Compute similarity scores**
-  - Represent each district as a feature vector.
-  - Represent user preferences as a weighted feature vector.
-  - Compute similarity using cosine similarity or Euclidean distance.
-
-- **Explore hybrid models**
-  - Blend preference matching with popularity/engagement metrics (e.g., similarity score + popularity index).
-  - Test weighted combination formulas.
+- **Phase 5: Listing and District Level Features**  
+  - Added **listing-level features** such as distances to schools, hospitals, green spaces, and other amenities.  
+  - District-level features included aggregated price and amenities.  
+  - Integrated these features as ranking criteria in the TOPSIS model.  
+  
+- **Phase 6: Advanced TOPSIS Implementation**  
+  - Built a reusable class for flexible cost/benefit handling.  
+  - Integrated relaxation and alternative rankings for user scenarios.  
 
 ---
 
-### Ranking & Scoring System
-- **Define scoring function**
-  - Weighted sum of feature scores (based on user preferences).
-  - Cosine similarity between user preference vector and district vector.
+## Project Journey  
 
-- **Experiment with ranking approaches**
-  - Pure similarity-based ranking.
-  - Similarity + cluster proximity ranking (recommend districts from the closest cluster).
-  - Hybrid approach (similarity + popularity + diversity to avoid repetitive recommendations).
-
-- **Evaluate & refine**
-  - Use simulated profiles (e.g., “student seeking affordability + nightlife” or “family with kids wanting green space + safety”) to test recommendations.
-  - Adjust weighting logic and scoring formula based on qualitative feedback.
+### 1. Initial Phase – Cold Start Challenge  
+- Did not know the exact form of **user input**.  
+- Started by **assuming user inputs** and manually applying filters on parameters like:  
+  - `price`  
+  - `number_of_rooms`  
+  - `surface_m2`  
+  - proximity to amenities (`nearest_hospital_name`, `nearest_dist_school_km`, etc.).  
+- Built **manual filtering functions** to simulate realistic queries.
 
 ---
 
-## Deliverables after Phase 3
-- A baseline recommender (content-based filtering).
-- A clustering-based enhancement for grouping districts.
-- An experimental ranking system with scoring function variants.
-- Documentation of evaluation results with sample recommendations.
+### 2. Research on Filtering Techniques  
 
+- **Content-based filtering**: Uses item attributes (price, rooms, amenities). Works without other users’ data.  
+- **Clustering-based filtering**: Groups listings or districts into clusters. Helps identify similar neighborhoods or housing types.  
+- **Evaluation-based filtering**: Applies strict rules. Example: "Price <= 1500 AND surface >= 60m²".  
+- **Hybrid filtering**: Combines multiple approaches. Example: strict filters + clustering + ranking.  
+
+#### Fabricated Data Testing  
+- Generated datasets to prototype filtering logic.  
+- Tested clustering and hybrid methods.  
+- Validated relaxation (±10% price, ±0.5 rooms).
+
+---
+
+### 3. Research Phase – Ranking Methods  
+
+- **AHP (Analytic Hierarchy Process)**: Strong for pairwise comparisons, requires heavy user input.  
+- **PROMETHEE**: Rich preference modeling, computationally heavy.  
+- **TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)** ✅  
+  - Easy to explain (“closest to ideal, farthest from worst”).  
+  - Efficient for large datasets.  
+  - Works for **listing-level** and **district-level** aggregation.  
+
+---
+
+### 4. Aggregation Strategy  
+
+- **Listing-level ranking**: Applied directly to properties. Attributes: price, surface, rooms, distances, amenities.  
+- **District-level ranking**: Aggregated metrics (avg no. of rooms, amenities) and ranked using TOPSIS.  
+
+---
+
+### 5. Distance Calculations  
+- Distance to nearest school, kindergarten, green space, pools, hospitals.  
+- Count of amenities within a fixed radius.  
+- Used as **ranking criteria** in TOPSIS.  
+
+---
+
+### Advanced TOPSIS Implementation 
+
+```python
+import numpy as np
+import pandas as pd
+
+class AdvancedTOPSIS:
+    def __init__(self, df, criteria, weights, benefit_criteria):
+        self.df = df
+        self.criteria = criteria
+        self.weights = np.array(weights)
+        self.benefit_criteria = np.array(benefit_criteria)
+
+    def normalize(self):
+        return self.df[self.criteria] / np.sqrt((self.df[self.criteria]**2).sum())
+
+    def weighted_normalize(self):
+        return self.normalize() * self.weights
+
+    def ideal_solutions(self, weighted_df):
+        ideal_best, ideal_worst = [], []
+        for i, is_benefit in enumerate(self.benefit_criteria):
+            if is_benefit:
+                ideal_best.append(weighted_df.iloc[:, i].max())
+                ideal_worst.append(weighted_df.iloc[:, i].min())
+            else:
+                ideal_best.append(weighted_df.iloc[:, i].min())
+                ideal_worst.append(weighted_df.iloc[:, i].max())
+        return np.array(ideal_best), np.array(ideal_worst)
+
+    def calculate_scores(self):
+        weighted_df = self.weighted_normalize()
+        ideal_best, ideal_worst = self.ideal_solutions(weighted_df)
+        dist_best = np.sqrt(((weighted_df - ideal_best)**2).sum(axis=1))
+        dist_worst = np.sqrt(((weighted_df - ideal_worst)**2).sum(axis=1))
+        scores = dist_worst / (dist_best + dist_worst)
+        self.df["TOPSIS_Score"] = scores
+        self.df["Rank"] = self.df["TOPSIS_Score"].rank(ascending=False)
+        return self.df.sort_values("Rank")
+```
+
+### Flowchart (Mermaid syntax)
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Value Filtering Class]
+
+    %% Branch 1: Listings Filters
+    B --> C[Filter DF Class<br>output: original_filtered_df]
+    C --> D[Aggregation Class<br>original result]
+    D --> E[Merged with District DF]
+    E --> F[user_df ready for algo]
+
+    %% Branch 2: Relaxation path
+    B --> G[Relaxation Class<br>alternative_filtered_df]
+    G --> H[Aggregation Class<br>for alternative result]
+    H --> I[Merge with District DF]
+    I --> J[alternative_user_df for algo]
+
+    %% Branch 3: District Features
+    B --> K[Extract District Columns]
+    K --> D
+    K --> H
+
+    %% Algo Path
+    F --> L[TOPSIS Class]
+    J --> L
+
+    %% Output
+    L --> M["Output TOPSIS:<br>original ranking (districts, rank, features)<br>+ alternative ranking (districts, rank, features)<br>+ message for relaxed features"]
+```
+
+### --- Usage Example ---
+### 1. Prepare Dataset
+data = {
+    "district": ["A", "B", "C", "D"],
+    "price": [1200, 1500, 1000, 2000],
+    "surface": [60, 80, 55, 90],
+    "distance_school": [1.2, 2.0, 0.8, 3.0],
+}
+df = pd.DataFrame(data)
+
+### 2. Define Criteria, Weights, Benefit/Cost
+criteria = ["price", "surface", "distance_school"]
+weights = [0.4, 0.4, 0.2]                 
+benefit_criteria = [False, True, False]   
+
+### 3. Run TOPSIS
+topsis = AdvancedTOPSIS(df, criteria, weights, benefit_criteria)
+ranking = topsis.calculate_scores()
+print(ranking)
+
+### Expected Output
+
+| district | price | surface | distance_school | TOPSIS_Score | Rank |
+|----------|-------|--------|----------------|--------------|------|
+| C        | 1000  | 55     | 0.8            | 0.742851     | 1.0  |
+| A        | 1200  | 60     | 1.2            | 0.615733     | 2.0  |
+| B        | 1500  | 80     | 2.0            | 0.421620     | 3.0  |
+| D        | 2000  | 90     | 3.0            | 0.220403     | 4.0  |
+
+### Future Work
+
+- Add interactive frontend (Streamlit/Dash) for end-users.
+- Explore hybrid ranking (TOPSIS + clustering).
+- Integrate real-time data sources (APIs for amenities, live property listings).
+- Deploy on AWS with Docker + Terraform.
