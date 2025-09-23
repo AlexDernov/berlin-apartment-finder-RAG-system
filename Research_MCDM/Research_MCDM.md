@@ -13,7 +13,7 @@ We analyze three well-established approaches:
 3. [AHP (Analytic Hierarchy Process)](#3️⃣-ahp--analytic-hierarchy-process)
  
 
-Each method offers unique strengths, and together they provide a **robust recommender system** for district selection.
+Each method offers unique strengths and provide a **robust recommender system** for district selection.
 
 ---
 
