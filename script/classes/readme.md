@@ -110,8 +110,12 @@ Each time the pipeline is executed, it writes output files to the `pipeline_resu
 
 ## Feature Relaxation Algorithm Workflow
 
-![Relaxation Workflow Diagram](images/relaxation_diagram.png)
+### Overview
+The Feature Relaxation system provides intelligent parameter adjustment when user search criteria are too restrictive and don't return enough results. The system uses iterative complex relaxation that adjusts ALL parameters simultaneously until reaching the target number of listings.
 
+![Relaxation Workflow Diagram](imiges/Relaxation_Mermaid_Chart-2025-09-23.png)
+
+### 1. FeatureRelaxation Class Structure
 ```mermaid
 graph TD
     A["Start<br/>User input criteria"] --> B["Filter Dataset<br/>Apply original filters"]
@@ -119,16 +123,16 @@ graph TD
     C -->|Yes| D["Return Original<br/>No relaxation needed"]
     C -->|No| E["Apply Relaxation<br/>Start iterative process"]
     
-    E --> F["Initialize Parameters<br/>5% step, 40 max iterations"]
+    E --> F["Initialize Parameters<br/>5% step, max iterations calculated"]
     F --> G["Start Iteration<br/>Process ALL features together"]
     
     G --> H["Calculate Percent<br/>iteration × 5%"]
     H --> I["Apply to ALL Parameters<br/>Simultaneous relaxation"]
     
     I --> J{Check Operator<br/>For each parameter}
-    J -->|less than| K["Increase Maximum<br/>Allow higher values"]
-    J -->|greater than| L["Decrease Minimum<br/>Allow lower values"]
-    J -->|equals| M["Create Range<br/>Expand around value"]
+    J -->|"<= or <"| K["Increase Maximum<br/>Allow higher values"]
+    J -->|">= or &gt;"| L["Decrease Minimum<br/>Allow lower values"]
+    J -->|"=="| M["Create Range<br/>Expand around value"]
     
     K --> N["Filter with New Values<br/>Test ALL relaxed params"]
     L --> N
@@ -136,7 +140,7 @@ graph TD
     
     N --> O{Target Reached?<br/>Count >= 20 listings}
     O -->|Yes| P["Success<br/>Generate summary"]
-    O -->|No| Q{Max Iterations?<br/>Reached 40 tries}
+    O -->|No| Q{Max Iterations?<br/>Reached limit}
     
     Q -->|No| R["Next Iteration<br/>Relax ALL features more"]
     Q -->|Yes| S["Best Effort<br/>Return what found"]
@@ -146,10 +150,19 @@ graph TD
     S --> T
     
     T --> U["End<br/>Relaxed criteria delivered"]
+    
+    style A fill:#e8f5e8
+    style D fill:#e8f5e8
+    style P fill:#e8f5e8
+    style U fill:#e8f5e8
+    style S fill:#ffe8e8
+    style C fill:#fff3e0
+    style O fill:#fff3e0
+    style Q fill:#fff3e0
 ```
 
 
-## Key Features:
+### Key Features:
 
 ### **Main Workflow:**
 - **Initial Check**: Filter dataset with original user criteria
@@ -159,7 +172,7 @@ graph TD
 ### **Iterative Complex Relaxation:**
 - **5% Steps**: Gradually relax all parameters by 5% per iteration
 - **Simultaneous Processing**: All parameters relaxed together (not individually)
-- **Maximum 40 Iterations**: Up to 200% total relaxation
+- **Maximum 200 Iterations**: Up to 1000% total relaxation (configurable)
 - **Operator-Aware**: Different relaxation logic based on operators
 
 ### **Parameter Relaxation Logic:**
@@ -168,7 +181,7 @@ graph TD
 - **==**: Create expanding range around exact values
 
 ### **Success Criteria:**
-- **Target Reached**: Stop when listing count ≥ target_threshold
+- **Target Reached**: Stop when listing count ≥ target_threshold (default 20)
 - **Automatic Summary**: Generate description of all applied changes
 - **Fallback**: Return best effort if max iterations reached
 
@@ -178,14 +191,15 @@ graph TD
 - **Predictable Results**: Guaranteed to find sufficient listings (if possible)
 - **User-Friendly**: Clear explanations of what was changed and why
 
-
-## How Relaxation Works:
+### How Relaxation Works:
 
 ### **Input Example:**
-```
-price_euro <= 400
-number_of_rooms >= 3
-surface_m2 >= 50
+```python
+user_criteria = [
+    {"parameter": "price_euro", "value": 400, "operator": "<="},
+    {"parameter": "number_of_rooms", "value": 3, "operator": ">="},
+    {"parameter": "surface_m2", "value": 50, "operator": ">="}
+]
 ```
 
 ### **Relaxation Steps:**
@@ -197,6 +211,146 @@ surface_m2 >= 50
 - All parameters adjusted **simultaneously**
 - **No funnel effect** (multiple constraints don't block each other)
 - **Balanced compromise** between all user preferences
+
+### Main Public Methods:
+
+### 1. Primary Interface - get_relaxed_search()
+```python
+from relaxation import FeatureRelaxation
+
+# Initialize relaxer
+relaxer = FeatureRelaxation(
+    dataset=listings_df,
+    target_threshold=20,
+    max_relaxation=1000
+)
+
+# Apply relaxation
+filtered_df, relaxed_input, summary = relaxer.get_relaxed_search(user_criteria)
+```
+
+### 2. Enhanced Version - get_relaxed_search_with_smart_factor()
+```python
+# Auto-calculates optimal max_relaxation based on data
+filtered_df, relaxed_input, summary = relaxer.get_relaxed_search_with_smart_factor(user_criteria)
+```
+
+### 3. Smart Parameter Calculation
+```python
+# Calculate optimal relaxation limits
+smart_max = relaxer.calculate_smart_max_relaxation(user_criteria, safety_margin=2.0)
+relaxer.max_relaxation = smart_max
+```
+
+### 💡 Why Two Relaxation Methods?
+
+Both methods work, but they serve different purposes and use different optimization strategies:
+
+### **Method Comparison:**
+
+#### 1️⃣ **get_relaxed_search()** - Simple Method
+- **Uses fixed parameters** that you specified when creating the object
+- **max_relaxation** = exactly what you set (e.g., 500% or 1000%)
+- **Predictable** - always same behavior
+- **Fast** - doesn't spend time analyzing data
+- **Direct control** - you decide the limits
+
+#### 2️⃣ **get_relaxed_search_with_smart_factor()** - Smart Method  
+- **Analyzes your data** before relaxation
+- **Automatically calculates** optimal max_relaxation
+- **Adaptive** - adjusts to query complexity
+- **Intelligent** - considers data statistics
+- **Auto-optimization** - finds best limits for you
+
+### **When to use which:**
+
+#### **Simple method is good when:**
+- You **know your data** and understand what limits are needed
+- Need **stability** - same behavior always
+- **Speed is more important** than precision
+- Working with **similar queries** repeatedly
+- **Testing and debugging** - want consistent results
+
+#### **Smart method is better when:**
+- **Different types of queries** - from simple to very complex
+- **Unknown data** - don't know what to expect
+- **Maximum efficiency** is more important than speed
+- **Users with varying preferences**
+- **Production systems** - want automatic optimization
+
+### **Real Example Comparison:**
+
+```python
+# Test with restrictive criteria (price ≤ 200€)
+restrictive_criteria = [
+    {"parameter": "price_euro", "value": 200, "operator": "<="},
+    {"parameter": "number_of_rooms", "value": 3, "operator": ">="},
+    {"parameter": "surface_m2", "value": 50, "operator": ">="}
+]
+
+# Simple method
+relaxer = FeatureRelaxation(max_relaxation=500)
+result1 = relaxer.get_relaxed_search(restrictive_criteria)
+# Uses fixed 500% limit
+
+# Smart method  
+result2 = relaxer.get_relaxed_search_with_smart_factor(restrictive_criteria)
+# Analyzes data → calculates 730% limit automatically
+```
+
+### **Key Difference:**
+- **Simple method**: Uses your fixed `max_relaxation=500%`
+- **Smart method**: Auto-calculated `max_relaxation=730%` based on data analysis
+
+### **Result:**
+Both found **20 listings** at **150% relaxation**, but smart method had **higher ceiling** (730% vs 500%) for more complex cases.
+
+### **💡 Recommendation:**
+- **For production pipeline**: Use **smart method** - it adapts automatically
+- **For experiments/research**: Use **simple method** - gives more control
+- **For unknown data**: Use **smart method** - optimizes based on actual data distribution
+
+**The smart method is like "autopilot" that automatically finds optimal settings!** 🚀
+
+## Configuration Options:
+
+### **Basic Parameters:**
+```python
+FeatureRelaxation(
+    dataset=df,
+    target_threshold=20,      # Minimum results required
+    relaxation_step=5,        # Percentage step per iteration
+    max_relaxation=1000       # Maximum total relaxation (1000% = 10x)
+)
+```
+
+### **Smart Calculation:**
+- **Automatic Analysis**: Examines data distribution for each parameter
+- **Safety Margins**: Applies 2-4x buffer for complex queries
+- **Dynamic Range**: 300% - 2000% based on constraint difficulty
+
+### Example Scenarios:
+
+### **Scenario 1: Moderate Relaxation**
+```
+Original: price ≤ 600€, rooms ≥ 3, surface ≥ 50m²
+Result: 35% relaxation → price ≤ 810€, rooms ≥ 2, surface ≥ 32m²
+Found: 34 listings
+```
+
+### **Scenario 2: Aggressive Relaxation**
+```
+Original: price ≤ 200€, rooms ≥ 3, surface ≥ 50m²
+Result: 150% relaxation → price ≤ 500€, rooms ≥ 0, surface ≥ 0m²
+Found: 20 listings
+```
+
+### **Scenario 3: Smart Factor**
+```python
+# Automatically calculates needed relaxation
+smart_relaxer = relaxer.get_relaxed_search_with_smart_factor(criteria)
+# Uses data statistics to optimize parameters
+```
 
 
 ***
