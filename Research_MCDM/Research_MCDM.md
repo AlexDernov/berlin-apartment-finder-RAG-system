@@ -1,5 +1,5 @@
 
-# 🏙️ Berlin District Recommender Project — Research on Multi-Criteria Decision Making (MCDM) Methods
+# 🏙️ Berlin District Recommender System — Research on Multi-Criteria Decision Making (MCDM) Methods
 
 ## 📌 Overview
 
