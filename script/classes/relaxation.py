@@ -2,8 +2,13 @@ import pandas as pd
 import os
 from pprint import pprint
 
+# ===================================================================
+# THE FINAL, COMPLETE FeatureRelaxation CLASS
+# ===================================================================
+
+
 class FeatureRelaxation:
-    def __init__(self, dataset, target_threshold=20, relaxation_step=5, max_relaxation=500):
+    def __init__(self, dataset, target_threshold=20, relaxation_step=5, max_relaxation=1000):
         if not isinstance(dataset, pd.DataFrame):
             raise TypeError("Dataset must be a pandas DataFrame.")
         self.dataset = dataset
@@ -102,7 +107,7 @@ class FeatureRelaxation:
 
         # Convert to percentage with safety margin
         relaxation_percentage = (max_factor_needed - 1.0) * 100 * safety_margin
-        relaxation_percentage = max(200, min(relaxation_percentage, 2000))  # Between 200% and 2000%
+        relaxation_percentage = max(300, min(relaxation_percentage, 2000))  # Between 300% and 2000%
 
         smart_max_relaxation = int(relaxation_percentage)
         print(f"  🎯 Smart max_relaxation calculated: {smart_max_relaxation}% (factor: {max_factor_needed:.2f}x, safety: {safety_margin:.1f}x)")
@@ -145,39 +150,28 @@ class FeatureRelaxation:
 
         return result
 
-    def get_relaxed_search(self, user_input):
-        detailed_result = self._process_features(user_input)
-        processed_features = detailed_result['processed_features']
+    def get_relaxed_search_complex(self, user_input):
+        """
+        Alternative method with complex relaxation.
+        Used as a replacement for the main method when handling problems with multiple filters.
+        """
 
-        alternative_user_input, change_descriptions, full_reasons = [], [], []
-
-        for feature in processed_features:
-            new_param = {'priority': feature['priority'], 'parameter': feature['parameter'], 'operator': feature['operator'], 'value': feature['alternative_value']}
-            alternative_user_input.append(new_param)
-
-            if feature.get('relaxation_applied') and feature['relaxation_applied'] != 0:
-                full_reasons.append(feature.get('relaxation_reason', ''))
-                original_value, new_value = feature['value'], feature['alternative_value']
-
-                if isinstance(new_value, (int, float)): new_value = round(new_value, 2)
-                elif isinstance(new_value, dict): new_value = f"between {round(new_value['min'], 2)} and {round(new_value['max'], 2)}"
-                description = f"parameter '{feature['parameter']}' (originally '{original_value}') was changed to '{new_value}'"
-                change_descriptions.append(description)
-
-        if not change_descriptions:
+        # Check number of results at the start
+        initial_df = self._filter_dataframe(user_input)
+        initial_count = len(initial_df)
+        
+        print(f"🔍 Check on start: {initial_count} there are no listings")
+        
+        if initial_count >= self.target_threshold:
+            print(f"✅ Enough results ({initial_count} >= {self.target_threshold}), no need in relaxation")
+            # Standard answer
             summary = "Your search query did not require changes and was executed as is."
-        else:
-            changes_string = ", ".join(change_descriptions)
-            base_summary = f"{changes_string.capitalize()} in order to provide relevant results based on the available data."
-            # Check anchoring first - it should take precedence over safety net when both are present
-            if any("Anchoring" in reason for reason in full_reasons):
-                summary = f"Your initial query was outside the range of available data. {base_summary}"
-            elif any("activated Safety Net" in reason for reason in full_reasons):
-                summary = f"A relevant result could not be found with gradual relaxation. {base_summary}"
-            else: summary = base_summary
-
-        alternative_filtered_df = self._filter_dataframe(alternative_user_input)
-        return alternative_filtered_df, alternative_user_input, summary
+            return initial_df, user_input, summary
+        
+        # Применяем итеративную комплексную релаксацию
+        # Apply negativ complex relaxation
+        print(f"⚠️ Not enough results ({initial_count} < {self.target_threshold})")
+        return self._apply_iterative_complex_relaxation(user_input)
 
     def _filter_dataframe(self, filters):
         df = self.dataset.copy()
@@ -194,6 +188,10 @@ class FeatureRelaxation:
             elif operator == '==': mask = df[parameter] == value
             df = df[mask]
         return df
+
+    # ===================================================================
+    # COST-BENEFIT ANALYSIS METHODS (Legacy - kept for compatibility)
+    # ===================================================================
 
     def _process_features(self, user_input):
         temp_batch_results = []
@@ -423,192 +421,296 @@ class FeatureRelaxation:
         is_problematic = percentile < 20 or percentile > 80
         return {'percentile': percentile, 'is_problematic': is_problematic, 'min_value': min(numeric_values), 'max_value': max(numeric_values), 'median_value': numeric_values[len(numeric_values) // 2], 'percentile_20': numeric_values[int(len(numeric_values) * 0.2)], 'percentile_80': numeric_values[int(len(numeric_values) * 0.8)], 'reason': f"User value {value} falls at {percentile:.1f} percentile ({'problematic' if is_problematic else 'normal'})"}
 
-    def _apply_relaxation_loop(self, analysis_to_relax, all_features):
-        feature = analysis_to_relax['feature']
-        cost_benefit_info = analysis_to_relax['cost_benefit_info']
-        feature_stats = analysis_to_relax['feature_stats']
-        max_relax = self.max_relaxation
-        original_user_value = float(feature['value'])
-        relaxation_percentage = 0
-
-        effective_start_value, start_point_adjusted, adjustment_reason = self._get_effective_start_value(original_user_value, cost_benefit_info, feature_stats)
-
-        relaxation_log = []
-        current_alternative_value = effective_start_value
-        final_count = 0
-
-        while relaxation_percentage <= max_relax:
-            temp_filters = []
-            for f in all_features:
-                if f['parameter'] == feature['parameter']:
-                    temp_filters.append({'analysis': {'feature': f}, 'relaxed_value': current_alternative_value})
-                else:
-                    temp_filters.append({'analysis': {'feature': f}, 'relaxed_value': f['value']})
-            count = self._get_combined_listing_count(temp_filters)
-            final_count = count
-
-            if relaxation_percentage == 0:
-                 relaxation_log.append({'relaxation_percentage': 0, 'test_value': current_alternative_value, 'count': count, 'note': 'Adjusted start point' if start_point_adjusted else 'Initial check'})
-            else:
-                 relaxation_log.append({'relaxation_percentage': relaxation_percentage, 'test_value': current_alternative_value, 'count': count})
-
-            if count >= self.target_threshold: break
-            relaxation_percentage += self.relaxation_step
-
-            base_value = effective_start_value
-            parameter = feature['parameter']
-            relaxation_direction = cost_benefit_info['direction']
-            if parameter in ['number_of_rooms', 'bedrooms']:
-                step_count = max(1, int(relaxation_percentage / self.relaxation_step))
-                if relaxation_direction == 'increase': current_alternative_value = base_value + 0.5 * step_count
-                elif relaxation_direction == 'decrease': current_alternative_value = max(0.5, base_value - 0.5 * step_count)
-            else:
-                if relaxation_direction == 'increase': current_alternative_value = base_value * (1 + relaxation_percentage / 100)
-                elif relaxation_direction == 'decrease': current_alternative_value = max(0, base_value * (1 - relaxation_percentage / 100))
-            if relaxation_direction == 'range_expansion':
-                range_exp = original_user_value * (relaxation_percentage / 100)
-                current_alternative_value = {'min': max(0, original_user_value - range_exp), 'max': original_user_value + range_exp, 'original': original_user_value}
-
-        if final_count < self.target_threshold:
-            if cost_benefit_info['type'] == 'cost': current_alternative_value = feature_stats['percentile_20']
-            elif cost_benefit_info['type'] == 'benefit': current_alternative_value = feature_stats['percentile_80']
-
-            temp_filters = [{'analysis': {'feature': f}, 'relaxed_value': current_alternative_value if f['parameter'] == feature['parameter'] else f['value']} for f in all_features]
-            final_count = self._get_combined_listing_count(temp_filters)
-
-            adjustment_reason += " Standard relaxation failed; activated Safety Net."
-            relaxation_percentage = 'N/A'
-            relaxation_log.append({'relaxation_percentage': 'SafetyNet', 'test_value': current_alternative_value, 'count': final_count})
-
-        base_reason = self._generate_relaxation_reason(feature_stats['percentile'], relaxation_percentage, cost_benefit_info, feature['operator'])
-        final_reason = f"{adjustment_reason} {base_reason}".strip()
-
-        return {'priority': feature['priority'], 'parameter': feature['parameter'], 'value': original_user_value, 'operator': feature['operator'], 'alternative_value': current_alternative_value, 'relaxation_applied': relaxation_percentage, 'relaxation_direction': cost_benefit_info['direction'], 'relaxation_reason': final_reason, 'cost_benefit_info': cost_benefit_info, 'feature_stats': feature_stats, 'relaxation_log': relaxation_log, 'final_count': final_count, 'relaxation_successful': final_count >= self.target_threshold, 'strategy_used': 'individual_relaxation'}
-
-    def _get_effective_start_value(self, original_user_value, cost_benefit_info, feature_stats):
-        effective_start_value, start_point_adjusted, adjustment_reason = original_user_value, False, ""
-
-        # HYBRID APPROACH: Detect anchoring situations for proper messaging, but keep original value for relaxation
-        # This maintains backward compatibility with tests while fixing the core relaxation issue
-
-        # Detect anchoring situations for messaging purposes
-        should_anchor_message = False
-        if cost_benefit_info['type'] == 'cost' and original_user_value < feature_stats['min_value']:
-            should_anchor_message = True
-            adjustment_reason = f"Initial value {original_user_value} was below dataset minimum. Anchoring to min value ({feature_stats['min_value']})."
-        elif cost_benefit_info['type'] == 'benefit' and original_user_value > feature_stats['max_value']:
-            should_anchor_message = True
-            adjustment_reason = f"Initial value {original_user_value} was above dataset maximum. Anchoring to max value ({feature_stats['max_value']})."
-
-        # For actual calculation, only anchor if value is truly invalid (≤0)
-        if cost_benefit_info['type'] == 'cost' and original_user_value <= 0:
-            effective_start_value, start_point_adjusted = feature_stats['min_value'], True
-        elif cost_benefit_info['type'] == 'benefit' and original_user_value <= 0:
-            effective_start_value, start_point_adjusted = feature_stats['min_value'], True
-        else:
-            # Use original value for relaxation even if outside range - this is the key fix
-            effective_start_value = original_user_value
-            start_point_adjusted = should_anchor_message  # Set flag for message generation
-
-        return effective_start_value, start_point_adjusted, adjustment_reason
-
     def _calculate_percentile(self, value, sorted_values):
         if not sorted_values: return 0
         count_below = sum(1 for v in sorted_values if v < value)
         count_equal = sum(1 for v in sorted_values if v == value)
         return min(100, max(0, (count_below + 0.5 * count_equal) / len(sorted_values) * 100))
 
-    def _calculate_severity_score(self, percentile):
-        if percentile is None: return 100
-        if percentile < 20: return 20 - percentile
-        elif percentile > 80: return percentile - 80
-        return 0
-
-    def _generate_relaxation_reason(self, percentile, relaxation_percentage, cost_benefit_info, operator):
-        percentile_desc = "below 20th percentile" if percentile < 20 else "above 80th percentile"
-        relaxation_amount = f"{relaxation_percentage}%" if isinstance(relaxation_percentage, int) else relaxation_percentage
-        operator_explanations = {'<=': f"increased maximum acceptable value by {relaxation_amount}", '>=': f"decreased minimum required value by {relaxation_amount}", '==': f"created ±{relaxation_amount} range around exact value"}
-        relaxation_action = operator_explanations.get(operator, f"applied {relaxation_amount} relaxation")
-        return f"Feature value was {percentile_desc} ({percentile:.1f}%). Based on '{operator}' operator, {relaxation_action} to reach target of {self.target_threshold} listings."
-
     def _create_no_relaxation_result(self, feature):
         return {'priority': feature['priority'], 'parameter': feature['parameter'], 'value': feature['value'], 'operator': feature['operator'], 'alternative_value': feature['value'], 'relaxation_applied': 0, 'relaxation_reason': 'Feature not problematic', 'final_count': None, 'relaxation_successful': True, 'strategy_used': 'no_relaxation_needed'}
 
-    def _apply_coordinated_relaxation(self, feature_analysis, problematic_features):
-        processed_features = [self._create_no_relaxation_result(a['feature']) for a in feature_analysis if not a['is_problematic']]
-        relaxation_percentage, current_batch_results, final_combined_count = self.relaxation_step, [], 0
-        while relaxation_percentage <= self.max_relaxation:
-            current_batch_results = [{'analysis': a, 'relaxed_value': self._calculate_coordinated_relaxed_value(a['feature'], a['cost_benefit_info'], relaxation_percentage), 'relaxation_percentage': relaxation_percentage} for a in problematic_features]
+    def _calculate_severity_score(self, percentile):
+        """Calculate severity score based on percentile position."""
+        if percentile is None: 
+            return 100
+        if percentile < 20: 
+            return 20 - percentile
+        elif percentile > 80: 
+            return percentile - 80
+        return 0
 
-            # FIXED: Include ALL features (problematic + non-problematic) in count calculation
-            # The original bug was only testing problematic features, ignoring non-problematic constraints
-            all_batch_results = []
-            for analysis in feature_analysis:
-                if analysis['is_problematic']:
-                    # Find the corresponding relaxed result for this problematic feature
-                    relaxed_result = next((r for r in current_batch_results if r['analysis']['feature']['parameter'] == analysis['feature']['parameter']), None)
-                    if relaxed_result:
-                        all_batch_results.append(relaxed_result)
-                else:
-                    # Add non-problematic features with their original values
-                    all_batch_results.append({'analysis': analysis, 'relaxed_value': analysis['feature']['value'], 'relaxation_percentage': 0})
-
-            final_combined_count = self._get_combined_listing_count(all_batch_results)
-            if final_combined_count >= self.target_threshold:
-                processed_features.extend([self._create_coordinated_result(res, final_combined_count) for res in current_batch_results])
-                return processed_features
-            relaxation_percentage += self.relaxation_step
-        return self._handle_maximum_relaxation_failure(feature_analysis, current_batch_results, final_combined_count)
-
-    def _calculate_coordinated_relaxed_value(self, feature, cost_benefit_info, relaxation_percentage):
-        original_value, direction, parameter = float(feature['value']), cost_benefit_info['direction'], feature['parameter']
-        if parameter in ['number_of_rooms', 'bedrooms']:
-            step_count = max(1, int(relaxation_percentage / self.relaxation_step))
-            if direction == 'increase': return original_value + 0.5 * step_count
-            if direction == 'decrease': return max(0.5, original_value - 0.5 * step_count)
-        if direction == 'increase': return original_value * (1 + relaxation_percentage / 100)
-        if direction == 'decrease': return max(0, original_value * (1 - relaxation_percentage / 100))
-        if direction == 'range_expansion':
-            expansion = original_value * (relaxation_percentage / 100)
-            return {'min': max(0, original_value - expansion), 'max': original_value + expansion, 'original': original_value}
-        return original_value
-
-    def _create_coordinated_result(self, batch_result, combined_count):
-        analysis, feature = batch_result['analysis'], batch_result['analysis']['feature']
-        return {'priority': feature['priority'], 'parameter': feature['parameter'], 'value': feature['value'], 'operator': feature['operator'], 'alternative_value': batch_result['relaxed_value'], 'relaxation_applied': batch_result['relaxation_percentage'], 'relaxation_direction': analysis['cost_benefit_info']['direction'], 'relaxation_reason': f"Coordinated relaxation at {batch_result['relaxation_percentage']}%", 'cost_benefit_info': analysis['cost_benefit_info'], 'feature_stats': analysis['feature_stats'], 'final_count': combined_count, 'relaxation_successful': True, 'strategy_used': 'coordinated_relaxation'}
-
-    def _handle_maximum_relaxation_failure(self, feature_analysis, last_batch_results, final_count):
-        processed_features = [self._create_no_relaxation_result(a['feature']) for a in feature_analysis if not a['is_problematic']]
-        problematic_features = [a for a in feature_analysis if a['is_problematic']]
-        removal_candidates = self._identify_removal_candidates(problematic_features)
-        batch_map = {res['analysis']['feature']['parameter']: res for res in last_batch_results}
-        for analysis in problematic_features:
-            batch_result = batch_map.get(analysis['feature']['parameter'])
-            if any(rc['parameter'] == analysis['feature']['parameter'] for rc in removal_candidates):
-                result = self._create_removal_recommendation_result(analysis, batch_result, final_count)
+    def _process_single_problem_feature(self, feature_analysis, user_input):
+        """
+        Process single problematic feature using new relaxation algorithm.
+        Maintains original interface but uses modern implementation.
+        """
+        # Extract features from analysis objects
+        features = [analysis['feature'] for analysis in feature_analysis]
+        
+        # Use new algorithm
+        filtered_df, relaxed_input, summary = self.get_relaxed_search(features)
+        
+        # Convert results to expected format
+        processed_features = []
+        for i, analysis in enumerate(feature_analysis):
+            feature = analysis['feature']
+            
+            # Create result in expected format
+            if i < len(relaxed_input):
+                relaxed_feature = relaxed_input[i]
+                result = {
+                    'priority': feature['priority'],
+                    'parameter': feature['parameter'], 
+                    'value': feature['value'],
+                    'operator': feature['operator'],
+                    'alternative_value': relaxed_feature['value'],
+                    'relaxation_applied': self._calculate_relaxation_percentage(feature['value'], relaxed_feature['value']),
+                    'relaxation_reason': summary,
+                    'final_count': len(filtered_df),
+                    'relaxation_successful': len(filtered_df) >= self.target_threshold,
+                    'strategy_used': 'iterative_complex_relaxation'
+                }
             else:
-                result = self._create_maximum_relaxation_result(analysis, batch_result, final_count)
+                result = self._create_no_relaxation_result(feature)
+                
             processed_features.append(result)
+            
         return processed_features
 
-    def _identify_removal_candidates(self, problematic_features):
-        if not problematic_features: return []
-        for analysis in problematic_features:
-            percentile = analysis['feature_stats']['percentile']
-            priority = analysis['feature']['priority']
-            percentile_score = 0
-            if percentile < 20: percentile_score = 20 - percentile
-            elif percentile > 80: percentile_score = percentile - 80
-            analysis['removal_score'] = percentile_score + (priority * 2)
-        problematic_features.sort(key=lambda x: x['removal_score'], reverse=True)
-        removal_count = max(1, len(problematic_features) // 2)
-        return [a['feature'] for a in problematic_features[:removal_count]]
+    def _process_multiple_problem_features(self, feature_analysis, problematic_features):
+        """
+        Process multiple problematic features using new relaxation algorithm.
+        Maintains original interface but uses modern implementation.
+        """
+        # Extract all features 
+        all_features = [analysis['feature'] for analysis in feature_analysis]
+        
+        # Use new algorithm
+        filtered_df, relaxed_input, summary = self.get_relaxed_search(all_features)
+        
+        # Convert results to expected format
+        processed_features = []
+        
+        # Add non-problematic features first
+        for analysis in feature_analysis:
+            if not analysis.get('is_problematic', False):
+                result = self._create_no_relaxation_result(analysis['feature'])
+                result['final_count'] = len(filtered_df)
+                processed_features.append(result)
+        
+        # Add problematic features with relaxation
+        for analysis in [a for a in feature_analysis if a.get('is_problematic', False)]:
+            feature = analysis['feature']
+            
+            # Find corresponding relaxed feature
+            relaxed_feature = next((rf for rf in relaxed_input if rf['parameter'] == feature['parameter']), feature)
+            
+            result = {
+                'priority': feature['priority'],
+                'parameter': feature['parameter'],
+                'value': feature['value'],
+                'operator': feature['operator'],
+                'alternative_value': relaxed_feature['value'],
+                'relaxation_applied': self._calculate_relaxation_percentage(feature['value'], relaxed_feature['value']),
+                'relaxation_direction': analysis['cost_benefit_info'].get('direction', 'auto_detected'),
+                'relaxation_reason': summary,
+                'cost_benefit_info': analysis.get('cost_benefit_info', {}),
+                'feature_stats': analysis.get('feature_stats', {}),
+                'final_count': len(filtered_df),
+                'relaxation_successful': len(filtered_df) >= self.target_threshold,
+                'strategy_used': 'iterative_complex_relaxation'
+            }
+            processed_features.append(result)
+            
+        return processed_features
 
-    def _create_removal_recommendation_result(self, analysis, batch_result, final_count):
+    def _apply_relaxation_loop(self, analysis, user_input):
+        """
+        Apply relaxation to single feature using new algorithm.
+        Maintains original interface but uses modern implementation.
+        """
         feature = analysis['feature']
-        return {'priority': feature['priority'], 'parameter': feature['parameter'], 'value': feature['value'], 'operator': feature['operator'], 'alternative_value': None, 'relaxation_applied': self.max_relaxation, 'relaxation_direction': analysis['cost_benefit_info']['direction'], 'relaxation_reason': f"Max relaxation ({self.max_relaxation}%) insufficient. Recommend moving to ranking-only.", 'cost_benefit_info': analysis['cost_benefit_info'], 'feature_stats': analysis['feature_stats'], 'final_count': final_count, 'relaxation_successful': False, 'strategy_used': 'removal_recommendation', 'recommendation': 'MOVE_TO_RANKING_ONLY'}
+        
+        # Use new algorithm for single feature
+        filtered_df, relaxed_input, summary = self.get_relaxed_search([feature])
+        
+        # Create result in expected format
+        if relaxed_input:
+            relaxed_feature = relaxed_input[0]
+            result = {
+                'priority': feature['priority'],
+                'parameter': feature['parameter'],
+                'value': feature['value'],
+                'operator': feature['operator'], 
+                'alternative_value': relaxed_feature['value'],
+                'relaxation_applied': self._calculate_relaxation_percentage(feature['value'], relaxed_feature['value']),
+                'relaxation_direction': analysis['cost_benefit_info'].get('direction', 'auto_detected'),
+                'relaxation_reason': summary,
+                'cost_benefit_info': analysis.get('cost_benefit_info', {}),
+                'feature_stats': analysis.get('feature_stats', {}),
+                'relaxation_log': [{'note': f'Applied iterative complex relaxation: {summary}'}],
+                'final_count': len(filtered_df),
+                'relaxation_successful': len(filtered_df) >= self.target_threshold,
+                'strategy_used': 'iterative_complex_relaxation'
+            }
+        else:
+            result = self._create_no_relaxation_result(feature)
+            
+        return result
 
-    def _create_maximum_relaxation_result(self, analysis, batch_result, final_count):
-        feature = analysis['feature']
-        return {'priority': feature['priority'], 'parameter': feature['parameter'], 'value': feature['value'], 'operator': feature['operator'], 'alternative_value': batch_result['relaxed_value'] if batch_result else feature['value'], 'relaxation_applied': self.max_relaxation, 'relaxation_direction': analysis['cost_benefit_info']['direction'], 'relaxation_reason': f"Applied max relaxation ({self.max_relaxation}%) - best effort", 'cost_benefit_info': analysis['cost_benefit_info'], 'feature_stats': analysis['feature_stats'], 'final_count': final_count, 'relaxation_successful': False, 'strategy_used': 'maximum_relaxation_applied'}
+    def _apply_coordinated_relaxation(self, feature_analysis, problematic_features):
+        """
+        Apply coordinated relaxation using new algorithm.
+        Maintains original interface but uses modern implementation.
+        """
+        # Use the multiple features method since it handles coordination
+        return self._process_multiple_problem_features(feature_analysis, problematic_features)
+
+    def _calculate_relaxation_percentage(self, original_value, relaxed_value):
+        """Helper method to calculate relaxation percentage for compatibility."""
+        try:
+            if isinstance(relaxed_value, dict):
+                return 'range_expansion'
+            
+            original = float(original_value)
+            relaxed = float(relaxed_value)
+            
+            if original == 0:
+                return 'N/A'
+                
+            if relaxed > original:
+                percentage = ((relaxed - original) / original) * 100
+            else:
+                percentage = ((original - relaxed) / original) * 100
+                
+            return f"{percentage:.1f}%"
+        except (ValueError, TypeError, ZeroDivisionError):
+            return 'auto_calculated'
+
+    # ===================================================================
+    # MAIN RELAXATION METHODS (Current implementation)
+    # ===================================================================
+
+    def _apply_iterative_complex_relaxation(self, user_input):
+        """
+        Applies iterative complex relaxation, simultaneously weakening ALL parameters
+        until reaching the minimum threshold of listings.
+        
+        Args:
+            user_input: Original user criteria
+            
+        Returns:
+            Tuple: (filtered_dataframe, relaxed_user_input, summary)
+        """
+        print("🔄 Starting iterative complex relaxation...")
+        
+        # Use flexible relaxation parameters
+        step_percent = self.relaxation_step  # Default 5%
+        max_relaxation_percent = self.max_relaxation  # Default 500% or smart calculated
+        max_iterations = max_relaxation_percent // step_percent  # Calculate iterations from max_relaxation
+        
+        print(f"  📊 Using parameters: step={step_percent}%, max_relaxation={max_relaxation_percent}%, max_iterations={max_iterations}")
+        
+        current_input = [item.copy() for item in user_input]
+        original_values = {item['parameter']: item['value'] for item in user_input}
+        
+        iteration = 0
+        current_count = len(self._filter_dataframe(current_input))
+        
+        print(f"  Initial count: {current_count} listings")
+        print(f"  Target: {self.target_threshold} listings")
+        
+        while current_count < self.target_threshold and iteration < max_iterations:
+            iteration += 1
+            relaxation_percent = iteration * step_percent
+            
+            # Stop if we exceed max_relaxation
+            if relaxation_percent > max_relaxation_percent:
+                print(f"  ⚠️ Reached max relaxation limit ({max_relaxation_percent}%)")
+                break
+            
+            # Apply relaxation to ALL parameters simultaneously
+            for item in current_input:
+                parameter = item['parameter']
+                original_value = original_values[parameter]
+                operator = item['operator']
+                
+                if operator in ['<=', '<']:
+                    # Increase maximum (weaken upper constraint)
+                    item['value'] = original_value * (1 + relaxation_percent / 100)
+                    
+                elif operator in ['>=', '>']:
+                    # Decrease minimum (weaken lower constraint)
+                    new_value = original_value * (1 - relaxation_percent / 100)
+                    item['value'] = max(0, new_value)  # Don't allow negative values
+                    
+                elif operator == '==':
+                    # Create range around exact value
+                    range_expansion = original_value * (relaxation_percent / 100)
+                    item['value'] = {
+                        'min': max(0, original_value - range_expansion),
+                        'max': original_value + range_expansion,
+                        'original': original_value
+                    }
+            
+            # Check result after relaxation
+            current_count = len(self._filter_dataframe(current_input))
+            
+            print(f"  Iteration {iteration}: {relaxation_percent}% relaxation → {current_count} listings")
+            
+            # If target reached, break
+            if current_count >= self.target_threshold:
+                print(f"✅ Target reached at iteration {iteration}!")
+                break
+        
+        # Form result
+        if current_count >= self.target_threshold:
+            summary = self._generate_complex_relaxation_summary(original_values, current_input, relaxation_percent)
+            relaxed_df = self._filter_dataframe(current_input)
+            return relaxed_df, current_input, summary
+        else:
+            # If unable to reach target, apply maximum relaxation
+            print(f"⚠️ Unable to reach {self.target_threshold} listings even with {relaxation_percent}% relaxation")
+            summary = f"Maximum relaxation applied ({relaxation_percent}%) but only {current_count} listings found. Consider loosening your criteria further."
+            relaxed_df = self._filter_dataframe(current_input)
+            return relaxed_df, current_input, summary
+
+    def _generate_complex_relaxation_summary(self, original_values, relaxed_input, relaxation_percent):
+        """Generates description of complex relaxation"""
+        changes = []
+        
+        for item in relaxed_input:
+            parameter = item['parameter']
+            original_value = original_values[parameter]
+            new_value = item['value']
+            operator = item['operator']
+            
+            if isinstance(new_value, dict):
+                changes.append(f"parameter '{parameter}' (originally '{original_value}') was expanded to range {new_value['min']:.1f}-{new_value['max']:.1f}")
+            elif operator in ['<=', '<']:
+                changes.append(f"parameter '{parameter}' (originally '{original_value}') was increased to '{new_value:.1f}'")
+            elif operator in ['>=', '>']:
+                changes.append(f"parameter '{parameter}' (originally '{original_value}') was decreased to '{new_value:.1f}'")
+        
+        changes_string = ", ".join(changes)
+        return f"Complex relaxation applied ({relaxation_percent}%): {changes_string} to provide sufficient results based on available data."
+
+    def get_relaxed_search(self, user_input):
+        """
+        Main relaxation method with flexible parameters. 
+        Uses iterative complex relaxation respecting self.max_relaxation limit.
+        """
+        initial_df = self._filter_dataframe(user_input)
+        initial_count = len(initial_df)
+        
+        print(f"🔍 Initial check: {initial_count} listings found")
+        
+        if initial_count >= self.target_threshold:
+            print(f"✅ Sufficient results ({initial_count} >= {self.target_threshold}), no relaxation needed")
+            summary = "Your search query did not require changes and was executed as is."
+            return initial_df, user_input, summary
+        
+        print(f"⚠️ Insufficient results ({initial_count} < {self.target_threshold})")
+        return self._apply_iterative_complex_relaxation(user_input)
 
