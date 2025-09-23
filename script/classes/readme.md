@@ -113,8 +113,6 @@ Each time the pipeline is executed, it writes output files to the `pipeline_resu
 ### Overview
 The Feature Relaxation system provides intelligent parameter adjustment when user search criteria are too restrictive and don't return enough results. The system uses iterative complex relaxation that adjusts ALL parameters simultaneously until reaching the target number of listings.
 
-![Relaxation Workflow Diagram](imiges/Relaxation_Mermaid_Chart-2025-09-23.png)
-
 ### 1. FeatureRelaxation Class Structure
 ```mermaid
 graph TD
@@ -357,8 +355,6 @@ smart_relaxer = relaxer.get_relaxed_search_with_smart_factor(criteria)
 
 
 # TOPSIS Algorithm Workflow
-
-![TOPSIS Workflow Diagram](images/topsis_diagram.png)
 
 ```mermaid
 graph TD
