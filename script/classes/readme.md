@@ -455,3 +455,226 @@ District    TOPSIS Score    Rank    Listings
 11002002          93.5         2          8
 11008008          90.1         3          5
 ```
+# TOPSIS Workflow Documentation
+
+## Overview
+The TOPSIS (Technique for Order Preference by Similarity to Ideal Solution) system provides multi-criteria decision analysis for ranking districts based on user preferences and criteria. It calculates the relative closeness of each alternative to the ideal solution.
+
+## How TOPSIS Works:
+
+### **Core Concept:**
+- **Ideal Solution**: Best possible values for all criteria
+- **Negative Ideal**: Worst possible values for all criteria
+- **Distance Calculation**: Measures how close each district is to ideal vs negative ideal
+- **Ranking**: Districts closer to ideal and farther from negative ideal rank higher
+
+### **TOPSIS Process:**
+1. **Normalize** the decision matrix
+2. **Apply weights** based on user priorities
+3. **Identify ideal** and negative ideal solutions
+4. **Calculate distances** to both solutions
+5. **Compute relative closeness** scores
+6. **Rank districts** by scores (higher = better)
+
+## Usage in Pipeline:
+
+### **1. Integration with Relaxation:**
+```python
+from pipeline import DistrictRankingPipeline
+
+# User input with priorities
+user_input = [
+    {"priority": 1, "parameter": "price_euro", "value": 400, "operator": "<="},
+    {"priority": 2, "parameter": "number_of_rooms", "value": 3, "operator": ">="},
+    {"priority": 3, "parameter": "surface_m2", "value": 50, "operator": ">="},
+    {"priority": 4, "parameter": "bicycle_theft_cases_count", "value": 0, "operator": "=="},
+    {"priority": 5, "parameter": "graffiti_vandalism_cases_count", "value": 20, "operator": "<="}
+]
+
+# Pipeline automatically applies TOPSIS after filtering and aggregation
+pipeline = DistrictRankingPipeline(
+    listings_csv="listings.csv",
+    districts_csv="districts.csv",
+    min_listings_threshold=20
+)
+
+result = pipeline.run(user_input)
+```
+
+### **2. TOPSIS Parameters:**
+```python
+# Parameters used for TOPSIS ranking
+topsis_params = ['price_euro', 'number_of_rooms', 'surface_m2', 
+                'bicycle_theft_cases_count', 'graffiti_vandalism_cases_count']
+
+# Weights derived from user priorities (lower priority = higher weight)
+weights = [1.0, 0.5, 0.33, 0.25, 0.2]  # Normalized based on priorities
+
+# Criteria types (benefit/cost)
+criteria_types = ['cost', 'benefit', 'benefit', 'cost', 'cost']
+```
+
+### **3. Results Access:**
+```python
+# Access TOPSIS rankings
+if result.topsis_ranking is not None:
+    print("Top 5 Districts (Original filters):")
+    print(result.topsis_ranking.head())
+    
+if result.topsis_ranking_relaxed is not None:
+    print("Top 5 Districts (Relaxed filters):")
+    print(result.topsis_ranking_relaxed.head())
+```
+
+## TOPSIS Output Format:
+
+### **Ranking DataFrame Columns:**
+- **district_id**: Unique district identifier
+- **topsis_score**: Relative closeness score (0-100, higher = better)
+- **rank**: Final ranking position (1 = best)
+- **listings_count**: Number of listings in this district
+- **price_euro**: Average price in the district
+- **number_of_rooms**: Average number of rooms
+- **surface_m2**: Average surface area
+- **bicycle_theft_cases_count**: District-level crime statistic
+- **graffiti_vandalism_cases_count**: District-level vandalism statistic
+
+### **Example Output:**
+```
+   district_id  topsis_score  rank  listings_count  price_euro  number_of_rooms  surface_m2
+0     11010010         83.73     1               5      420.50             2.2        65.4
+1     11007007         65.00     2               8      445.25             2.1        58.3
+2     11002002         54.85     3               3      380.67             2.0        52.1
+```
+
+## TOPSIS Scoring Logic:
+
+### **Score Interpretation:**
+- **80-100**: Excellent match - district closely matches user preferences
+- **60-79**: Good match - district meets most criteria well
+- **40-59**: Fair match - some compromises needed
+- **20-39**: Poor match - significant deviations from preferences
+- **0-19**: Very poor match - far from user requirements
+
+### **Priority Weighting:**
+```python
+# User priorities are converted to weights
+priority_1 → weight = 1.0    # Highest importance
+priority_2 → weight = 0.5    # Half importance of priority 1
+priority_3 → weight = 0.33   # One-third importance
+priority_4 → weight = 0.25   # Quarter importance
+priority_5 → weight = 0.2    # Fifth importance
+```
+
+### **Criteria Classification:**
+- **Cost criteria** (lower is better): price_euro, crime statistics, distances
+- **Benefit criteria** (higher is better): rooms, surface area, amenities
+
+## Advanced Usage:
+
+### **1. Custom TOPSIS Parameters:**
+```python
+# Manual TOPSIS calculation (advanced users)
+from topsis_calculator import TOPSISCalculator
+
+calculator = TOPSISCalculator()
+scores = calculator.calculate(
+    data=aggregated_districts,
+    criteria=topsis_params,
+    weights=custom_weights,
+    criteria_types=criteria_types
+)
+```
+
+### **2. Multiple Scenarios:**
+```python
+# Compare different relaxation scenarios
+original_ranking = result.topsis_ranking
+relaxed_ranking = result.topsis_ranking_relaxed
+
+# Analyze ranking changes
+ranking_comparison = compare_rankings(original_ranking, relaxed_ranking)
+```
+
+### **3. Sensitivity Analysis:**
+```python
+# Test different weight combinations
+weight_scenarios = [
+    [1.0, 0.8, 0.6, 0.4, 0.2],  # More balanced
+    [1.0, 0.2, 0.2, 0.2, 0.2],  # Price-focused
+    [0.5, 1.0, 0.8, 0.3, 0.3]   # Room-focused
+]
+
+for weights in weight_scenarios:
+    scores = calculator.calculate(data, criteria, weights, types)
+    print(f"Top district with weights {weights}: {scores.iloc[0]['district_id']}")
+```
+
+## Integration Points:
+
+### **1. After Filtering:**
+```
+User Input → Listing Filters → Relaxation (if needed) → District Aggregation → TOPSIS Ranking
+```
+
+### **2. With District Features:**
+- TOPSIS includes **both** listing-derived features (price, rooms, surface) 
+- **AND** district-level features (crime, amenities)
+- Seamless integration of multi-granularity data
+
+### **3. Result Export:**
+```python
+# Save TOPSIS results
+pipeline.save_results(result, output_dir="results")
+# Creates: topsis_ranking.csv, topsis_ranking_relaxed.csv
+```
+
+## Performance Considerations:
+
+### **Efficiency:**
+- **Time Complexity**: O(n × m) where n=districts, m=criteria
+- **Memory Usage**: Minimal - processes aggregated data only
+- **Typical Performance**: <1 second for 10-20 districts
+
+### **Scalability:**
+- Handles 5-15 criteria effectively
+- Works with any number of districts
+- Performance scales linearly with data size
+
+## Best Practices:
+
+### **1. Priority Assignment:**
+- Use **priority 1** for most important criteria
+- Distribute priorities across **1-5 range**
+- Avoid too many criteria with same priority
+
+### **2. Criteria Selection:**
+- Include **both** cost and benefit criteria
+- Balance **listing-level** and **district-level** features
+- Ensure criteria are **measurable** and **comparable**
+
+### **3. Result Interpretation:**
+- Consider **score differences** - small gaps may not be significant
+- Check **input data quality** - outliers affect rankings
+- Validate results with **domain knowledge**
+
+## Troubleshooting:
+
+### **Common Issues:**
+1. **No TOPSIS ranking**: Check if sufficient listings after filtering
+2. **All scores similar**: May need more discriminating criteria
+3. **Unexpected rankings**: Verify criteria types (cost vs benefit)
+4. **Missing district features**: Ensure proper data merging
+
+### **Solutions:**
+```python
+# Debug TOPSIS input data
+print("TOPSIS input columns:", result.aggregated_df.columns)
+print("Data shape:", result.aggregated_df.shape)
+print("Sample data:", result.aggregated_df.head())
+
+# Check for missing values
+print("Missing values:", result.aggregated_df.isnull().sum())
+```
+
+**TOPSIS provides objective, multi-criteria ranking that balances all user preferences simultaneously!** 🎯
