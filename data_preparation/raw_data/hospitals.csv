@@ -1,0 +1,151 @@
+"district_id","name","address","coordinates","latitude","longitude","locality","district","distance","beds","cases"
+"11001001",St. Hedwig-Krankenhaus Berlin,"Große Hamburger Straße 5-11
+10115 Berlin","52.52582662684028, 13.396515830691005",52.525827,13.396516,Alexanderplatz,Mitte,0.80,427,64515
+"11001001",Charité - Universitätsmedizin Berlin,"Charitéplatz 1
+10117 Berlin","52.52662465412624, 13.376658301525385",52.526625,13.376658,Alexanderplatz,Mitte,2.20,3011,1891343
+"11002002",Vivantes Klinikum im Friedrichshain,"Landsberger Allee 49
+10249 Berlin","52.52476641204036, 13.43904818247062",52.524766,13.439048,Karl-Marx-Allee-Nord,Friedrichshain-Kreuzberg,2.40,956,111119
+"11003003",Psychiatrisch-Psychotherapeutische Tagesklinik St. Martha Prenzlauer Berg,"Diesterwegstr. 32
+10405 Berlin","52.5413743809574, 13.430949",52.541374,13.430949,Prenzlauer Berg Süd,Pankow,2.70,21,2004
+"11002002",Vivantes Klinikum Am Urban,"Dieffenbachstraße 1
+10967 Berlin","52.494275898889505, 13.40892918516296",52.494276,13.408929,Tempelhofer Vorstadt,Friedrichshain-Kreuzberg,2.90,607,65066
+"11001001",Bundeswehrkrankenhaus Berlin,"Scharnhosrtstraße 13
+10115 Berlin","52.535402359877416, 13.370445000000002",52.535402,13.370445,Alexanderplatz,Mitte,2.90,367,11522
+"11001001",Evangelische Elisabeth Klinik,"Lützowstraße 24-26
+10785 Berlin","52.5038038841173, 13.364952542327249",52.503804,13.364953,Tiergarten Süd,Mitte,3.30,145,40651
+"11002002",Entgiftungskrankenhaus Count Down,"Frankfurter Allee 40
+10247 Berlin","52.51487928580479, 13.462392084654498",52.514879,13.462392,Frankfurter Allee Nord,Friedrichshain-Kreuzberg,3.90,12,359
+"11001001",Deutsches Herzzentrum der Charité (DHZC) ,"Augustenburger Platz 1
+13353 Berlin","52.542487124999056, 13.347066370325916",52.542487,13.347066,Parkviertel,Mitte,4.30,473,0
+"11001001",Franziskus-Krankenhaus Berlin,"Budapester Str. 15-19
+10787 Berlin","52.50637062379895, 13.34512454232725",52.506371,13.345125,Tiergarten Süd,Mitte,4.30,185,25698
+"11008008","Vivantes Klinikum Neukölln, Psychosomatische Tagesklinik Sonnenallee","Sonnenallee 47
+12045 Berlin","52.485818870542296, 13.432526915345502",52.485819,13.432527,Reuterstraße,Neukölln,4.30,22,160
+"11001001",Jüdisches Krankenhaus Berlin - Stiftung des bürgerlichen Rechts,"Heinz-Galinski-Straße 1
+13347 Berlin","52.55570649087277, 13.370581542327248",52.555706,13.370582,Wedding Zentrum,Mitte,4.60,384,40607
+"11001001",DRK Kliniken Berlin Mitte,"Drontheimer Straße 39-40
+13359 Berlin","52.55754666146648, 13.376381626981745",52.557547,13.376382,Osloer Straße,Mitte,4.60,260,23437
+"11001001",Evangelisches Geriatriezentrum Berlin gGmbH (EGZB),"Reinickendorfer Straße 61
+13347 Berlin","52.554722031188575, 13.363412486688343",52.554722,13.363412,Wedding Zentrum,Mitte,4.70,192,3332
+"11007007",Klinik Schöneberg GmbH,"Fuggerstraße 23
+10777 Berlin","52.49879772845986, 13.34462345767275",52.498798,13.344623,Schöneberg-Nord,Tempelhof-Schöneberg,4.70,34,2936
+"11002002",Augenklinik im Ring-Center GmbH,"Frankfurter Allee 111
+10247 Berlin","52.514456520970285, 13.47390945767275",52.514457,13.473909,Frankfurter Allee Nord,Friedrichshain-Kreuzberg,4.70,17,6549
+"11003003",Park-Klinik Weißensee,"Schönstraße 80
+13086 Berlin","52.55562086077847, 13.451278357164291",52.555621,13.451278,Weißensee,Pankow,5.00,370,32805
+"11011011",Ev. Krankenhaus Königin Elisabeth Herzberge - Tagesklinik City Point Center für Psychische Gesundheit,"Weißenseer Weg (Roederplatz) 111
+10369 Berlin","52.527366617457034, 13.478810373018252",52.527367,13.478810,Fennpfuhl,Lichtenberg,5.00,64,527
+"11007007",St.Joseph Krankenhaus,"Wüsthoffstraße 15
+12101 Berlin","52.478615776342544, 13.372421",52.478616,13.372421,Tempelhof,Tempelhof-Schöneberg,5.10,506,80714
+"11003003",Alexianer St. Joseph-Krankenhaus Berlin-Weißensee,"Gartenstr. 1
+13088 Berlin","52.551043378153665, 13.468248288363757",52.551043,13.468248,Weißensee Ost,Pankow,5.50,323,17473
+"11001001",Alexianer - Müllerstraße,"Müllerstraße 56-58
+13349 Berlin","52.55438754582734, 13.346307830691007",52.554388,13.346308,Parkviertel,Mitte,5.50,18,159
+"11007007","Vivantes Auguste-Viktoria-Klinikum, Tagesklinik Psychosenpsychotherapie/ CBASP (Dominicusstraße)","Dominicusstraße 5-9
+10823 Berlin","52.48421208246301, 13.346080626981747",52.484212,13.346081,Schöneberg-Süd,Tempelhof-Schöneberg,5.60,20,103
+"11003003",Caritas-Klinik Maria Heimsuchung Berlin-Pankow,"Breite Straße 46/47
+13187 Berlin","52.572035303936545, 13.414034",52.572035,13.414034,Pankow Zentrum,Pankow,5.80,245,43519
+"11011011",Ev. Krankenhaus Königin Elisabeth Herzberge - Tagesklinik Hohenschönhausen,"Reichenberger Straße 3
+13055 Berlin","52.54075328307837, 13.486921084654497",52.540753,13.486921,Alt-Hohenschönhausen Süd,Lichtenberg,6.00,24,181
+"11008008","Vivantes Klinikum Neukölln, Tagesklinik Emser Straße","Emser Straße 31
+12051 Berlin","52.46913782842139, 13.43265145767275",52.469138,13.432651,Neuköllner Mitte/Zentrum,Neukölln,6.00,20,142
+"11011011",Sana Klinikum Lichtenberg,"Fanningerstraße 32
+10365 Berlin","52.51444787135124, 13.49431145767275",52.514448,13.494311,Alt-Lichtenberg,Lichtenberg,6.10,672,67218
+"11004004",Friedrich von Bodelschwingh-Klinik,"Landhausstrasse 33-35
+10717 Berlin","52.48994871406238, 13.328943626981744",52.489949,13.328944,Volkspark Wilmersdorf,Charlottenburg-Wilmersdorf,6.10,163,5
+"11004004","Friedrich von Bodelschwingh Klinik Bethel, Psychosomatische Tagesklinik für Trauma, Angst und Zwang (TAZ)","Uhlandstrasse 97
+10717 Berlin","52.486271400554045, 13.32148",52.486271,13.321480,Volkspark Wilmersdorf,Charlottenburg-Wilmersdorf,6.10,14,0
+"11007007",Vivantes Wenckebach-Klinikum,"Wenckebachstraße 23
+12099 Berlin","52.45943880698719, 13.388170915345501",52.459439,13.388171,Tempelhof,Tempelhof-Schöneberg,6.90,308,5981
+"11011011",Ev. Krankenhaus Königin Elisabeth Herzberge,"Herzbergstr. 79
+10365 Berlin","52.52725261707894, 13.509349200561054",52.527253,13.509349,Alt-Lichtenberg,Lichtenberg,7.10,698,50891
+"11004004",Sankt Gertrauden-Krankenhaus GmbH,"Paretzer Straße 12
+10713 Berlin","52.48106103614076, 13.31715537301825",52.481061,13.317155,Barstraße,Charlottenburg-Wilmersdorf,7.40,384,64037
+"11007007",Vivantes Auguste-Viktoria-Klinikum,"Rubensstraße 125
+12157 Berlin","52.46313171417537, 13.346381373018254",52.463132,13.346381,Friedenau,Tempelhof-Schöneberg,7.60,742,65235
+"11008008","Vivantes Klinikum Neukölln, Tagesklinik Riesestraße","Riesestraße 1
+12347 Berlin","52.45494290640635, 13.44469554232725",52.454943,13.444696,Britz,Neukölln,7.70,20,100
+"11004004",Schlosspark-Klinik GmbH,"Heubnerweg 2
+14059 Berlin","52.522632702259266, 13.288980915345503",52.522633,13.288981,Schloß Charlottenburg,Charlottenburg-Wilmersdorf,7.80,340,22975
+"11012012","Vivantes Humboldt-Klinikum, Ambulatorium Seelische Gesundheit","Waldstraße 86-90
+13403 Berlin","52.57573240301, 13.326422373018254",52.575732,13.326422,West 4,Reinickendorf,8.10,60,618
+"11004004","Martin Luther Krankenhaus, Berlin","Caspar-Theyß-Straße 27-31
+14193 Berlin","52.49118348613914, 13.291586575381348",52.491183,13.291587,Grunewald,Charlottenburg-Wilmersdorf,8.40,275,43828
+"11004004",DRK Kliniken Berlin Westend,"Spandauer Damm 130
+14050 Berlin","52.51916383841576, 13.277075830691007",52.519164,13.277076,Westend,Charlottenburg-Wilmersdorf,8.70,590,101702
+"11004004",DRK Kliniken Berlin Wiegmann Klinik,"Spandauer Damm 130
+14050 Berlin","52.519111610751644, 13.277054373018256",52.519112,13.277054,Westend,Charlottenburg-Wilmersdorf,8.70,59,450
+"11009009","Alexianer Krankenhaus Hedwigshöhe, Tageskliniken St. Helena und St. Christophorus Edisonstraße","Edisonstraße 15
+12459 Berlin","52.46389571043177, 13.5141119153455",52.463896,13.514112,Oberschöneweide,Treptow-Köpenick,9.70,30,216
+"11008008",Vivantes Klinikum Neukölln,"Rudower Straße 48
+12351 Berlin","52.437654189682384, 13.457690282979083",52.437654,13.457690,Buckow Nord,Neukölln,9.80,1377,123736
+"11012012",Vitanas Klinik & Tagesklinik für Geriatrie,"Senftenberger Ring 51
+13435 Berlin","52.605170048923924, 13.356406915345502",52.605170,13.356407,MV 1,Reinickendorf,10.00,105,1600
+"11006006",Tagesklinik Lankwitz,"Kamenzer Damm 1 E
+12249 Berlin","52.434483511644515, 13.356393084654497",52.434484,13.356393,Lankwitz,Steglitz-Zehlendorf,10.10,20,539
+"11012012",Vivantes Humboldt-Klinikum,"Am Nordgraben 2
+13509 Berlin","52.58995476905729, 13.309339783129113",52.589955,13.309340,Nord 2,Reinickendorf,10.20,788,74175
+"11008008",Vivantes Ida-Wolff-Krankenhaus GmbH,"Zadekstraße 46
+12351 Berlin","52.4340872133279, 13.458067864793462",52.434087,13.458068,Buckow Nord,Neukölln,10.20,148,2337
+"11004004",Caritas-Klinik St. Anna (vormals Malteser-Krankenhaus Berlin-Charlottenburg),"Pillkaller Allee 1
+14055 Berlin","52.508945182694745, 13.25182208220017",52.508945,13.251822,Heerstrasse,Charlottenburg-Wilmersdorf,10.50,113,2228
+"11010010",ARONA Klinik für Altersmedizin Berlin-Marzahn & Tagesklinik für Geriatrie,"Blumberger Damm 2G
+12683 Berlin","52.51527257230003, 13.563734436702791",52.515273,13.563734,Biesdorf,Marzahn-Hellersdorf,10.80,70,1638
+"11010010",BG Klinikum Unfallkrankenhaus Berlin gGmbH,"Warener Straße 7
+12683 Berlin","52.5198160051329, 13.566416657344003",52.519816,13.566417,Biesdorf,Marzahn-Hellersdorf,11.00,588,100282
+"11006006",Krankenhaus Bethel Berlin,"Promenadenstrasse 3 - 5
+12207 Berlin","52.43245899612219, 13.326039235016838",52.432459,13.326039,Ostpreußendamm,Steglitz-Zehlendorf,11.10,255,15549
+"11010010",Augenklinik Berlin-Marzahn GmbH,"Brebacher Weg 15
+12683 Berlin","52.517334043273976, 13.569157169958448",52.517334,13.569157,Biesdorf,Marzahn-Hellersdorf,11.10,51,30560
+"11010010",Heiligenfeld Kliniken GmbH Berlin,"Brebacher Weg 15 Haus 19
+12683 Berlin","52.51787838534588, 13.569348739307259",52.517878,13.569349,Biesdorf,Marzahn-Hellersdorf,11.10,36,319
+"11006006",St. Marien-Krankenhaus Berlin,"Gallwitzallee 123-143
+12249 Berlin","52.42392225264264, 13.350825581302997",52.423922,13.350826,Lankwitz,Steglitz-Zehlendorf,11.30,274,19701
+"11004004",Sana Paulinenkrankenhaus gGmbH,"Dickensweg 25 - 39
+14055 Berlin","52.50785209177709, 13.23367280520838",52.507852,13.233673,Heerstrasse,Charlottenburg-Wilmersdorf,11.70,148,1974
+"11006006",Westklinik Dahlem Betriebsgesellschaft mbH,"Clayallee 225B
+14195 Berlin","52.44970859647065, 13.268703254830095",52.449709,13.268703,Zehlendorf  Nord,Steglitz-Zehlendorf,12.10,30,3006
+"11009009","Vivantes Klinikum Neukölln, Tagesklinik für Jugendliche (Wuhlheide)","An der Wuhlheide 232A
+12459 Berlin","52.45560317432736, 13.55266573576392",52.455603,13.552666,Oberschöneweide,Treptow-Köpenick,12.20,20,101
+"11010010",Vivantes Klinikum Kaulsdorf,"Myslowitzer Straße 45
+12621 Berlin","52.50664331847309, 13.593855103200799",52.506643,13.593855,Kaulsdorf,Marzahn-Hellersdorf,12.70,477,36007
+"11010010","Vivantes Klinikum Kaulsdorf, Tagesklinikzentrum Helle Mitte","Janusz-Korczak-Straße 4
+12627 Berlin","52.536856524145975, 13.602236318718894",52.536857,13.602236,Hellersdorf-Nord,Marzahn-Hellersdorf,13.50,52,293
+"11010010","Klinik ""Helle Mitte"" GmbH","Alice-Salomon-Platz 2
+12627 Berlin","52.5374073189294, 13.603482747368844",52.537407,13.603483,Hellersdorf-Nord,Marzahn-Hellersdorf,13.60,10,731
+"11005005",Vivantes Klinikum Spandau,"Neue Bergstraße 6
+13585 Berlin","52.549710005048674, 13.207067932696198",52.549710,13.207068,Spandau Mitte,Spandau,13.70,708,52047
+"11012012",Caritas-Klinik Dominikus,"Kurhausstraße 30
+13467 Berlin","52.62377460160639, 13.295172794770508",52.623775,13.295173,Nord 1,Reinickendorf,13.80,240,23744
+"11006006",Krankenhaus Waldfriede e.V.,"Argentinische Allee 40
+14163 Berlin","52.44428655466081, 13.239910037065027",52.444287,13.239910,Zehlendorf  Nord,Steglitz-Zehlendorf,14.00,175,54547
+"11003003",Evangelische Lungenklinik,"Lindenberger Weg 27
+13125 Berlin","52.63200388669401, 13.505141410110861",52.632004,13.505141,Buch,Pankow,14.20,161,15204
+"11003003",Immanuel Krankenhaus Berlin - Standort Buch,"Lindenberger Weg 19
+13125 Berlin","52.63311085724858, 13.503660830691008",52.633111,13.503661,Buch,Pankow,14.20,85,19897
+"11003003",Helios Klinikum Berlin-Buch,"Schwanebecker Chaussee 50
+13125 Berlin","52.63150597350734, 13.511232997307662",52.631506,13.511233,Buch,Pankow,14.30,1223,155940
+"11006006",HELIOS Klinikum Emil von Behring GmbH,"Walterhöferstraße 11
+14165 Berlin","52.42317790674119, 13.253161878252898",52.423178,13.253162,Teltower Damm,Steglitz-Zehlendorf,14.90,507,77580
+"11005005",Wichernkrankenhaus gGmbH,"Schönwalder Allee 26, Haus 51
+13587 Berlin","52.569389094459666, 13.192070812116736",52.569389,13.192071,Hakenfelde,Spandau,15.10,99,2110
+"11005005",Havelklinik GmbH & Co. KG,"Gatower Str. 191
+13595 Berlin","52.50290121027668, 13.180175",52.502901,13.180175,Wilhelmstadt,Spandau,15.30,91,5272
+"11009009",DRK Kliniken Berlin Köpenick,"Salvador-Allende-Straße 2 - 8
+12559 Berlin","52.44016913070111, 13.595439576727514",52.440169,13.595440,Köpenick-Süd,Treptow-Köpenick,15.70,564,103600
+"11006006",Evangelisches Krankenhaus Hubertus Krankenhausbetriebs gGmbH,"Spanische Allee 10-14
+14129 Berlin","52.43152861016556, 13.219140843852632",52.431529,13.219141,Zehlendorf  Südwest,Steglitz-Zehlendorf,16.00,207,19751
+"11006006",Klinik für MIC,"Kurstraße 11
+14129 Berlin","52.431259036489244, 13.218495",52.431259,13.218495,Zehlendorf  Südwest,Steglitz-Zehlendorf,16.00,64,7744
+"11009009",Krankenhaus Hedwigshöhe,"Höhensteig 1
+12526 Berlin","52.406345625747, 13.56925245767275",52.406346,13.569252,Bohnsdorf,Treptow-Köpenick,16.90,456,47997
+"11006006",Kliniken im Theodor-Wenzel-Werk,"Potsdamer Chaussee 69
+14129 Berlin","52.42317751331279, 13.205861907349076",52.423178,13.205862,Zehlendorf  Südwest,Steglitz-Zehlendorf,17.30,335,6765
+"11005005",Evangelisches Waldkrankenhaus Spandau,"Stadtrandstraße 555
+13589 Berlin","52.56496347506942, 13.156077626981746",52.564963,13.156078,Falkenhagener Feld,Spandau,17.40,514,96256
+"11005005",MEDIAN Klinik Berlin Kladow Fachkrankenhaus für Neurologische Frührehabilitation,"Kladower Damm 223
+14089 Berlin","52.46258606091385, 13.161695133614485",52.462586,13.161695,Gatow / Kladow,Spandau,17.60,35,103
+"11005005",Gemeinschaftskrankenhaus Havelhöhe,"Kladower Damm 221
+14089 Berlin","52.46146749258415, 13.159668084007798",52.461467,13.159668,Gatow / Kladow,Spandau,17.80,400,22660
+"11006006",Immanuel Krankenhaus Berlin - Standort Wannsee,"Königstraße 63
+14109 Berlin","52.41933176828232, 13.16445038400092",52.419332,13.164450,Zehlendorf  Südwest,Steglitz-Zehlendorf,19.80,190,12371
