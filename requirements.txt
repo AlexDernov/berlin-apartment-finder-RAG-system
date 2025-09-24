@@ -1,0 +1,36 @@
+# Core Data Science Libraries
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Machine Learning and Analysis
+scikit-learn>=1.0.0
+
+# Data Visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Jupyter Notebook Support
+jupyter>=1.0.0
+ipykernel>=6.0.0
+notebook>=6.4.0
+
+# Testing
+unittest2>=1.1.0
+pytest>=7.0.0
+
+# File I/O and Data Processing
+openpyxl>=3.0.0
+xlrd>=2.0.0
+
+# Utilities
+tqdm>=4.64.0
+python-dateutil>=2.8.0
+
+# Optional: For better performance
+numba>=0.56.0
+
+# Development Tools
+black>=22.0.0
+flake8>=4.0.0
+isort>=5.10.0
