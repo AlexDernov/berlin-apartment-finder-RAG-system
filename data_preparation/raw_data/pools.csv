@@ -1,0 +1,145 @@
+"pool_id","district_id","name","pool_type","street","postal_code","latitude","longitude","open_all_year"
+"472","11012012",Strandbad Lübars,Naturbad,Am Freibad 9,"13469",52.618240,13.335190,false
+"473","11009009",Kleine Schwimmhalle Wuhlheide,Hallenbad,An der Wuhlheide 161,"12459",52.459930,13.539650,true
+"474","11008008",Kombibad Mariendorf,Kombibad,Ankogelweg 95,"12107",52.419720,13.401540,true
+"475","11011011",Schwimmhalle Anton-Saefkow-Platz,Hallenbad,Anton-Saefkow-Platz 1,"10369",52.530930,13.471840,true
+"476","11002002",Stadtbad Kreuzberg - Baerwaldbad,Hallenbad,Baerwaldstraße 64-67,"10961",52.494510,13.404320,true
+"477","11003003",Strandbad am Weißen See,Naturbad,Berliner Allee 155,"13086",52.553960,13.465830,false
+"478","11005005",Sommerbad Staaken-West,Freibad,Brunsbüttler Damm 443,"13591",52.533860,13.131230,false
+"479","11010010",Schwimmhalle Kaulsdorf,Schulbad,Clara-Zetkin-Weg 13,"12619",52.520800,13.585410,true
+"480","11008008",Sommerbad Neukölln,Freibad,Columbiadamm 160-180,"10965",52.480250,13.415950,false
+"481","11006006",Schwimmhalle Finckensteinallee,Hallenbad,Finckensteinallee 73,"12205",52.432250,13.297910,false
+"482","11001001",Schwimmhalle Fischerinsel,Hallenbad,Fischerinsel 11,"10179",52.512360,13.404520,true
+"674","11004004",Sommerbad Wilmersdorf,Freibad,Forckenstraße 14,"14199",52.482090,13.303940,false
+"675","11011011",Strandbad Orankesee,Naturbad,Gertrudstraße 7,"13053",52.550110,13.484480,false
+"676","11011011",Sportforum Hohenschönhausen,Hallenbad,Fritz-Lesch-Straße 24,"13053",52.540220,13.471753,true
+"677","11004004",Stadtbad Wilmersdorf 2,Schulbad,Fritz-Wildung-Straße 7,"14199",52.486130,13.301390,true
+"882","11008008",Stadtbad Neukölln,Hallenbad,Ganghoferstraße 3-5,"12043",52.478750,13.439930,true
+"883","11001001",Stadtbad Mitte James Simon,Hallenbad,Gartenstraße 5,"10115",52.529640,13.392590,true
+"884","11005005",Kombibad Spandau Süd,Kombibad,Gatower Straße 19-29,"13595",52.518900,13.187610,true
+"885","11007007",Stadtbad Tempelhof,Hallenbad,Götzstraße 14-18,"12099",52.464450,13.389320,true
+"961","11007007",Stadtbad Schöneberg - Hans Rosenthal,Hallenbad,Hauptstraße 39,"10827",52.484500,13.351360,false
+"962","11010010",Schwimmhalle Helene-Weigel-Platz Helmut Behrendt,Hallenbad,Helene-Weigel-Platz 9,"12681",52.528220,13.541340,false
+"979","11006006",Sommerbad Lichterfelde Spucki,Freibad,Hindenburgdamm 9,"12203",52.433660,13.312260,false
+"980","11006006",Schwimmhalle Hüttenweg,Schulbad,Hüttenweg 41,"14195",52.453880,13.267590,true
+"1023","11004004",Strandbad Jungfernheide,Naturbad,Jungfernheideweg 60,"13629",52.543940,13.274310,false
+"1024","11004004",Strandbad Halensee,Naturbad,Königsallee 5,"14193",52.493990,13.283080,false
+"1025","11004004",Stadtbad Charlottenburg - Alte Halle,Hallenbad,Krumme-Straße 10,"10585",52.514360,13.309560,true
+"1026","11004004",Stadtbad Charlottenburg - Neue Halle,Hallenbad,Krumme Straße 6a-8,"10585",52.514820,13.308890,true
+"1027","11006006",Stadtbad Lankwitz,Hallenbad,Leonorenstraße 39,"12247",52.442070,13.343240,false
+"1028","11003003",Schwimmhalle Ernst-Thälmann-Park,Hallenbad,Lilli-Henoch-Straße 20,"10405",52.540820,13.433670,true
+"1029","11008008",Kombibad Gropiusstadt,Kombibad,Lipschitzallee 27-33,"12351",52.429680,13.471580,true
+"1037","11010010",Kinderbad Platsch Marzahn,Freibad,Max Herrmann-Straße 7,"12687",52.551800,13.562660,true
+"1038","11004004",Stadtbad Wilmersdorf 1,Hallenbad,Mecklenburgische Straße 80,"10713",52.480790,13.314700,false
+"1040","11002002",Liquidrom Therme Berlin Kreuzberg,Freizeitbad,Möckernstraße 10,"10963",52.501520,13.381770,true
+"1041","11009009",Strandbad Wendenschloß,Naturbad,Möllhausenufer 30,"12557",52.415410,13.599480,false
+"1042","11009009",Strandbad Friedrichshagen,Naturbad,Müggelseedamm 216,"12587",52.446540,13.630620,false
+"1043","11006006",Sommerbad Am Insulaner,Freibad,Munsterdamm 80,"12169",52.456190,13.349360,false
+"1044","11009009",Schwimmhalle Baumschulenweg,Schulbad,Neue Krugallee 209,"12437",52.470120,13.493720,false
+"1045","11001001",Strandbad Plötzensee,Naturbad,Nordufer 24,"13351",52.541770,13.331020,false
+"1046","11004004",Thermen am Europa-Center,Freizeitbad,Nürnberger Straße 7,"10787",52.504240,13.340200,true
+"1047","11004004",Sommerbad Olympiastadion,Freibad,Olympischer Platz 1,"14053",52.514760,13.246410,false
+"1048","11001001",Kinderbad Monbijou,Freibad,Oranienburger Straße 78,"10178",52.522810,13.396140,false
+"1049","11009009",Schwimmhalle Allendeviertel,Hallenbad,Pablo-Neruda-Straße 5,"12559",52.442560,13.587810,false
+"1050","11003003",Schwimm- und Sprunghalle im Europasportpark (SSE),Hallenbad,Paul-Heyse-Straße 26,"10407",52.529170,13.452641,true
+"1051","11002002",Sommerbad Kreuzberg - Prinzenbad,Freibad,Prinzenstraße 113-119,"10969",52.497740,13.405770,false
+"1052","11005005",Hallenbad Spandau Nord,Hallenbad,Radelandstraße 1,"13589",52.554980,13.194720,true
+"1053","11007007",Sommerbad Mariendorf,Freibad,Rixdorfer Straße 130,"12109",52.443630,13.398170,false
+"1054","11012012",Paracelsus-Bad,Hallenbad,Roedernallee 200,"13407",52.575450,13.347210,true
+"1055","11001001",Kombibad Seestraße,Kombibad,Seestraße 80,"13347",52.556900,13.363230,true
+"1056","11011011",Schwimmhalle Sewanstraße,Schulbad,Sewanstraße 229,"10319",52.495840,13.516190,true
+"1057","11001001",Stadtbad Tiergarten,Hallenbad,Seydlitzstraße 7,"10557",52.527450,13.360270,true
+"1058","11009009",Strandbad Grünau,Naturbad,Sportpromenade 5,"12527",52.409120,13.604180,false
+"1063","11009009",FEZ Schwimmbad Berlin,Hallenbad,Straße zum FEZ 2,"12459",52.460910,13.548900,true
+"1064","11009009",Sommerbad Wuhlheide,Freibad,Treskowallee 211,"12459",52.469900,13.518300,false
+"1088","11006006",Freibad Wannsee,Naturbad,Wannseebadweg 25,"14129",52.438110,13.179520,false
+"1089","11002002",Wellenbad am Spreewaldplatz,Hallenbad,Wiener Straße 59h,"10999",52.497660,13.432060,true
+"1090","11001001",Sommerbad Humboldthain,Freibad,Wiesenstraße 1,"13357",52.545348,13.381704,false
+"1092","11012012",Stadtbad Märkisches Viertel,Hallenbad,Wilhelmsruher Damm 142D,"13439",52.598210,13.353190,false
+"1094","11003003",Schwimmhalle Buch,Hallenbad,Wolfgang-Heinz-Straße 41,"13125",52.628680,13.492030,true
+"1095","11003003",Sommerbad Pankow,Freibad,Wolfshagener Straße 91-93,"13187",52.573580,13.413140,false
+"1096","11011011",Schwimmhalle Zingster Straße,Hallenbad,Zingster Straße 16,"13051",52.566250,13.502900,true
+"1947","11004004",Schwimmhalle Forumbad Olympiastadion,Hallenbad,Hanns-Braun-Straße,"14053",52.516420,13.239510,true
+"1948","11010010",Freizeitforum Marzahn,Hallenbad,Marzahner Promenade 55,"12679",52.546930,13.556150,true
+"1949","11007007",Sport- und Lehrschwimmhalle Schöneberg,Hallenbad,Sachsendamm 11,"10829",52.476550,13.355470,true
+"1950","11003003",Stadtbad Oderberger Straße,Hallenbad,Oderberger Str. 57,"10435",52.538010,13.410590,false
+"1952","11003003",Schwimmhalle Thomas-Mann-Straße,Schulbad,Thomas-Mann-Straße 3,"10409",52.542900,13.442990,true
+"1953","11005005",Sportzentrum Siemensstadt,Hallenbad,Buolstr. 14,"13629",52.545250,13.258770,false
+"2084","11009009",Strandbad Müggelsee,Naturbad,Fürstenwalder Damm 838,"12589",52.445370,13.676140,false
+"2085","11009009",Flussbad Gartenstraße,Naturbad,Gartenstraße 46-48,"12557",52.441030,13.576040,false
+"2086","11012012",Freibad Heiligensee,Naturbad,Sandhauser Str. 132-140,"13503",52.600100,13.213090,false
+"3958","11001001",Vabali Berlin,Sonstiges Bad,Seydlitzstr. 6,"10557",52.527540,13.360500,true
+"6394","11008008",Sportbad Britz,Freibad,Kleiberweg 3,"12359",52.439552,13.473681,false
+"6987","11005005",Centrovital Spa,Hotelbad,Neuendorfer Straße 25,"13585",52.546890,13.209530,true
+"6988","11005005",Hallenbad im Johannesstift,Klinikbad,Schönwalder Allee 26,"13587",52.567680,13.192430,true
+"6994","11005005",Hotelbad Mercure Hotel,Hotelbad,Ohmstraße 4-6,"13629",52.535710,13.273070,false
+"6996","11005005",Bewegungsbad Vivantes Klinikum,Klinikbad,Neue Bergstraße 6,"13585",52.550130,13.207000,true
+"7002","11005005",Schwimmbad Holiday Inn,Hotelbad,Rohrdamm 80,"13629",52.540470,13.262290,true
+"7283","11005005",Merdian Spa,Sonstiges Bad,Klostertraße 3,"13581",52.533660,13.198390,true
+"7889","11005005",Bethanien Havel Garten,Klinikbad,Spandauer Burgwall 29,"13581",52.526330,13.200770,true
+"7891","11005005",Seniorenhaus Havelblick,Klinikbad,Havelschanze 3,"13587",52.554220,13.208510,true
+"7893","11002002",Boiler Berlin,Sonstiges Bad,Mehringdamm 34,"10961",52.493610,13.387760,true
+"7896","11002002",Haubentaucher Berlin,Freibad,Revaler Str. 99,"10245",52.508140,13.451820,false
+"7898","11002002",Hotel The Yard,Hotelbad,Alexandrinenstraße 125,"10969",52.499060,13.399890,true
+"7911","11011011",Holmes Place Berlin,Sonstiges Bad,Hirschberger Straße 3,"10317",52.504680,13.473600,true
+"7912","11011011",Sportforum Berlin,Hallenbad,Weißenseer Weg 53,"13053",52.538810,13.471890,false
+"7913","11003003",Andels Hotel Berlin,Hotelbad,Landsberger Allee 106,"10369",52.528420,13.457160,true
+"7932","11011011",Nils Holgersson Schule,Schulbad,Otto-Marquardt-Straße 12-14,"10369",52.533870,13.471670,true
+"7935","11006006",St. Marien Krankenhaus,Klinikbad,Gallwitzallee 123 -143,"12249",52.423490,13.350940,true
+"8070","11006006",Holmes Place Berlin Schlossstraße,Sonstiges Bad,Schildhornstrasse 1,"12163",52.462080,13.324440,true
+"8072","11006006",Kinderschwimmschule Steglitz,Hallenbad,Plantagenstraße 2,"12169",52.454530,13.329580,true
+"8075","11006006",PrimaVita Berlin,Klinikbad,Teltower Damm 95-101,"14167",52.424210,13.263740,true
+"8112","11006006",Hallenbad Zehlendorfer Wespen,Hallenbad,Lloyd-G.-Wells-Str. 55,"14163",52.423010,13.226340,true
+"8229","11006006",Immanuel Krakenhaus,Klinikbad,Königstraße 63,"14109",52.419580,13.164180,true
+"8311","11006006",Peter-Frankenfeld Schule,Schulbad,Wedellstraße 26,"12247",52.435190,13.354960,true
+"8312","11006006",Fitness First Berlin,Sonstiges Bad,Schloßstraße 110,"12163",52.460930,13.324940,true
+"8315","11006006",Vitaworxx,Hallenbad,Ferdinandstraße 33,"12209",52.427670,13.328520,false
+"8316","11006006",Elixia Lichterfelde,Hallenbad,Lankwitzer Str. 19-24,"12209",52.429240,13.329670,true
+"8317","11006006",Fitness First Zehlendorf,Hallenbad,Clayallee 328-334,"14169",52.438190,13.262650,true
+"8318","11006006",Fitness First im Schloss Ladies Club,Hallenbad,Schloßstr. 33-36,"12163",52.457960,13.321440,true
+"8322","11006006",Kurbad Lichterfelde Ost,Klinikbad,Bahnhofstraße 39,"12207",52.430160,13.323510,true
+"8325","11006006",Clays Berlin,Hallenbad,Clayallee 171,"14195",52.452150,13.270770,true
+"8329","11004004",Crowne Plaza Berlin City Center,Hotelbad,Nürnberger Str. 65,"10787",52.503860,13.340500,true
+"8379","11007007",Tertianum Residenz Schöneberg,Klinikbad,Passauer Str. 5-7,"10789",52.501150,13.339570,true
+"8380","11007007",Tranxx Berlin,Hallenbad,Akazienstraße 27/28,"10823",52.486840,13.354970,true
+"8381","11012012",Flughafensee,Natürliche Badestelle,,"13507",52.568430,13.283690,true
+"8496","11001001",Geatriezentrum Berlin,Klinikbad,Reinickendorfer Str. 61,"13347",52.554560,13.365720,true
+"8498","11002002",Holmes Place Neue Welt,Sonstiges Bad,Hasenheide 109,"10967",52.485500,13.421890,true
+"8499","11008008",Schwimmschule Robbi,Hallenbad,Alt-Britz 101B,"12359",52.444960,13.436250,true
+"8500","11012012",Schule am Park,Schulbad,Eichborndamm 276 – 284,"13437",52.593980,13.329780,true
+"8501","11010010",Schule am Pappelhof,Schulbad,Eilenburger Str. 4,"12627",52.540150,13.628830,true
+"8578","11008008",Schilling Schule Berlin,Schulbad,Paster-Behrens-Straße 81,"12359",52.442760,13.443840,true
+"8581","11004004",Helios Berlin,Freibad,Im Jagen 57,"14193",52.484370,13.250380,false
+"8626","11004004",Finkenkrug Schule,Schulbad,Mannheimer Str. 21,"10713",52.484400,13.316100,true
+"8634","11003003",Helene Häusel Schule,Schulbad,Mendelssohnstraße 10,"10405",52.526900,13.419380,true
+"8637","11007007",Erna Linder Haus,Klinikbad,Bahnhofstraße 7A,"12305",52.387680,13.406460,true
+"9940","11006006",Radfahrerwiese,Natürliche Badestelle,Havelchaussee,"14193",52.456028,13.188304,false
+"9941","11012012",Badestelle Sandhausen,Natürliche Badestelle,Sandhauser Str. 61,"13505",52.594441,13.220860,false
+"9942","11006006",Schlachtensee,Natürliche Badestelle,Am schlachtensee,"14129",52.441468,13.213535,false
+"9943","11004004",Teufelssee,Natürliche Badestelle,Teufelsseechaussee,"14193",52.491031,13.233136,false
+"9947","11006006",Alter Hof,Natürliche Badestelle,Uferpromenade,"14109",52.433297,13.142397,false
+"9948","11009009",Bammelecke,Natürliche Badestelle,Sportpromenade 15,"12527",52.407579,13.622649,false
+"9949","11005005",Breitehorn,Natürliche Badestelle,Breitehornweg 40,"14089",52.465649,13.179870,false
+"9951","11005005",Bürgerablage,Natürliche Badestelle,Niederneuendorfer Allee 80,"13587",52.585114,13.211398,false
+"9952","11009009",Dämeritzsee,Natürliche Badestelle,,"12589",52.426804,13.735059,false
+"9953","11005005",Groß Glienicker See Nord,Natürliche Badestelle,Uferpromenade,"14089",52.471872,13.118485,false
+"9955","11005005",Groß Glienicker See Süd,Natürliche Badestelle,Verlängerte Uferpromenade 48,"14089",52.460646,13.114743,false
+"9956","11009009",Große Krampe,Natürliche Badestelle,Gosener Damm,"12559",52.396980,13.653033,false
+"9957","11006006",Große Steinlanke,Natürliche Badestelle,Badeweg 1,"14193",52.454812,13.186067,false
+"9958","11004004",Badestelle Grunewaldturm,Natürliche Badestelle,Havelchaussee,"14193",52.481989,13.194461,false
+"9959","11005005",Kleine Badewiese,Natürliche Badestelle,Am Wiesenhaus 8,"14089",52.483144,13.185883,false
+"9961","11009009",Kleiner Müggelsee,Natürliche Badestelle,Hinter der Düne 8,"12559",52.428370,13.677193,false
+"9962","11006006",Krumme Lanke,Natürliche Badestelle,,"14163",52.452258,13.233758,false
+"9963","11006006",Lieper Bucht,Natürliche Badestelle,Havelchaussee 2,"14193",52.469353,13.196756,false
+"10223","11007007",DRK Kliniken Berlin,Klinikbad,Britzer Straße 91,"12109",52.439756,13.397093,false
+"10224","11006006",Wannseeschule,Schulbad,Zum Heckeshorn 36 ,"14109",52.430556,13.161794,false
+"10231","11006006",Evangelisches Hubertuskrankenhaus,Klinikbad,Spanische Allee 10-14,"14129",52.431208,13.219199,true
+"10232","11006006",Schwimmbad Berlin Steglitz,Hallenbad,Grunewaldstraße 14a,"12165",52.459351,13.314782,true
+"10238","11012012",Badestelle Reiherwerder am Forsthaus,Natürliche Badestelle,Schwarzer Weg 69,"13505",52.585398,13.255380,false
+"10504","11012012",Badestelle Reiswerder,Natürliche Badestelle,Bernauer Straße 160,"13507",52.568260,13.256000,false
+"10505","11012012",Badestelle Saatwinkel,Natürliche Badestelle,Im Saatwinkel 65,"13599",52.562340,13.246790,true
+"10506","11012012",Badestelle Scharfenberg,Natürliche Badestelle,Schwarzer Weg 99,"13505",52.575520,13.244020,true
+"10507","11009009",Badestelle Schmöckwitz,Natürliche Badestelle,Wernsdorfer Straße 30,"12527",52.373220,13.652750,true
+"10508","11009009",Seddinsee,Natürliche Badestelle,Seddinpromenade,"12527",52.388480,13.682370,true
+"10509","11012012",Freibad Tegeler See,Naturbad,Schwarzer Weg 21,"13505",52.578370,13.246020,false
+"10510","11009009",Freibad Wendenschloss,Naturbad,Möllhausenufer 30,"12557",52.414990,13.600300,false

@@ -1,0 +1,37 @@
+"university_id","university_name","rank_in_berlin_brandenburg","rank_in_germany","enrollment","founded","latitude","longitude","postcode","district","district_id","neighborhood"
+1,Free University of Berlin,1,5,37908,1948,52.4543245,13.2934768,"14195",Steglitz-Zehlendorf,"11006006",Dahlem
+2,Humboldt University of Berlin,2,8,36232,1809,52.517883,13.3936551,"10117",Mitte,"11001001",Mitte
+3,Technical University of Berlin,3,19,34842,1946,52.5125322,13.3269446,"10623",Charlottenburg-Wilmersdorf,"11004004",Charlottenburg
+4,Charite - Medical University of Berlin,4,21,9340,1710,52.4693828,13.3114265,"14197",Charlottenburg-Wilmersdorf,"11004004",Wilmersdorf
+5,Berlin University of Applied Sciences,7,84,14167,1994,52.5157958,13.3281415,"10587",Charlottenburg-Wilmersdorf,"11004004",Charlottenburg
+6,Berlin School of Economics and Law,9,92,12246,1971,52.4854057,13.3377447,"10825",Tempelhof-Schöneberg,"11007007",Schöneberg
+7,Berlin Technical University of Applied Sciences,10,95,12833,1971,52.5125322,13.3269446,"10623",Charlottenburg-Wilmersdorf,"11004004",Charlottenburg
+8,Berlin University of the Arts,11,98,4201,1975,52.5092431,13.3269634,"10623",Charlottenburg-Wilmersdorf,"11004004",Charlottenburg
+9,Hertie School of Governance,12,100,586,2003,52.5127908,13.3892236,"10117",Mitte,"11001001",Mitte
+10,Steinbeis University,15,135,6344,1998,52.4299869,13.5298803,"12489",Treptow-Köpenick,"11009009",Adlershof
+11,ESMT Berlin,16,153,233,2002,52.51564949999999,13.4011509,"10178",Mitte,"11001001",Mitte
+12,Bard College Berlin,17,171,100,1999,52.5843043,13.3937208,"13156",Pankow,"11003003",Niederschönhausen
+13,SRH University of Applied Sciences Berlin,18,180,518,2002,52.4745524,13.4574865,"12059",Neukölln,"11008008",Neukölln
+14,University of Performing Arts Ernst Busch,19,190,217,1905,52.5323904,13.3832183,"10115",Mitte,"11001001",Mitte
+15,International Psychoanalytic University,20,194,395,2009,52.5235779,13.3425475,"10555",Mitte,"11001001",Moabit
+16,Psychological Institute in Berlin,21,201,708,2010,52.52000659999999,13.404954,unknown,Mitte,"11001001",Mitte
+17,"Alice Salomon University of Applied Sciences, Berlin",24,215,4353,1971,52.5375673,13.6063203,"12627",Marzahn-Hellersdorf,"11010010",Hellersdorf
+18,Berlin-Weissensee Art Academy,25,222,843,1946,52.55803390000001,13.4393842,"13086",Pankow,"11003003",Weißensee
+19,Hanns Eisler Academy of Music,26,240,532,1950,52.5165837,13.4033709,"10178",Mitte,"11001001",Mitte
+20,German University for Professional Studies,28,276,212,2008,52.5001662,13.2925319,"10711",Charlottenburg-Wilmersdorf,"11004004",Halensee
+21,Mediadesign University of Applied Social Sciences,29,303,1304,2004,52.4884585,13.5333438,"10318",Lichtenberg,"11011011",Karlshorst
+22,Quadriga University of Applied Social Sciences Berlin,30,304,133,2009,52.5151463,13.3973653,"10117",Mitte,"11001001",Mitte
+23,"University of Applied Sciences for Media, Communication and Management",32,312,334,2008,52.52000659999999,13.404954,unknown,Mitte,"11001001",Mitte
+24,Catholic University of Applied Social Sciences Berlin,33,313,1347,1991,52.4884585,13.5333438,"10318",Lichtenberg,"11011011",Karlshorst
+25,"University of Applied Sciences, Berlin",34,315,368,2006,52.5446529,13.3528085,"13353",Mitte,"11001001",Wedding
+26,Protestant University of Applied Sciences in Berlin,35,316,1655,1971,52.4232678,13.261658,"14167",Steglitz-Zehlendorf,"11006006",Zehlendorf
+27,H:G College of Health and Sports,36,329,888,2007,52.52000659999999,13.404954,unknown,Mitte,"11001001",Mitte
+28,MSB Medical School Berlin,37,330,1650,2012,52.4693828,13.3114265,"14197",Charlottenburg-Wilmersdorf,"11004004",Wilmersdorf
+29,BSP Business School Berlin,38,332,346,2009,52.438743,13.328609,"12247",Steglitz-Zehlendorf,"11006006",Lankwitz
+30,bbw University of Applied Sciences,39,338,1045,2007,52.4357804,13.537809,"12489",Treptow-Köpenick,"11009009",Adlershof
+31,ESMOD International University of Art for Fashion,40,341,155,2011,52.497665,13.44015,"10997",Friedrichshain-Kreuzberg,"11002002",Kreuzberg
+32,"VICTORIA, International University of Applied Sciences",41,343,106,2011,52.505199,13.3780538,"10963",Friedrichshain-Kreuzberg,"11002002",Kreuzberg
+33,DEKRA University of Applied Sciences,42,345,332,1997,52.5157958,13.3281415,"10587",Charlottenburg-Wilmersdorf,"11004004",Charlottenburg
+34,Akkon College of Human Sciences,43,346,400,2009,52.52000659999999,13.404954,unknown,Mitte,"11001001",Mitte
+35,IB University of Applied Social Sciences Berlin,44,349,518,2007,52.5064071,13.3650782,"10785",Mitte,"11001001",Tiergarten
+36,Touro College Berlin,45,359,119,2003,52.505167,13.2135086,"14055",Charlottenburg-Wilmersdorf,"11004004",Westend
