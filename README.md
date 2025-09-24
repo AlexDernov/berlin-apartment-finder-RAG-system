@@ -1,4 +1,4 @@
-# Real Estate Recommender System
+# Berlin Recommender System
 
 ## Overview  
 This project implements a **recommender system for real estate listings** with a focus on **multi-criteria decision making (MCDM)** techniques and **user-driven filtering**.  
