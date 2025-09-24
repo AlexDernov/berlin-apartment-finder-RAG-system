@@ -87,7 +87,7 @@ The goal is to provide a transparent, flexible, and data-driven approach to rank
 
 ---
 
-## Installation, Setup & Project Structure
+## Installation and Setup
 
 Follow these steps to set up and understand the project locally:
 
