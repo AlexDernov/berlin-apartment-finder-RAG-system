@@ -1,0 +1,783 @@
+osm_id,osm_type,name,street,housenumber,postcode,city,opening_hours,wheelchair,phone,email,website,lat,lon,district_id
+304183504,node,,Hönower Straße,75,12623,Berlin,,,,,,52.51141,13.612096,11010010
+313539258,node,Zahnzentrum Wedding,Müllerstraße,34a,13353,Berlin,Mo 09:00-19:00; Tu 09:00-18:00; We 09:00-17:00; Th 09:00-20:00; Fr 09:30-15:00,yes,,,,52.54884,13.355306,11001001
+325161442,node,A. Nejad,,,<NA>,Berlin,Mo-Tu 09:00-19:00; We 09:00-14:00; Th 09:00-19:00; Fr 09:00-12:00,yes,+49303619106,,,52.508842,13.180477,11005005
+345236220,node,Dr. Beate Lengert,Kurfürstendamm,218,10719,Berlin,,,,,http://www.dr-beate-lengert.de/,52.50272,13.328136,11004004
+391394177,node,Serpil Hartfiel,Kollwitzstraße,77,10435,Berlin,"Mo,Tu,Th 08:00-19:00; We 18:00-18:00; Fr 08:00-14:00",no,,,,52.537548,13.418994,11003003
+420517053,node,"Zahnärzte Nicolas Weiss, Volker Landmann",,,<NA>,Berlin,"Mo-Fr ""nach Vereinbarung""",,,,,52.384968,13.40487,11007007
+430545835,node,Dentz,Tempelhofer Damm,143,12099,Berlin,"Mo,Tu,Fr 09:00-16:00; We,Th 11:00-19:00",yes,+49302647972600,,,52.466305,13.385947,11007007
+442391661,node,Zahnklinik Medeco,,,<NA>,Berlin,"Mo-Fr 07:00-21:00; Sa,Su,PH 09:00-18:00",limited,,,,52.45106,13.385179,11007007
+484267657,node,Mund-Kiefer-Gesichtschirugie,,,<NA>,Berlin,,,,,,52.525158,13.310129,11004004
+552149348,node,Zahnärztliche Gemeinschaftspraxis,,,<NA>,Berlin,Mo-Th 08:00-19:00; Fr 08:00-14:00,,+49304542013,Kontakt@Zahnarztpraxis-Speda.de,https://www.zahnarztpraxis-speda.de/,52.541378,13.35379,11001001
+567546834,node,Dagmar Monse,,,<NA>,Berlin,"Mo,Tu,Th 08:00-19:30; We 08:00-14:00",,+49304272633,,,52.522484,13.449841,11002002
+567546843,node,Leutloff,Ebertystraße,10,<NA>,Berlin,Mo-Th 07:00-20:00; Fr 10:00-17:00,no,+49394270115,,,52.52524,13.451933,11002002
+567546849,node,T. Witascheck,,,<NA>,Berlin,Mo 11:00-18:00; Tu 08:00-18:00; We 15:00-18:00; Th 08:00-14:00; Fr 08:00-12:00,,+49304299828,,,52.52598,13.451865,11002002
+575192285,node,Zahnärzte Am Weddingplatz Mvz,Reinickendorfer Straße,11,13347,Berlin,Mo-Fr 07:00-21:00; Sa 09:00-18:00; Su 11:00-17:00,yes,+49304651449,info@zahnaerzte-wedding.de,https://www.zahnaerzte-wedding.de/,52.542,13.370241,11001001
+582854287,node,Dr. Jan-Hendrik Hollenstein & Kollegen,Marienfelder Allee,75-79,12277,Berlin,"Mo-Th 09:00-13:00,14:00-19:00; Fr 09:00-15:00",yes,,,,52.419254,13.368467,11007007
+596559372,node,Zahnarztpraxis Schenk,Edisonstraße,63,12459,Berlin,Mo-We 07:30-19:00; Th 09:30-19:30,yes,+493053015624,,http://www.dr-schenk-berlin.de,52.46152,13.512946,11009009
+596559476,node,Zahnklinik Ost Gmbh,Treskowallee,112,<NA>,Berlin,Mo-Fr 07:00-21:00,yes,+493050014944,karlshorst@zahnklinik-ost.de,https://www.zahnklinik-ost.de/,52.482162,13.525067,11011011
+603743003,node,Dr. Robert Schulz,Goebelstraße,117,13629,Berlin,,,,,,52.53916,13.272197,11005005
+655145025,node,Zahnarzt Dr. Kalinke,Hauptstraße,5B,10317,Berlin,"Mo,Th 08:00-16:00; Tu 08:00-16:00; Fr 08:00-13:00",yes,,,,52.500034,13.477722,11011011
+715203795,node,Zahnarztpraxis Toma,Mecklenburgische Straße,17,10713,Berlin,"Mo-Fr 09:00-13:00, Mo,Tu,Th 14:00-18:00",yes,+49308243402,,,52.48152,13.314376,11004004
+725621502,node,Dr. Med. Dent. Stella Talesnik (Fachärztin F. Kieferorthopädie),Landauer Straße,9,14197,Berlin,"Mo-Th 09:00-13:00,14:00-18:00",yes,,,,52.472717,13.317249,11004004
+740049026,node,Peter Krause,Kamenzer Damm,40,12249,Berlin,,,+49307751071,,,52.434006,13.359628,11006006
+746841829,node,Dental 21,Neumannstraße,13,13189,Berlin,Mo-Th 08:00-20:00; Fr 08:00-16:00,,,,https://www.dental21-pankow.de/,52.56094,13.422558,11003003
+747200081,node,Dipl.-Stom. Rolf Jammer,,,<NA>,Berlin,"Mo,We 12:00-18:00; Tu,Th 08:00-13:00",limited,,,,52.581467,13.397377,11003003
+747816979,node,Mvz Volksdent,Prenzlauer Allee,176,10409,Berlin,Mo-Th 09:00-18:00; Fr 09:00-17:00,limited,03022325373,,https://volksdent.de,52.54561,13.427347,11003003
+753361471,node,Dr. Springer,Berliner Straße,3,13187,Berlin,"""nach Vereinbarung""",no,,,,52.570168,13.410453,11003003
+769958194,node,Zahnarztpraxis Birgit Kleinschmidt,Karl-Lade-Straße,40,10369,Berlin,"Tu,Fr 08:00-15:00, We,Th 14:00-20:00, We 14:00-16:00",limited,,,,52.52856,13.465473,11011011
+837697561,node,,Pilotenstraße,14,12487,Berlin,,no,,,,52.448013,13.51381,11009009
+867281416,node,Kottident,Adalbertstraße,94,<NA>,Berlin,"Mo,Tu,Th 09:00-14:00,15:00-19:00; We 14:00-20:00; Fr 09:00-15:00; Sa ""nach Vereinbarung""",,,,https://kottident.de,52.500725,13.418715,11002002
+867872386,node,Dr. A. Hessberger,Oranienstraße,53,10969,Berlin,"Mo,Tu,Th 11:00-19:00; We 09:00-14:00; Fr 09:00-14:00",no,,,,52.503258,13.41255,11002002
+867872389,node,Kinderdentist,Oranienstraße,158,10969,Berlin,Mo-Th 08:00-20:00; Fr 08:00-18:00,yes,,,,52.50283,13.413253,11002002
+872179392,node,Kiez-Smile,Mariannenstraße,9-10,10999,Berlin,,,,,,52.499676,13.422481,11002002
+967206093,node,Andrea-Maria Sistori,Ringbahnstraße,14,10711,Berlin,"Mo,Tu,Th 08:00-15:00; We,Fr 12:00-20:00",limited,,,https://www.zahnarzt-sistori.de/,52.497864,13.28916,11004004
+1069158603,node,Michael Heine,,,<NA>,Berlin,,,,,,52.526947,13.546531,11010010
+1086008650,node,Dr. Weibrecht,,,<NA>,Berlin,Mo 08:00-15:00; Tu 10:00-18:00; We 14:00-19:00; Th 12:00-19:00; Fr 08:00-13:00,no,,,,52.501514,13.452287,11002002
+1086945323,node,Tina Sommerfeld,,,<NA>,Berlin,,,,,,52.617035,13.316716,11012012
+1111395270,node,Zahnarztpraxis Dr. Leo Pishwa,,,<NA>,Berlin,,,,,,52.4122,13.140325,11006006
+1134070235,node,Zahnretter Berlin,Auguststraße,1,10117,Berlin,,,+49306514354,,https://www.zahnretter-berlin.de/,52.52578,13.390547,11001001
+1135819846,node,,,,<NA>,Berlin,,,,,,52.54721,13.209179,11005005
+1145597657,node,Grietje Franken,Bernauer Straße,132a,13507,Berlin,Mo-Fr 9:00-14:00,,03043566767,,https://www.zahnarzt-tegel-sued.de/,52.575947,13.277707,11012012
+1150113155,node,Dr. Sabine Weiß & Juliane Sonnen,Hubertusstraße,11,12163,Berlin,"Mo,Th 09:00-13:00,14:00-19:00; Tu,Fr 09:00-13:00; We 09:00-13:00,14:00-20:00",no,,,,52.460358,13.325889,11006006
+1233981916,node,Zahnarztpraxis Schäfer,Schönhauser Allee,75,10439,Berlin,"Mo,Th 08:00-14:00; Tu,We 11:00-19:00; Fr 08:00-13:00",yes,,,https://www.zapinar.de/,52.549213,13.414143,11003003
+1270213088,node,Fachzentrum Für Zahnheilkunde Und Implantologie,Karl-Marx-Allee,105A,10243,Berlin,"Mo,We 12:00-19:00; Tu,Th 08:00-16:00; Fr 08:00-13:00",no,,,,52.51754,13.445196,11002002
+1274104703,node,Zahnarztpraxis Bodenheimer Frömming,Richard-Sorge-Straße,73,10249,Berlin,Mo-Th 09:00-18:00; Fr 09:00-15:00,no,+493042010110;+49304272627,,https://zahnarztpraxis-froemming.com,52.520237,13.447127,11002002
+1285681206,node,Dr. Saskia Herbst-Liebmann Kieferorthopädie,Länderallee,10,14052,Berlin,"Mo-Th 08:00-18:00; Fr 08:00-13:00; Sa,Su,PH off",,+49303045891,,https://www.kieferorthopaedin.berlin/,52.50989,13.261588,11004004
+1297259149,node,Zahnarzt Ingrid Wolf,Richardstraße,108,12043,Berlin,"Mo 12:00-18:00, Tu 10:00-16:00, We 10:00-14:00, Th 13:00-18:00, Fr 09:00-14:00",limited,,,,52.47827,13.439205,11008008
+1352697275,node,Dr. Med. Dent. Heike Tischer,,,<NA>,Berlin,"Mo 11:00-17:00, Tu 11:00-19:00, We 09:00-12:00, Th 09:00-17:00",no,,,,52.5528,13.415766,11003003
+1379836612,node,Wunschlächeln,Gotthardstraße,27,13407,Berlin,,,,,,52.566254,13.34549,11012012
+1394484085,node,Zahnartzpraxis Am Bundesplatz,Bundesplatz,12a,10715,Berlin,"Mo-Fr 10:00-15:00; Tu,Th 14:00-19:00",,+493091145657,,https://www.zahnarztpraxis-am-bundesplatz.de/,52.478428,13.329098,11004004
+1401087657,node,Ulrich Lohse,Danziger Straße,104,10405,Berlin,"Mo 10:00-19:00; Tu 08:00-13:00; We 10:00-14:00,15:00-19:00; Th 08:00-15:00",limited,,,,52.536858,13.430113,11003003
+1507945428,node,Praxis Für Zahnheilkunde Und Kieferorthopädie,Germaniapromenade,28,12347,Berlin,"Mo-Fr 09:00-19:00 || ""und nach Vereinbarung""",no,,,,52.460506,13.430996,11008008
+1524609077,node,Zahnarztpraxis K. Jovanovic-Leskova,Manfred-Von-Richthofen-Straße,10,12101,Berlin,"Mo-Th 09:00-12:00,15:00-18:00; Fr 09:00-12:00",,+49307867506,,,52.48387,13.38321,11007007
+1703498521,node,Renate Reimer & Verena Rinas,Dörpfeldstraße,6,12489,Berlin,"Mo,Th 12:00-19:00, Tu,We 07:00-13:00; PH off",no,+49306774292,,,52.435898,13.542338,11009009
+1752496989,node,Zahnecke,Helmholtzstraße,31,10587,Berlin,PH off; Mo-Th 08:00-19:00; Fr 08:00-14:00,no,,,,52.52169,13.324647,11004004
+1774557607,node,Bernd Jaeckel,Cranachstraße,52,12157,Berlin,"Mo,We,Fr 08:00-14:00; Tu 13:00-19:00, Th 11:00-18:00",no,+49308558047,info@zahnarzt-jaeckel.de,http://zahnarzt-jaeckel.de/,52.46692,13.342477,11007007
+1829598959,node,Sibylle Tewes,,,<NA>,Berlin,"Mo,Tu 09:00-13:00, Mo 15:00-18:00, Tu 15:00-20:00, We,Th 09:00-14:00, Fr 09:00-12:00",,,,,52.49063,13.331796,11004004
+1870414833,node,Dr. Seda Sanli,Eisenacher Straße,108,10777,Berlin,,,,,,52.496597,13.349814,11007007
+1965271018,node,Zahnklinik Medeco,,,<NA>,Berlin,Mo-Su 07:00-21:00,,,,,52.484703,13.42843,11008008
+1977673372,node,Dentalzentrum Plus,Potsdamer Straße,160,10783,Berlin,Mo-Fr 09:00-19:00,yes,,info-sb@dentalzentrumplus.de,https://dentalzentrumplus.de/,52.496128,13.360923,11007007
+1979921448,node,Kinderzahnarzt,,,<NA>,Berlin,,yes,,,,52.50167,13.314331,11004004
+1991923975,node,Zahnarztpraxis Olaf Vogel,Gutenbergstraße,2,12557,Berlin,"Mo-Fr 08:00-13:00, Mo,We,Th 14:00-20:00, Tu 15:00-20:00||""nach Vereinbarung"" ; PH off",yes,+49306559397,,https://www.zaehne-zum-zeigen.de,52.445164,13.569894,11009009
+2040942693,node,Dr. Haase,Hohenzollerndamm,28a,10713,Berlin,Mo 09:00-18:00; Tu-Th 09:00-20:00; Fr 08:00-13:00,yes,,,,52.491596,13.317155,11004004
+2040942694,node,"Zentrum Für Implantologie, Oralchirurgie Und Mund-, Kiefer- & Gesichtschirurgie",Hohenzollerndamm,28a,10713,Berlin,,,,,,52.491646,13.317272,11004004
+2102927601,node,Dres. Zimny & Kollegen,Uhlandstraße,53,<NA>,Berlin,Mo-Fr 08:00-19:00,limited,,,,52.496155,13.323788,11004004
+2146656155,node,Kathrin Genger,Wollankstraße,123A,13187,Berlin,"Mo,Tu 12:00-19:00; Th 08:00-15:00",no,+49304422788,,,52.567394,13.398655,11003003
+2201339795,node,Zahnarztpraxis Schröter,Fischerinsel,5,10179,Berlin,Mo-Fr 08:00-12:00,,,,,52.512955,13.408242,11001001
+2353495978,node,Zahnarztpraxis Renate Hübner,Graefestraße,76,10967,Berlin,"Mo-Tu 08:30-12:00,14:00-18:00; We 08:30-14:00; Th 08:30-12:00,14:00-18:00; PH off",no,,,,52.49287,13.417851,11002002
+2362657759,node,Grundmann Dentistry,Parrisiusstraße,2,12555,Berlin,Mo-Th 08:00-20:00; Fr 08:00-14:00,no,+49306571444,,https://www.grundmann-dentistry.de/,52.457188,13.578565,11009009
+2410196747,node,Dr. Roman Kogan,Schönhauser Allee,48,10437,Berlin,Mo-Th 08:00-20:00; Fr 08:00-19:00; Sa 09:00-14:00; PH off,limited,,,,52.54213,13.412711,11003003
+2420872249,node,Annett Paszkier,,,<NA>,Berlin,"Mo,Tu,Th 08:00-12:00,14:00-18:00; We 08:00-12:00,14:00-16:00",no,,,,52.528694,13.340173,11001001
+2421116413,node,Larissa Kusika Zahnarzt,,,<NA>,Berlin,Mo 14:00-19:00; Tu 09:00-14:00; PH off,,+49304339482,,,52.583466,13.301245,11012012
+2423248085,node,Dipl. Med. Christiane Lechler,Lemkestraße,188,12623,Berlin,,yes,,,,52.51628,13.624568,11010010
+2429478687,node,F. Michel,Oderstraße,10,10247,Berlin,"Mo,We 12:00-20:00; Tu,Th 08:00-12:00,14:00-20:00; Fr 08:00-13:00",yes,,,,52.511356,13.467952,11002002
+2432727162,node,Zahnzentrum,Waidmannsluster Damm,38,13509,Berlin,"Mo-We 09:00-13:00, 15:00-20:00; Th 09:00-18:00; Fr 09:00-14:00; PH off",,+49304339430,,https://praxis-goehlich.de/,52.597248,13.296529,11012012
+2435123102,node,Zahnmedizin Nordend,Dietzgenstraße,70,13156,Berlin,,,,,,52.587566,13.402007,11003003
+2438853428,node,Dr. Martina Geier,Gabriel-Max-Straße,1,10245,Berlin,,no,,,,52.50926,13.457922,11002002
+2445456644,node,Dental 21,Uhlandstraße,95,10717,Berlin,"""Termine online""",limited,,,,52.48665,13.322158,11004004
+2460213599,node,Zahnarztpraxis Mundwerk,Grunerstraße,20,10179,Berlin,,yes,,,,52.518223,13.416208,11001001
+2492200546,node,Dr. Med. Dent. Evelin Und Agnes Rößner,Weerthstraße,7,12489,Berlin,"Mo 08:00-12:00,14:00-19:30; Tu 10:00-13:00,14:00-18:00; We 08:00-12:00,14:00-18:30; Th 08:00-12:00,14:00-18:30; Fr 08:00-12:00,13:00-16:00; PH off",no,+49306775587,info@zahnarzt-in-adlershof.de,https://zahnarzt-in-adlershof.de/,52.434856,13.543826,11009009
+2496652041,node,Zahnarztpraxis Am Mehringhof,,,<NA>,Berlin,"Mo-Fr 09:00-18:30; We 14:00-18:30; ""Mittwoch ab 14:00 Uhr Kinderbehandlung""; Sa 09:00-14:00 ""nach Vereinbarung""; Su,PH off",yes,+49306904790,,http://www.zam-berlin.de,52.492485,13.388312,11002002
+2540972560,node,,,,<NA>,Berlin,"Tu,Th,Fr 10:00-12:00, Tu,Th 15:00-18:00",,,,,52.591835,13.2969475,11012012
+2544041945,node,Zahnarztpraxis Yvonne Burda,Rheinsteinstraße,4,10318,Berlin,"Mo-Th 08:00-19:00, Fr 08:00-16:00",yes,+49305088260,,http://www.zahnarztpraxis-burda.de,52.48269,13.526815,11011011
+2577155097,node,Zahnarztpraxis Staffehl,,,<NA>,Berlin,"Mo,Th 09:00-19:00; Tu,We 09:00-20:00; Fr 08:00-14:00",no,+49306035252,,https://imakeyousmile.de/,52.431316,13.461344,11008008
+2618499974,node,Zahnklinik Ost,Dörpfeldstraße,46,12489,Berlin,"Mo-Fr 07:00-21:00; Sa-Su,PH 10:00-18:00",yes,+493056590500,kontakt@zahnkultur-berlin.de,https://www.zahnklinik-ost.de/,52.43809,13.548114,11009009
+2625897815,node,Janka Huttula,Fröaufstraße,5,12161,Berlin,"Mo 08:00-12:00,15:00-20:00; Tu,Fr 08:00-14:00; We ""nur nach Vereinbarung""; Th 13:00-20:00",,+49308515402,,https://www.praxis-huttula.de/,52.467236,13.326227,11007007
+2629598975,node,Zahnmedizinisches Fachzentrum Am Savignyplatz,Savignyplatz,5,10623,Berlin,Mo-Fr 08:00-20:00; Sa 10:00-14:00,no,,,,52.506504,13.322936,11004004
+2629814814,node,Ku64 Dr. Ziegler & Partner Zahnärzte,Kurfürstendamm,64,10707,Berlin,Mo-Fr 08:00-20:00; Sa 09:00-19:00; Su 10:00-18:00,yes,,,,52.50083,13.310387,11004004
+2648384917,node,S. Reimann,,,<NA>,Berlin,"Mo 09:00-12:00,15:00-18:00; Tu-We 15:00-18:00; Th 09:00-12:00,15:00-18:00; Fr 15:00-18:00; Sa 09:00-12:00",,,,,52.51745,13.318358,11004004
+2669844282,node,Zahnarzt- Und Prophylaxepraxis Dr. Med. Dent. Arne Mallien,Schillerstraße,15,10625,Berlin,,yes,+49303123256,,,52.510963,13.316685,11004004
+2669909393,node,Die Praxis,Pfalzburger Straße,45,10717,Berlin,,limited,,,,52.489704,13.321465,11004004
+2712536292,node,"Kompetenzzentrum Für Zahnimplantate, Herr Dr. Gutsche & Kollegen",Mauerstraße,12,10117,Berlin,"Mo 08:30-17:00; Tu,Th 08:30-18:00; We 08:30-14:30; Fr 08:30-14:00",yes,,,https://www.implantat-berlin-mitte.de/,52.51038,13.387454,11001001
+2733928085,node,Meindentist,Arkonaplatz,4,10435,Berlin,Mo-Fr 08:00-20:00,,,,,52.537693,13.401928,11001001
+2738673442,node,Dr. Kathrin Lehmann,Koppenstraße,75,10243,Berlin,"Mo,Th 10:00-14:00, 15:00-18:00; Tu 08:00-11:00, 12:00-14:00; We 08:00-11:00, 12:00-13:00; Fr ""nach Vereinbarung""",no,,,,52.51425,13.434845,11002002
+2752211181,node,Sabine Peters,Grüntaler Straße,70,13359,Berlin,"Mo 08:00-12:00,13:00-18:00; Tu 08:00-12:00,13:00-16:00; We 13:00-20:00; Th 08:00-12:00,13:00-16:00; Fr 08:00-14:00",limited,,,,52.55643,13.392673,11001001
+2755857692,node,Ole Storch,Prenzlauer Allee,209,10405,Berlin,,no,,,http://www.zahnarzt-ole-storch.de/,52.53681,13.422335,11003003
+2756763472,node,Zahnärzte,Wollankstraße,31,<NA>,Berlin,"Mo,We,Th 09:00-18:00; Tu 09:00-19:00; Fr 09:00-12:00",no,+49304938006,,,52.563282,13.390492,11001001
+2770549010,node,Praxis Dr.Med. Martina Schüler Zahnärztin,,,<NA>,Berlin,"Tu 10:30-12:30,13:00-20:00; We 09:00-15:00; Th 12:00-20:00; Fr 09:00-14:00",no,,,,52.51257,13.500267,11011011
+2776721737,node,Moritz & Inga Strehle,Schöneberger Straße,16,12163,Berlin,"Mo 08:00-12:00,13:00-16:00; Tu 11:00-14:00,15:00-18:30; We 09:00-13:00,15:00-18:00; Th 11:00-14:00,15:00-18:30; Fr 08:00-12:00; Sa,Su,PH off",no,+49308524649,praxis@zahnarzt-strehle.de,https://zahnarzt-strehle.de/,52.46485,13.328986,11006006
+2805930435,node,Dr. Becker,Prinz-Eugen-Straße,10,<NA>,Berlin,Mo 08:00-17:00; Tu-Th 11:00-21:00,no,,,,52.54822,13.364309,11001001
+2822998223,node,Zahnarztpraxis Reinhard Weßel,Hermannstraße,30,12049,Berlin,"Mo-Th 09:00-13:30, 15:00-18:30; Fr 09:00-19:00 open ""Nach Vereinbarung""",no,,info@r-wessel.de,https://www.r-wessel.de/,52.48177,13.424572,11008008
+2839098322,node,Zahnarztpraxis Zahnplusgesundheit,Paul-Robeson-Straße,49,10439,Berlin,Mo-Fr 08:00-20:00,,,,,52.55205,13.41321,11003003
+2844659327,node,Peter Zahl,Klutstraße,9,12587,Berlin,"Mo 14:00-19:00; Tu 08:00-13:00,14:00-19:00; We 08:00-13:00; Th 08:00-13:00,14:00-19:00; Fr 08:00-14:00",,,,,52.45328,13.629193,11009009
+2849057624,node,Praxis Für Zahnerhaltung.Berlin,Carmerstraße,2,10623,Berlin,"Mo 08:00-20:00; Tu,We 12:30-20:00; Th,Fr 08:00-17:00",no,,,,52.507847,13.324512,11004004
+2851155103,node,Zahnklinik/Zahnärztlicher Notfalldienst,Aßmannshauser Straße,4-6,14197,Berlin,"Mo-Th 20:00-23:00, Fr 20:00-01:00, PH,Sa,Su 11:00-16:00,19:00-01:00",yes,,,https://zahnmedizin.charite.de/,52.47665,13.313343,11004004
+2864467603,node,Zahnarztpraxis Berlin-Buckow,,,<NA>,Berlin,"Mo-Fr 08:00-13:00, Mo-Th 14:00-20:00",yes,,,https://www.zahnarztpraxis-buckow.de/,52.423897,13.436731,11008008
+2864556805,node,Zahnarztpraxis Daniela Grunow,,,<NA>,Berlin,,yes,,,,52.418137,13.436027,11008008
+2866359090,node,Zahnklinik Gropius-Passagen,,,<NA>,Berlin,,yes,,,https://www.zahnklinik-berlin.info/,52.42892,13.45683,11008008
+2877316919,node,Dr. Kappel,,,<NA>,Berlin,,,,,,52.521225,13.1996765,11005005
+2889853055,node,Medentes - Zahnarztpraxis Reinickendorf,Oranienburger Straße,73,13437,Berlin,,,+49304111247,,https://www.medentes.de/,52.59196,13.334199,11012012
+2904608126,node,Torsten Beier,Joachim-Gottschalk-Weg,13,12353,Berlin,,,,,,52.42315,13.476087,11008008
+2912884795,node,Dr. Heike Wachtel,Lenbachstraße,8,10245,Berlin,"Mo 10:00-13:30,14:30-19:30; Tu 14:00-19:00; We,Fr 09:00-13:00; Th 09:00-13:30,14:30-18:00",limited,+49302910884,info@dr-wachtel-heike.de,https://www.dr-wachtel-heike.de/,52.505333,13.466276,11002002
+2917780974,node,Göpner + Göpner | Stefan Gerlach,Württembergallee,1,14052,Berlin,Mo-Th 09:00-18:00; Fr 08:00-13:00,no,,,,52.509666,13.266478,11004004
+2924646500,node,Juliane Baumbach,Bänschstraße,32,10247,Berlin,Fr 07:00-14:00; Mo 10:00-20:00; We 07:00-19:00; Th 07:00-17:00; Tu 08:00-19:00,no,,,https://zahnarzt-friedrichshain.de/,52.518456,13.462858,11002002
+2928065325,node,Blümich & Collegen,Schulzendorfer Straße,106,13503,Berlin,Mo-Fr 08:00-19:00,,+49304313724,,https://bluemich-collegen.de/,52.61358,13.226133,11012012
+2947843271,node,Zahnarztpraxis Kathrin Späthe,Habichtstraße,3,13505,Berlin,"Mo 08:00-16:00, Tu-We 12:00-18:00, Th 08:00-16:00, Fr 08:00-12:00",,+493043004910,,https://zahnarztpraxis-spaethe.de/,52.585438,13.228967,11012012
+2967205874,node,Dr. K & K Zahnärzte,Zepernicker Straße,56,13125,Berlin,Mo 12:30-20:30; Tu 07:00-19:00; We 08:00-20:30; Th 07:00-15:00; Fr 08:00-12:00; PH off,,+49309490084,,https://dr-krause.jimdofree.com/,52.6411,13.51272,11003003
+2967205876,node,Dr. K & K Zahnärzte,Alt-Buch,57,13125,Berlin,"Mo 08:00-17:00; Tu,Th 12:00-20:30; We,Fr 08:00-12:00; PH off",,+493094413544,,https://dr-krause.jimdofree.com/,52.636406,13.502379,11003003
+3021117658,node,Meindentist-Praxis Hellersdorf,Adele-Sandrock-Straße,5,12627,Berlin,,,0309912014,,,52.532932,13.621003,11010010
+3021118319,node,Ute Henrion,Louis-Lewin-Straße,8,12627,Berlin,,,,,,52.53161,13.621904,11010010
+3024159964,node,Zahnarztpraxis Dr. Anne Kehler,Siegfriedstraße,212,10365,Berlin,Mo 07:00-20:00; Tu-Th 08:00-20:00; Fr 08:00-16:00,no,,,,52.512424,13.49752,11011011
+3047251380,node,Kieferorthopäde Dr. Carmen Peikert Berlin Spandau/Kladow,Alt-Kladow,25,14089,Berlin,,,,,,52.45345,13.1435585,11005005
+3050190214,node,Zahnarztpraxis Reuter,Uhlandstraße,98,10715,Berlin,"Mo 12:00-19:00; Tu,We,Fr 08:00-15:00; Th 12:00-19:00",no,+49308735901,info@zahnarzt-reuter.de,https://www.zahnarzt-reuter.de/,52.485916,13.322035,11004004
+3059314271,node,Dr. Med. Dent. Marcus Nowak,,,<NA>,Berlin,Mo 08:00-19:00; Tu-Th 08:00-20:00; Fr 08:00-16:00; Sa 10:00-15:00,,,,,52.510593,13.270895,11004004
+3081739147,node,Zahnarztpraxis Dr. Anja Peschel & Kollegen,Meraner Straße,7,10779,Berlin,,yes,+49308544483,,https://www.zahnarzt-peschel.de/,52.488243,13.339223,11007007
+3095193833,node,Zahnarztpraxis Mareen Scharf,Puchanstraße,35,12555,Berlin,"Tu 09:00-14:00, We 12:00-17:00, Mo,Th 13:00-19:00; PH off",no,+49306571017,kinderzahnfee@hotmail.de,http://die-kinderzahnfee.de/,52.453205,13.576812,11009009
+3291015361,node,Zahnarztpraxis Mario Liebers,Zionskirchstraße,21,10119,Berlin,"Mo,We 13:30-18:00, Fr 08:00-12:00, Tu,We 08:00-12:00, Tu 13:00-15:00, Th 13:00-18:00",no,,,,52.535072,13.402638,11001001
+3318520561,node,Zahnarztpraxis Marion Woelm,Martin-Buber-Straße,24,14163,Berlin,,yes,,,,52.431297,13.257214,11006006
+3334326816,node,Dr. Med. Dent. Nicole Dlabka,Sundgauer Straße,87,14169,Berlin,"Mo 09:00-15:30; Tu,Th 09:00-20:00; We 11:00-20:00; Fr 11:00-15:30",,+4930809091800,info@zahnarzt-zehlendorf-paro.de,https://www.zahnarzt-zehlendorf-paro.de/,52.438858,13.271276,11006006
+3353229503,node,Dentalzentrum Pankow,,1,13187,Berlin,"Mo-We 10:30-18:00; Th,Fr 08:30-16:00",yes,,,,52.567345,13.41094,11003003
+3357799468,node,Zzb - Zahnmedizinisches Zentrum Berlin,Bahnhofstraße,9,12305,Berlin,Mo-Fr 07:00-20:00; Sa 08:00-13:00,yes,+49307055090,,https://zzb.de/,52.386814,13.40534,11007007
+3391940094,node,Zahnteam-Halensee,,,<NA>,Berlin,Mo 12:00-19:00; Tu 12:00-19:00; Fr 09:00-13:30; We 09:00-15:00; Th 12:00-19:00,,,,http://www.zahnteam-halensee.de/,52.497417,13.290894,11004004
+3392527028,node,Zahnarztpraxis Neumann,Prenzlauer Allee,15,10405,Berlin,Fr 08:00-13:00; Mo-Th 08:00-19:00,,,,,52.5306,13.41943,11003003
+3396696863,node,Zahnarzt Gabriele Letzner,,,<NA>,Berlin,,,+49304324412,,http://www.letzner.net/index.html,52.575478,13.274931,11012012
+3405316893,node,Dr. Vanja Bohinc-Abbate,Niebuhrstraße,62,10629,Berlin,,,,,,52.5044,13.310637,11004004
+3414392396,node,Zahnärzte An Der Jungfernheide,Teichgräberzeile,1,13627,Berlin,,,+49303453060,,,52.538387,13.2977,11004004
+3442708588,node,Zahn33,Karl-Kunger-Straße,65,12435,Berlin,Mo-Fr 08:00-20:00,limited,,,,52.49228,13.445893,11009009
+3530867518,node,Zahnarztpraxis Riedel,,,<NA>,Berlin,,no,,,https://www.dr-riedel-zahnarztpraxis.de/,52.50435,13.324037,11004004
+3585050578,node,Zahnretter Berlin,Kietz,7,<NA>,Berlin,Mo-Th 08:00-18:00; Fr 08:00-14:00,no,+49306514354,,https://www.zahnretter-berlin.de,52.44342,13.577574,11009009
+3652911933,node,Endopraxis Berlin,Weseler Straße,17,10318,Berlin,,no,+49305090606,,,52.483208,13.527332,11011011
+3712880326,node,Frank Mertens,Goebenstraße,25,10783,Berlin,"Mo,Tu,Th 09:00-12:00,15:00-18:00; Fr 08:00-14:00",,,,,52.4943,13.363198,11007007
+3714770725,node,Ina Elisabeth Dietrich-Knauth,Tauernallee,2a,12107,Berlin,"Mo,Th 10:00-14:00,15:00-19:30; Tu 08:30-14:00; We 08:30-12:00; Fr 08:30-13:00",,+49307414040,,http://www.zahnarztpraxis-dietrich.de/,52.42337,13.396744,11007007
+3722675323,node,Andrea Thiele,Scharnweberstraße,21 / 22,13405,Berlin,"Mo 10:00-15:00; Tu,We 10:00-19:00; Th 10:00-14:00",no,+493041783550,praxis@andreathiele.de,http://www.andreathiele.de/,52.56479,13.326245,11012012
+3799268655,node,Romana Roither,,,<NA>,Berlin,"Mo,Tu,Th 09:00-14:00,15:00-19:00; Fr 09:00-15:00",,+49307812135,,,52.483986,13.353701,11007007
+3826013975,node,Dr. Med. M. Dachner,Motzstraße,11,10777,Berlin,"Mo-Tu 09:00-12:00,14:00-17:00",no,+49302162931,,,52.498352,13.350439,11007007
+3826013979,node,Viktoria Böttcher,Nollendorfstraße,13-14,10777,Berlin,"Mo,Tu,Th 9:00-18:00; We,Fr 9:00-13:00",no,+49302164100,,,52.497993,13.352326,11007007
+3831132304,node,Zahnärzte Am Alex,Rathausstraße,7,10178,Berlin,Mo-Th 08:00-20:00; Fr 08:00-14:00,limited,,,,52.51983,13.410994,11001001
+3837620218,node,F. Brouwer & M. Lehmensiek,Potsdamer Straße,116,10785,Berlin,Mo-Tu 12:00-20:00; We 08:00-16:00; Th 08:00-18:00; Fr 08:00-15:00,,,,,52.500317,13.362856,11001001
+3845486787,node,Smile & Smile,,,<NA>,Berlin,,,,,,52.501133,13.321425,11004004
+3859397155,node,Lipp Lutz – Zahnärzte,Nollendorfplatz,8-9,10777,Berlin,Mo-Th 08:00-20:00; Fr 08:00-12:00,yes,+49303212069,,https://www.lipp-lutz.de/,52.498795,13.354485,11007007
+3874446057,node,Bülow 90 Die Zahnärzte,Bülowstraße,90,10783,Berlin,Mo-Th 08:00-15:00; Fr 08:00-12:00,no,+49302644040,,https://www.buelow90.de/,52.498413,13.360423,11007007
+3878798868,node,,,,<NA>,Berlin,,yes,,,,52.45999,13.580003,11009009
+3879948717,node,Dr. Paul-Olaf Beeking Und Paul Schewtschenko,Sonntagstraße,1,10245,Berlin,"Mo,We 08:00-13:00; Th,Tu 13:00-18:30; Fr 08:00-12:00",yes,,,,52.504498,13.468034,11002002
+3900932280,node,Dipl.-Stomat. Sylvia Hinzmann,,,<NA>,Berlin,Mo 10:00-19:00; Tu 08:00-19:00; We 08:00-12:00; Th-Fr 08:00-15:00,no,,,,52.538605,13.4178705,11003003
+3900935677,node,J.U. Schneider / Dr. A. Schwarz,Husemannstraße,13,10435,Berlin,"Mo 09:00-19:00; Tu,Th 09:00-20:00; We 09:00-17:00; Fr 09:00-15:00; Sa-Su off",no,+49304424178,,,52.538006,13.417314,11003003
+3906863522,node,Zahnärzte In Friedrichshain,Warschauer Straße,9,10243,Berlin,Mo-Th 08:00-20:00; Sa 09:00-15:00; Fr 08:00-15:00,no,,,,52.51376,13.45275,11002002
+3906983461,node,Dr. Reinhard Fleckenstein,Magistratsweg,21,13593,Berlin,,no,+49303631058,,,52.522606,13.161857,11005005
+3907040636,node,Zahnarztpraxis Jörg Harder,Gubener Straße,43,10243,Berlin,"Mo 10:00-18:00; Tu 08:00-14:00; We 14:00-19:00; Th 09:00-17:00; Fr ""n. Vereinbarung"";Sa,Su,PH off",,,,,52.511543,13.448979,11002002
+3908265303,node,Dr. -Medic Stom Marion Grein,Lauffener Straße,5,12459,Berlin,"We,Th 10:00-13:00",,,,,52.459873,13.520369,11009009
+3946741289,node,Awerkow,,,<NA>,Berlin,"Mo, Tu, Th, Fr 09:00-13:00; Mo, Tu, Th 14:00-19:00",,+49303916725,,https://www.zahnarzt-awerkow.de,52.522602,13.331137,11001001
+3952294121,node,Zahnarzt Praxis Rohloff,Hubertusallee,11a,14193,Berlin,,,,,,52.49287,13.284719,11004004
+4006392911,node,Zahnarztpraxis Christian Franke,Plesser Straße,2,12435,Berlin,"Mo 09:00-13:00,13:30-18:00; Tu 08:00-12:30,13:00-16:00; We 08:00-13:00; Th 11:00-15:00,15:30-19:00; Fr 08:00-13:00",limited,,,,52.489216,13.452386,11009009
+4012876222,node,Zahnarztpraxis Dres. Häßelbarth,Müllerstraße,70c,13349,Berlin,Mo-Th 9:00-19:00; Fr 9:00-13:00,yes,+49304514051,,https://www.dr-haesselbarth.de/,52.557354,13.34033,11001001
+4027630412,node,Medentes - Zahnarztpraxis,,,<NA>,Berlin,,,+49308817271,,https://www.medentes.de/,52.503525,13.339291,11004004
+4061391775,node,Zahnärzte Im Kantcenter,Wilmersdorfer Straße,108-111,10627,Berlin,"Mo-Fr 07:00-21:00; Sa 09:00-16:00 || ""nach Vereinbarung""",,,,https://www.kantcenter.com/,52.50622,13.307275,11004004
+4081733586,node,Praxis Fuer Kieferorthopaedie,Dörpfeldstraße,11,12489,Berlin,"Mo,Tu 08:00-12:00,14:00-18:00, We,Th 08:00-12:00,15:00-19:00 || ""nach Vereinbarung""; PH off",,+49306713793,,,52.43638,13.544381,11009009
+4083545028,node,"Praxis Für Mund-, Kiefer-, Gesichtschirurgie",Dörpfeldstraße,11,12489,Berlin,"Mo 09:00-18:00, Tu 10:00-19:00, We 08:30-14:00, Th 08:30-17:00, Fr 08:30-14:00; PH off",,,,,52.43627,13.544294,11009009
+4085469146,node,Zahnarztpraxis Matthias Schütze,Gellertstraße,3,12489,Berlin,Mo-Th 08:00-18:00,,+493067824762,,https://adlershof-zahnarzt.de/,52.436245,13.544366,11009009
+4113764194,node,Kathrin Schimmack,Wilhelminenhofstraße,30,12459,Berlin,Mo-Tu 12:00-19:00; We-Th 08:30-13:00; Fr 12:00-18:00,no,+49305351534,,https://www.zahnarztpraxis-schimmack.de,52.461727,13.517861,11009009
+4124277988,node,Dr.Med.Dent. Birgit Kühne,Florian-Geyer-Straße,98,12489,Berlin,"Mo 09:00-13:00,14:00-18:00; Tu 08:00-14:00; We ""Nach Vereinbarung""; Th 12:00-18:00; Fr 08:00-13:00; PH off",no,+49306772978,,https://gzm-heilraum-96.de/,52.438,13.543472,11009009
+4126890657,node,Zahnarzt Dr. Matthias Thuma & Kollegen,Welfenallee,6,<NA>,Berlin,Mo-Fr 08:00-20:00,yes,+49304017776,info@dr-thuma.de,https://dr-thuma.de/,52.63153,13.288879,11012012
+4143174674,node,"Barbara Kistner, Anne Speda, Dr. Ali Mokabberi",,,<NA>,Berlin,Mo-Fr 08:00-20:00; Sa 09:00-15:00,,+49304135022,,https://meindentist.de/reinickendorf/,52.57069,13.3301115,11012012
+4145388521,node,Kerstin Winkelmann Kieferorthopäde,,,<NA>,Berlin,"Mo-Th 09:00-12:00,14:00-17:00",,+49304964060,,,52.586292,13.282139,11012012
+4149387592,node,Dr. Katrin Nestler,Greifswalder Straße,89,10409,Berlin,"Mo 08:00-12:00,14:00-18:00; Tu 09:00-14:00; We 08:00-12:00,14:00-18:00; Th 09:00-14:00",yes,+49304479525,,https://zahnarzt-dr-nestler.de/,52.54306,13.441746,11003003
+4152750390,node,Petra Gräf,Pasteurstraße,44,<NA>,Berlin,Mo-Tu 12:00-19:00; We-Th 08:00-15:00,no,+49304235027,,,52.531506,13.437582,11003003
+4152750789,node,Kathrin Urner,Pasteurstraße,44,<NA>,Berlin,Mo-Tu 08:00-14:00; We-Th 12:00-17:00,no,+49304250099,,,52.53149,13.437593,11003003
+4223494993,node,Maria Palion & A. Za Tarek Tantush,Grünberger Straße,8,10243,Berlin,"Th 15:00-18:00,09:00-13:00; Tu 13:00-19:00; Mo 15:00-18:00,09:00-13:00; We 09:00-13:00; Fr 09:00-13:00",no,+49302962768,,,52.512947,13.448801,11002002
+4241074540,node,Dr. Christian Scherret,Hagenstraße,52,10365,Berlin,Mo 12:30-19:00; Tu 08:00-18:00; We 08:00-13:00; Th 12:30-19:00; Fr 08:00-13:00,no,,,,52.513287,13.499264,11011011
+4250466736,node,Holger Kretzschmar,Schönhauser Allee,41,10435,Berlin,,yes,+49304424238,,http://www.zpraxis-kb.de,52.5398,13.412629,11003003
+4363684342,node,Thomas Kersten,Wiesbadener Straße,3,12161,Berlin,"Mo 09:00-15:00; Tu 12:00-19:00; We 09:00-19:00; Th 09:00-12:00,14:00-16:00; Fr 09:00-14:00",,,,http://www.zahnarzt-kersten.de/,52.471733,13.326248,11007007
+4379157895,node,Andreas Schubert,Rathausstraße,65,12105,Berlin,,no,,,,52.44276,13.3809,11007007
+4381928514,node,Ihre Zahnärzte Am Bundesplatz 3,Bundesplatz,3,10715,Berlin,Mo 09:00-19:00; Tu 08:30-20:00; We 09:00-20:00; Th 08:30-19:00; Fr 09:00-12:00,,,,,52.47953,13.327671,11004004
+4396185290,node,Zahnärztinnen Birgit U. Alexandra Schümberg,Alt-Müggelheim,17,<NA>,Berlin,"Mo,Th 07:00-20:00; Tu 08:00-20:00; We 13:00-20:00; Fr 08:00-12:00",yes,+493065940909,,,52.41235,13.662383,11009009
+4415604088,node,Meindentist,Wilmersdorfer Straße,42,<NA>,Berlin,"Mo-Fr 08:00-20:00; Sa-Su,PH off",limited,+4930397733333,,,52.51064,13.3052635,11004004
+4429357805,node,Zahnarzt H. Khello,Hohenzollernring,95,13585,Berlin,,no,+49303352898,,,52.555805,13.207028,11005005
+4448386318,node,Dr. Antje Tothfalvy,,,<NA>,Berlin,"Mo,We 11:00-19:00; Tu,Fr 09:00-14:00",,+49304121701,praxis@tothfalvy.de,https://www.tothfalvy.de/,52.567455,13.314955,11012012
+4448386319,node,Dr. Bernhard Vaupel,,,<NA>,Berlin,"Mo,Tu,Th 09:00-18:00; We 09:00-15:00; Fr 09:00-13:00",,+49304121793,,,52.56803,13.313498,11012012
+4448394614,node,Peter Luck,,,<NA>,Berlin,"Mo,Tu,Th,Fr 08:00-12:00; Mo-Th 14:00-18:00",,+49304121880,,,52.567226,13.316758,11012012
+4448528289,node,Dr. Freidon Fathi,Ritterstraße,45,10969,Berlin,"Mo,Tu,Th 08:00-13:00,14:00-18:00; We 08:00-14:00; Fr 08:00-12:00",yes,,,,52.504044,13.401901,11002002
+4450551052,node,,,,<NA>,Berlin,"Mo,Tu 08:00-14:00; We 12:00-19:00; Th 13:00-19:00; Fr 08:00-13:00||""nach Vereinbarung""; PH off",,+49305677932,,,52.510765,13.58815,11010010
+4484997989,node,Zahnärzte Am Tierpark,Otto-Schmirgal-Straße,5,10319,Berlin,"Mo,Tu,Th 08:00-19:00; We 08:00-15:00; Fr 08:00-13:00; PH off",yes,+493055005777,,https://www.zahnaerzte-am-tierpark.de/,52.497124,13.520952,11011011
+4518597218,node,Dr. Hager,Lowise-Reuter-Ring,15,12359,Berlin,"Mo 10:00-19:30; Tu,We 08:00-14:15; Th 09:00-19:00; Fr 10:00-17:00",no,,,,52.448814,13.447789,11008008
+4556857274,node,Torhaus – Ihre Zahnärzte,Robert-Koch-Platz,11,10115,Berlin,Mo-Fr 08:00-20:00,limited,,,https://www.zahnarzt-torhaus.de/,52.52838,13.378381,11001001
+4572797245,node,Zahnmedizinisches Kompetenzzentrum Berlin - Zahnärztin Schaaf-Zielinska,Uhlandstraße,173,10719,Berlin,Mo 10:00-16:00; Th 10:00-16:00; We 15:00-20:30; Th 15:00-20:30; Fr 10:00-16:00,no,+493021478066,,http://www.zmko.de,52.50136,13.325295,11004004
+4580241384,node,Zahnärzte Am Adenauerplatz,,,<NA>,Berlin,"Mo,Tu,Th 09:00-18:00, We,Fr 09:00-14:00",,,,,52.501545,13.307877,11004004
+4589683768,node,Dr. Feick,,,<NA>,Berlin,"Mo,Tu 09:00-14:00; We 15:00-19:00; Th 13:00-19:00; Fr 09:00-12:00",,+49304481243,ina.feick@t-online.de,http://www.ina-marina-feick.de,52.536835,13.407598,11003003
+4596258286,node,Zahnarztpraxis Hauck & Hauck,Baumschulenstraße,14,12437,Berlin,"Mo,Th 08:00-18:00; Tu 08:00-14:00; We 08:00-14:00",no,,,https://www.zahnarztpraxis-hauck.berlin/,52.466312,13.488245,11009009
+4652767551,node,Casa Dentalis,,,<NA>,Berlin,,,,,,52.477825,13.281912,11004004
+4665154493,node,Adentics Kieferorthopäden,,,<NA>,Berlin,,,,,,52.387085,13.409332,11007007
+4667811598,node,Martin Schymanski Inselzahnarzt,Inselstraße,1,10179,Berlin,"Mo,Tu,Th 09:00-13:00, We 13:00-19:00, Fr 09:00-14:00, Mo,Tu,Th 15:00-19:00",,+493023456696,inselzahnarzt@online.de,http://www.inselzahnarzt-berlin-mitte.de/,52.511974,13.412978,11001001
+4683353420,node,Nosrat Delbasteh,Friedrichstraße,32;33,10969,Berlin,,,+49302515262,,,52.50487,13.391069,11002002
+4692697892,node,Dr. Tatjana Hussain,Unter Den Eichen,62,12203,Berlin,"Mo,We 09:00-14:00; Tu,Th 14:00-19:00; Fr 09:00-13:00; PH off",,,,,52.44616,13.29403,11006006
+4714897790,node,Praxis Am Viktoriapark,Katzbachstraße,21,10965,Berlin,Mo 09:00-18:00; Tu 09:00-18:00; We 09:00-18:00; Th 09:00-14:00; Fr 09:00-13:00; PH off,,+493078952810,,http://www.Praxis-am-Viktoriapark.de,52.486706,13.376422,11002002
+4715187590,node,Sabine Röser,,,<NA>,Berlin,"Mo,Tu 13:00-19:00; We 08:00-14:00; Th 08:00-15:00",no,+49306455143,,https://www.zahnarzt-friedrichshagen.berlin/,52.455414,13.624971,11009009
+4732220324,node,Edelweisslab,Augsburger Straße,39,<NA>,Berlin,,,,,,52.502525,13.332335,11004004
+4738310426,node,Dr. Andrea Bloching,Bundesallee,90,12161,Berlin,"Mo 09:00-15:00; Tu 09:00-13:00,14:00-18:00; We 09:00-14:00; Th 10:00-13:00,14:00-18:00; Fr 09:00-13:00",limited,,,,52.46767,13.328032,11007007
+4739883539,node,Praxis Für Kieferorthopädie Wilmersdorf Dr. Nicola Schmidt-Rogge,Gieselerstraße,26,10713,Berlin,"""Termine nach Vereinbarung""",,,,https://www.spange-na-klar.de,52.489513,13.317821,11004004
+4749503276,node,Stefan Strauss,Erdmannstraße,13,<NA>,Berlin,Mo 12:00-19:00; Tu 10:00-18:00; We 09:00-13:00; Th 10:00-19:00; Fr 09:00-13:00; Sa-Su off,,+49307813864,,https://www.zahnarztstrauss.de/,52.48883,13.360019,11007007
+4773307934,node,Dr. Gerald Keller Und Dr. Deepa Rayamajhi,Wühlischstraße,30,10245,Berlin,"Mo 09:00-14:00; Tu 11:00-19:00; We 10:00-18:00; Th 08:00-16:00; Fr 09:00-14:00; Sa,Su off",no,+49302911747,,,52.50973,13.45743,11002002
+4789962779,node,Kieferorthopädie Moabit,,,<NA>,Berlin,,no,,,,52.528847,13.335641,11001001
+4792258872,node,Zahnarzt Jürgen Dreiling,,,<NA>,Berlin,"Mo-Th 09:00-12:00,14:00-18:00; Fr 09:00-13:00; PH off",no,+493076405607,,,52.38161,13.396434,11007007
+4793146523,node,Raphael Will,,,<NA>,Berlin,"""by appointment""",,,,,52.510017,13.2858715,11004004
+4809992558,node,Heike Kirsten,Wollankstraße,4,13187,Berlin,Mo 09:00-18:00; Tu 08:00-17:00; We 14:00-19:00; Th 08:00-14:00; Fr 08:00-12:00,,,,,52.568375,13.398919,11003003
+4813445329,node,Zahnärzte Am Oranienburger Tor,,,<NA>,Berlin,,,+49302827349,,http://www.berlin.dental,52.5265,13.388182,11001001
+4823213242,node,Böhme Andreas Dr. Fachpraxis Für Kieferorthopädie,Müggelseedamm,208,12587,Berlin,"""nach Vereinbarung""",,+493064092028,,,52.44629,13.629443,11009009
+4832749385,node,Scaladent Zahntechnik,Breite Straße,29B,13187,Berlin,"Mo,Tu 08:00-18:00; We,Th 08:00-17:00; Fr 08:00-16:00",no,,,https://scaladent.de/,52.569252,13.404581,11003003
+4837051167,node,Dr. Anna Kokocinski,Thaerstraße,43,10249,Berlin,"Mo,Tu,Th 08:00-12:30,13:30-18:00",limited,+49304225960,,https://www.kieferorthopaedie-friedrichshain.de/,52.52005,13.45388,11002002
+4839187421,node,Opensmile,Karl-Marx-Straße,84-86,12043,Berlin,"Mo-Fr 08:00-20:00; Sa 10:00-18:00; Su,PH off",limited,+4930689773930,info2@zahnarzt-brandmann.de,https://zahnarzt-brandmann.de/,52.480927,13.434739,11008008
+4843378684,node,Zahnarztpraxis Dr. Med. Dent. Alexander Voss,Clayallee,319,<NA>,Berlin,"Mo,Tu,Fr 08:00-20:00; We,Th 08:00-20:00; Sa ""Nach Vereinbarung""",yes,+493094874030,info@zahnarztpraxis-drvoss.de,https://www.zahnarztpraxis-drvoss.de/,52.43908,13.262032,11006006
+4890379781,node,Zahnarztpraxis Sabrina Roedel,,,<NA>,Berlin,"Mo 08:00-12:00,14:00-18:00, Tu 13:00-19:00, We 08:00-14:00, Th 13:00-19:00, Fr 08:00-14:00",yes,+49306721740,,https://www.zahnarztpraxis-roedel.de/,52.424778,13.527718,11009009
+4899765888,node,Berodent Zahnärzte,Schwedenstraße,1,13357,Berlin,Mo-Fr 08:00-20:00; Sa 10:00-16:00,yes,+49304624014,sws@berodent.de,https://berodent.de/,52.554344,13.376942,11001001
+4904825451,node,Markus Kuhnke,Hauptstraße,87,12159,Berlin,"Mo,We 11:30-19:00; Th 08:00-16:00; Tu 08:00-15:00; Fr ""Nach Vereinbarung""",yes,+493089742090,,https://www.zahnarzt-kuhnke.de,52.474525,13.33964,11007007
+4910597717,node,Atef Eltiri,Bernulfstraße,7,12524,Berlin,,yes,+493067989788,,,52.413944,13.538025,11009009
+4918199241,node,Claudia Döring,,,<NA>,Berlin,"Mo, Tu 09:00-13:00, 15:00-18:00; We 12:00-19:00; Th 10:00-13:00, 15:00-19:00",,+49304921902,,,52.56082,13.371977,11012012
+4962021021,node,Zahnarztpraxis,Eichborndamm,18,13403,Berlin,Mo-Th 09:00-19:00; Fr 09:00-14:00,,+49304122607,info@berlin-zahnaerzte.com,https://www.berlin-zahnaerzte.com/berlin-reinickendorf-eichborndamm/,52.56979,13.312786,11012012
+4989289053,node,Zahnarztpraxis Hawar Kadro,Alt-Moabit,84a,10555,Berlin,"Mo,Tu 09:00-18:00; We 09:00-16:00; Th 11:00-20:00, Fr 09:00-16:00; Sa ""nach Vereinbarung""",no,+49303917424,,http://zahnarzt-kadro.de/,52.525608,13.339835,11001001
+4990230170,node,Dr. Med. Dent. Norbert Kruse,Neuköllner Straße,352,12355,Berlin,"Mo 08:00-13:00,14:00-19:00; Tu 10:00-17:00; We,Fr 08:00-14:00; Th 10:00-19:00",no,+493066909553,dr.norbertkruse@gmx.de,https://www.schoene-zaehne-rudow.de/,52.415253,13.496975,11008008
+4990230183,node,Zahnarztpraxis In Rudow,Alt-Rudow,49,12357,Berlin,Mo-Th 09:00-19:00; Fr 09:00-14:00,no,+493060490888,,https://www.zahnarztpraxis-in-rudow.de/,52.418636,13.494695,11008008
+4990230195,node,Implantat-Praxis-Rudow,Krokusstraße,90,12357,Berlin,"Mo,Tu,Th 08:00-18:30, We,Fr 08:00-14:30",no,+49306616096,,http://www.implantatpraxis-rudow.de,52.420807,13.493223,11008008
+4990230208,node,Dr. Christian W. Gerz,Groß-Ziethener Chaussee,14,12355,Berlin,"Mo,Tu,Th 09:00-18:00; We,Fr 08:00-13:00",yes,+49306645051,,,52.415176,13.494662,11008008
+5003699414,node,Meindentist,,,<NA>,Berlin,Mo-Fr 08:00-20:00; Sa 09:00-15:00,no,,,,52.53566,13.417673,11003003
+5003699714,node,Kinderdentist,,,<NA>,Berlin,Mo-Fr 08:00-20:00; Sa 09:00-15:00,no,,,,52.535805,13.417834,11003003
+5042849964,node,Zahnarztpraxis El-Sayed,Karl-Marx-Straße,24,12043,Berlin,"Mo 09:00-13:00,15:00-19:00; Tu 11:00-19:00; We 09:00-14:00; Th 11:00-19:00; Fr 08:00-12:00",no,,,,52.48464,13.427639,11008008
+5054068386,node,Zahnarztpraxis Udo Schulwitz,Georg-Wilhelm-Straße,23,10711,Berlin,"Mo,We,Fr 08:00-15:00; Tu,Th 12:00-19:00",,,,,52.497967,13.290114,11004004
+5071700149,node,Zahnarztpraxis Klaus Flanz,,,<NA>,Berlin,"Mo 09:00-18:00; Tu 11:00-18:00; We, Th 08:00-16:00; Fr 08:00-12:00",limited,+49302829064,,https://www.praxis-flanz.de/,52.528538,13.380276,11001001
+5105263127,node,Dr. Angela Petzold,Florastraße,20,12623,Berlin,,,,,,52.518505,13.621748,11010010
+5163428747,node,White Smile,Kieler Straße,1,12163,Berlin,,,,,http://zahnarzt.berlin,52.458675,13.323291,11006006
+5175538299,node,Zahnarztpraxis Kanowskij Und Olchow,,,<NA>,Berlin,"Mo,Tu,Th 10:00-19:00; We,Fr 11:00-15:00",,+49304022325,zahnarztpraxis-kanowskij-olchow@web.de,http://www.za-reinickendorf.de/,52.564346,13.328452,11012012
+5181703344,node,Zahnarztpraxis Feldmann,Otto-Suhr-Allee,59,10585,Berlin,"Mo-Fr 14:00-19:00, Mo,We,Th 09:00-13:00",no,,,,52.515003,13.311714,11004004
+5191557462,node,Zahnarztpraxis Urban Und Kollegen,Birkbuschstraße,37,12167,Berlin,"Mo-Th 09:00-19:00; Fr 09:00-14:00; Sa,Su,PH off",,+49307717007,post@zap37.de,,52.445553,13.328807,11006006
+5208803226,node,Dr. Leopold Lechler,Unter Den Eichen,57,12203,Berlin,"Mo,Tu,Th 09:00-12:00, Mo 14:00-18:00, Tu,Th 14:00-19:00, We 08:00-14:00, Fr 08:00-12:00",,+493084109906,praxis@dres-lechler.de,https://www.zahnaerzte-berlin-steglitz.de/,52.44655,13.295051,11006006
+5223291546,node,Dr. Kogan & Kollegen,,,<NA>,Berlin,"Mo,Tu 11:00-19:00; We,Th 08:00-17:00; Fr 08:00-16:00; Sa 09:00-14:00",,,,,52.54204,13.4126,11003003
+5230011456,node,Jörg Sommer Zahnarzt,Mädewalder Weg,22,12621,Berlin,,,+49305678927,,,52.506977,13.58847,11010010
+5239809913,node,Vach,Schönhauser Allee,134,10437,Berlin,Mo-Th 08:00-20:00; Fr 08:00-18:00,,,,,52.54431,13.412096,11003003
+5250472541,node,Dr. Carmen Glier,Titiseestraße,3,13469,Berlin,,,+49304021035,,http://www.carmenglier.de/,52.609818,13.335266,11012012
+5284640591,node,Dr. Proft & Freunde,Hauptstraße,19,10827,Berlin,Mo-Th 08:00-20:00; Fr 08:00-13:00,yes,,,,52.486687,13.35649,11007007
+5284901285,node,Melek Elcivan,Wilhelmstraße,45,10117,Berlin,,limited,,,,52.51181,13.383626,11001001
+5284901286,node,Harry H. O. Einfeld,Wilhelmstraße,45,10117,Berlin,,limited,,,,52.51184,13.38353,11001001
+5308981017,node,Dentallabor Daniel Rödel,,,<NA>,Berlin,Mo-Fr 08:00-17:30,no,,,,52.507877,13.49783,11011011
+5309005813,node,Zahnarzt Dr. Med. Hans-Christian Rapp,,,<NA>,Berlin,"Mo,Tu,Th 08:00-11:00,14:00-17:30; Fr 08:00-14:00",no,,,,52.507885,13.497782,11011011
+5335169597,node,Dr. I. N. Falorni,Chausseestraße,10,<NA>,Berlin,"Mo,Th 14:00-19:00; Tu,We,Fr 08:00-14:00",yes,,,,52.5284,13.386016,11001001
+5335385561,node,Staudt,,,<NA>,Berlin,"Mo-Tu 07:00-12:00,14:00-20:00, We 14:00-20:00, Th-Fr 07:00-15:00",no,,,https://dr-staudt.de/ihr-zahnarzt.html,52.55304,13.4111805,11003003
+5337406387,node,Odile Popescu,,,<NA>,Berlin,"Mo 12:00-20:00, Tu 08:00-14:00, We 08:00-18:00, Th 12:00-20:00, Fr 08:00-14:00,08:00-18:00",,,,,52.552464,13.411236,11003003
+5338838695,node,Sabina Nawka,,,<NA>,Berlin,"Mo,Th 12:00-19:00; Tu,We 08:00-14:00",,,,https://www.nawka-dent.de/,52.552753,13.4075985,11003003
+8691573578,node,Manana Kreibohm,Badensche Straße,54,10825,Berlin,,,,,,52.485474,13.339736,11007007
+5339103229,node,Bag Zahnärzte Dr. Bähre & Stärz,Paul-Robeson-Straße,28,<NA>,Berlin,"Mo, Th 12:00-17:00; We 08:00-14:00; Tu 08:00-14:30; Fr 08:00-12:00",,+49304440606,,,52.552753,13.404149,11003003
+5339248767,node,Dimitrij Lomtev,,,<NA>,Berlin,"Mo,Th 08:00-15:00; Tu-We,Fr 12:00-20:00",,,,,52.551918,13.401508,11003003
+5347031647,node,Zahnärztin,,,<NA>,Berlin,Mo 09:00-16:00; Tu 12:00-19:00; We 09:00-14:00; Th 12:00-19:00,,,,,52.491795,13.42608,11008008
+5354951054,node,Angelika Wenzel,,,<NA>,Berlin,,,,,,52.547935,13.409552,11003003
+5389236100,node,Zemlin,Hermannstraße,196,12049,Berlin,"Mo 09:00-14:00,16:00-18:00; Tu 09:00-14:00,15:00-18:00; We 09:00-20:00; Th 09:00-14:00,15:00-18:00; Fr 09:00-13:00",no,,,,52.474586,13.4278145,11008008
+5401492387,node,Kristin Börner,,,<NA>,Berlin,,,+49302826922,mail@berliner-zahnaerztin.de,https://www.berliner-zahnaerztin.de/berlin-mitte/,52.528988,13.388045,11001001
+5403962694,node,Manueal Arlt,,,<NA>,Berlin,,,+49304455305,,,52.554024,13.404075,11003003
+5427213198,node,Zahnarztpraxis Iskandar,,,<NA>,Berlin,"Mo,Th,Fr 08:00-14:00, Tu, We 11:00-19:00",yes,+493055069493,mail@iskandarpraxis.de,https://www.iskandarpraxis.de/,52.532444,13.388585,11001001
+5442977087,node,Zahnarztpraxis Hübner,Gartenstraße,9,10115,Berlin,Tu-Th 07:30-19:30; Mo 07:30-18:30; Fr 07:30-14:00,no,,,http://www.zahnarztpraxis-huebner.de/,52.53028,13.391774,11001001
+5451560612,node,Ulrike Töwel-Helm,Schivelbeiner Straße,33,10439,Berlin,"Mo 12:00-19:00, Tu 08:00-12:00,18:00-21:00, We 08:00-12:00,15:00-19:00, Th,Fr 08:00-15:00",no,+49304458613,praxis.toewe-helm@t-online.de,http://www.zahnarztpraxis-toewe-helm.de/,52.550915,13.407667,11003003
+5479064923,node,Soraya Jalali,Wilmersdorfer Straße,55,10627,Berlin,"Mo-Tu 09:00-14:00,15:00-18:00; Th 09:00-14:00,15:00-18:00; Fr 09:00-16:00",,,,,52.508034,13.305837,11004004
+5498440622,node,Zahnarztpraxis Johan Michael Schmidt,,,10623,Berlin,"Mo,We-Th 09:00-13:00,14:00-18:00; Tu,Fr 09:00-13:00",no,+49303126435,zahnaerzte.schmidt@gmail.com,https://www.zahnaerzte-charlottenburg.de/,52.50728,13.321651,11004004
+5522678114,node,Adentics Kieferorthopäde Berlin-Mitte,Leipziger Platz,7,10117,Berlin,Mo-Fr 09:00-19:00,yes,+493031174740,,,52.508835,13.378324,11001001
+5524943576,node,Lana Well Iryna Uspenska,,,<NA>,Berlin,,,,,,52.452366,13.38428,11007007
+5580769363,node,Zahnarztpraxis Dr. Norbert Steinecker,Falckensteinstraße,17,10997,Berlin,,,,,,52.497585,13.441188,11002002
+5630437211,node,Zahnarztpraxis Hans-Peter Fenske,Rhinstraße,15,10315,Berlin,"Mo 08:30-12:00,14:00-18:00; Tu 12:00-18:00; We 08:30-14:00; Th 12:00-18:00; Fr off; Sa 09:00-14:00; PH off",no,,,,52.512962,13.518024,11011011
+5656522307,node,Volksdent,Rosa-Luxemburg-Straße,19,10178,Berlin,Mo-Fr 09:00-19:00,yes,,,,52.525246,13.41037,11001001
+5664672418,node,Praxis Dr. Matthias Deumer-Platu,Kladower Damm,366,14089,Berlin,"Tu, Th 09:00-19:00; Mo, We 09:00-18:30; Fr 09:00-14:00",,,,,52.45524,13.144914,11005005
+5730290890,node,David Stolyar,,,<NA>,Berlin,,,,,,52.509136,13.298043,11004004
+5743052727,node,Zahnarztpraxis Dr. Stephan,Bismarckallee,23,14193,Berlin,,,,,,52.488914,13.278082,11004004
+5817344113,node,Praxisgemeinschaft Dr. Med. Dent. Barbara Kunth Dr. Med. Dent. Axel Kunth,,,<NA>,Berlin,Mo 08:00-18:30; Tu 08:00-16:00; We 08:00-18:30; Th 08:00-16:00; Fr 08:00-12:00,,+49305100432,,,52.50701,13.512167,11011011
+5859059958,node,Mvz Zahnärzte,,,<NA>,Berlin,Mo-Th 09:00-18:30; Fr 09:00-15:00,yes,+49304932050,,https://zahnzentrum-in-berlin.de/,52.551743,13.3833685,11001001
+5890350141,node,Martin Paetz Und Partner,Gotthardstraße,27,13407,Berlin,"Mo 09:00-13:00,14:00-20:00; Tu 08:00-15:00; We 08:00-13:00,14:00-18:00; Th 12:00-20:00",,,,,52.566593,13.346146,11012012
+5893926308,node,Dr. Michael Hopp,,,<NA>,Berlin,"Mo 08:00-17:00; Tu,Th 08:00-20:00; We,Fr 08:00-14:00",,,,,52.42817,13.326919,11006006
+6009834091,node,Pearldent,Kantstraße,58,<NA>,Berlin,Mo-Fr 08:00-20:00,,,,,52.50694,13.305631,11004004
+6029312755,node,Zahnarztpraxis Stefan Hölck,,,<NA>,Berlin,"Mo,Th 13:00-19:00; Tu,We 08:00-14:00; Fr open ""nach Vereinbarung""",yes,,,,52.493896,13.460053,11009009
+6029694393,node,Zahnarzt Mario Fosca,,,<NA>,Berlin,"Mo,Th,Fr 08:00-14:00; Tu,We 13:00-19:00",,,,,52.493896,13.459933,11009009
+6046293838,node,Ingo Ziemann,Florastraße,44,13187,Berlin,"Mo 08:00-13:00,14:00-19:30; Tu 08:00-13:00,14:00-18:00; We 08:00-14:00; Th 08:00-13:00,14:00-19:00; Fr 08:00-13:00; Sa 09:00-12:00",yes,+49304858175,,,52.566235,13.409438,11003003
+6073190196,node,Teethterminal,Am Rudolfplatz,6,10245,Berlin,"Mo,We 08:00-14:00; Tu,Th 12:00-19:00; Fr 09:00-13:30",,,,,52.502342,13.4564905,11002002
+6088929411,node,Mundpropaganda,Christburger Straße,37,10405,Berlin,"Mo-Th 08:00-20:00; Fr 08:00-14:30; Sa,Su off",no,+4930519999530,,https://mundpropaganda.de/,52.535923,13.426974,11003003
+6103392635,node,Dr. Kunze,Pasewalker Straße,8,13347,Berlin,"Mo-Th 09:00-12:00,14:00-18:00; Fr 09:00-12:00",yes,+49304552288,,https://www.zahnarztpraxis-drkunze.de/,52.545013,13.367719,11001001
+6124771660,node,Zahnarztpraxis Dr.Franke,,,<NA>,Berlin,"Mo,Tu 08:00-20:00; We 08:00-14:00; Th 11:00-19:00; PH off",yes,,,,52.51618,13.472848,11002002
+6126717440,node,Astrid Richter,Zingster Straße,1,<NA>,Berlin,,yes,,,,52.56354,13.503873,11011011
+6171060482,node,Zahnarztpraxis Henrike Venus,,,<NA>,Berlin,,,+49305081171,,,52.478874,13.524312,11011011
+6176650519,node,Dr. Med. Dent. Julia Hauschildt,,,<NA>,Berlin,"Mo-Fr 09:00-12:30; Mo-Tu,Th-Fr 14:30-18:00; Sa 09:00-17:00",no,+49304911950,,https://www.zahnarzt-hauschildt.de,52.56855,13.379244,11012012
+6187634244,node,Löger,Thaerstraße,30 B,10249,Berlin,"Mo,Th 09:00-14:00; Tu 08:00-14:00; We 10:00-19:00; Fr 08:00-13:00",,+4915906150753,,,52.5241,13.4568405,11003003
+6191833420,node,United Dentists,Skalitzer Straße,137,10999,Berlin,Mo-Fr 09:00-19:00,no,+493069005528,,,52.499588,13.418275,11002002
+6208567231,node,Dipl.-Stom. Georgij Jakovenko,,,<NA>,Berlin,"Mo 12:00-20:00, Tu,We 08:00-20:00, Th 08:00-16:00 || ""nach Vereinbarung""; PH off",no,,,,52.49773,13.509761,11011011
+6208567233,node,Andre Kociok,,,<NA>,Berlin,"Mo 08:00-16:00; Tu 11:00-19:00; We 08:00-16:00; Th 11:00-19:00; Fr ""nach Vereinbarung""; PH off",yes,,,,52.49801,13.509876,11011011
+6208567234,node,Dr. Olivia Schallmayer,,,<NA>,Berlin,"Mo 08:00-15:00; Tu 08:00-12:00,14:00-19:00; We 08:00-14:00; Th 11:00-19:00; Fr-Su,PH off",yes,,,,52.499203,13.507033,11011011
+6215988101,node,High-End Dent,Platz Vor Dem Neuen Tor,5,10115,Berlin,Mo-Th 08:00-19:00; Fr 08:00-12:00,no,,,https://highend-dent.de,52.52872,13.37784,11001001
+6228367329,node,United Dentists,Residenzstraße,115,<NA>,Berlin,Mo-Fr 09:00-19:00,limited,+49309395071213,,,52.56496,13.364036,11012012
+6239959886,node,Massimo Micalef,Stargarder Straße,18,10437,Berlin,Mo-Th 08:00-19:00; Fr 08:00-15:00,,,,https://www.zahnarzt-micalef.de/,52.54594,13.419182,11003003
+6283884488,node,Den-Tina,,,<NA>,Berlin,,,,,,52.44871,13.353487,11006006
+6285561786,node,Zahnarztpraxis Dr. Fleck,Müllerstraße,91,<NA>,Berlin,"Mo,Tu,Th 08:30-12:00,14:00-18:00; Fr 08:30-14:00",,+49304524690,,,52.560333,13.334076,11001001
+6296200321,node,Dr. Gabriela Uhlmann,Neuköllner Straße,292,<NA>,Berlin,"Mo-Fr 08:00-14:00, Tu,Th 13:00-20:00, Mo,We 13:00-19:00",,+493028836837,,,52.42286,13.486503,11008008
+6300989303,node,Marec Stürtz,Winsstraße,10,10405,Berlin,"Mo,We,Fr 08:00-13:00, Tu,Th 14:00-19:00, We,Fr 14:00-17:00, Tu,Th 09:00-13:00, Mo 14:00-20:00",limited,+4930473779510,,https://www.doctolib.de/zahnmedizin/berlin/marec-stuertz,52.53258,13.424351,11003003
+6339449283,node,Froben 11 Zahnarztpraxis,Frobenstraße,11,10783,Berlin,"""nach Vereinbarung""",no,+49(0)302164205,,https://www.froben11.de/,52.496563,13.358688,11007007
+6354886220,node,Die Zahnarztpraxis,Jagowstraße,24,10555,Berlin,"Mo,Tu,Th 08:00-19:00; We 08:00-18:00,08:00-14:00",,,,,52.52426,13.334339,11001001
+6370899577,node,Zahnarztpraxis Breitenbachplatz,Breitenbachplatz,21,14195,Berlin,Mo-Th 08:00-20:00; Fr 08:00-14:00,,,,https://zahnarztpraxis-breitenbachplatz.de/,52.466015,13.307632,11006006
+6371252644,node,Zahnarztpraxis Dipl.-Stom. Ines Bergmann,Warnitzer Straße,28,13057,Berlin,"Mo 08:00-16:00; Tu 11:00-19:00; We 08:00-12:00; Th 11:00-19:00; Fr ""by appointment""",,,,,52.566685,13.516787,11011011
+6388933464,node,Zahnarztpraxis Q117,,,<NA>,Berlin,Mo-Fr 09:00-19:00,,,,,52.49725,13.28958,11004004
+6403074325,node,Zahnärzte Am Breslauer Platz,Lauterstraße,17-18,12159,Berlin,Mo-Th 08:00-19:00; Fr 08:00-15:00,,+4930609836868,,,52.47179,13.334978,11007007
+6403150187,node,Martin Kretschmar,,,<NA>,Berlin,Mo-Th 08:00-19:00; Fr 08:00-14:00,,+493044714895,,https://www.kretschmar-dent.de/,52.552612,13.406151,11003003
+6404662492,node,Juphia Zahnmedizin,Savignyplatz,6,<NA>,Berlin,Mo-Fr 08:00-20:00,limited,03092400590,,http://www.juphia.de,52.506565,13.322218,11004004
+6409345453,node,Zahnarztpraxis Am Askanischen Platz,Askanischer Platz,1,10963,Berlin,"Mo 08:00-13:00; Tu 14:00-20:00; We 08:00-13:00,14:00-16:00; Th 14:00-20:00",yes,+49302542060,,https://www.zahn-med.de/,52.504875,13.381144,11002002
+6419453960,node,Dipl.-Med. B. Spuhle,Teterower Ring,41,12619,Berlin,"Mo 12:00-17:00, Tu,Fr 08:00-12:00, Tu 13:00-15:00, We 07:30-12:00, Th 11:00-13:00,14:00-18:00; PH off",,,,,52.52185,13.586436,11010010
+6419453961,node,Dr. Med. Dent. Beate Viol,Teterower Ring,41,12619,Berlin,Mo 08:00-15:00; Tu 08:00-18:00; We 12:00-18:00; Th 12:00-18:00; Fr 08:00-12:00,,,,,52.52199,13.586369,11010010
+6458743490,node,Simon Bass,Wittelsbacherstraße,19,10707,Berlin,"Mo 09:00-17:00; Tu,Th 12:00-19:00; We 09:00-15:00; Fr 09:00-13:00",,,,,52.495453,13.308955,11004004
+6480580927,node,Zahnarztpraxis Alpha Mitte,Chausseestraße,105,10115,Berlin,,yes,,,,52.531784,13.381276,11001001
+6481555288,node,,,,<NA>,Berlin,,,,,,52.528534,13.208792,11005005
+6504408010,node,Dr. Med. Ch. Röhnert,Seelower Straße,9,10439,Berlin,"Mo-Tu 08:00-15:00, We-Th 11:00-19:00, Fr 08:00-12:00",,+49304458655,info@zahnarztprenzlauerberg.de,https://www.zahnarztprenzlauerberg.de/,52.552025,13.410808,11003003
+6509362916,node,Regina Marx,Bänschstraße,58,10247,Berlin,Mo-Th 08:00-19:00; Fr 08:00-14:00,no,+493041728911,,,52.517662,13.466332,11002002
+6516579586,node,Zahnarztpraxis Münstermann,,,<NA>,Berlin,"Mo,Th 09:00-14:00,15:00-19:00; Tu 09:00-14:00,15:00-20:00; We,Fr 08:00-14:00",,,,,52.589546,13.288019,11012012
+6612961270,node,Zahnarztpraxis Kreuzkölln,Mainzer Straße,13,12053,Berlin,"Mo,Tu,Th 09:00-18:00; We 09:00-15:00; Fr 09:00-13:00",limited,,,,52.482834,13.427238,11008008
+6652785315,node,Dr. Waldemar Goldin,Oberhofer Weg,2,12209,Berlin,"Mo 08:00-12:00,14:00-18:00; Tu,Th 08:00-20:00; We,Fr 08:00-16:00",yes,+49307723094/95,zahnarztgoldin@aol.com,https://www.zahnarztgoldin.de,52.427334,13.326275,11006006
+6656951434,node,Zahnarztpraxis Brünau,,,<NA>,Berlin,"Mo 13:00-19:00; Tu 09:00-13:00,15:00-18:00; We 09:00-13:00; Th 12:00-18:00; Fr 09:00-12:00",,,,,52.518387,13.289917,11004004
+6657466887,node,Maczey,,,<NA>,Berlin,"Mo,Tu 09:00-13:00, Fr 09:00-12:00, Th 13:00-18:00, We 14:00-18:00, Mo 16:00-18:00",,,,,52.56154,13.364409,11012012
+6670658708,node,Zahnärzte In Friedrichshain,Frankfurter Allee,9,10247,Berlin,"Mo,Tu,Th 09:00-19:00; We 08:00-19:00; Fr 08:00-14:00",yes,+49304225895,,https://www.zahnarzt-in-friedrichshain.de/,52.51611,13.456735,11002002
+6672921768,node,Zahnarztpraxis Am Checkpoint Charlie,Friedrichstraße,210,10969,Berlin,,,,,,52.506447,13.39038,11002002
+6674312441,node,Dr. Med. Dent. Alexander T. Simeon,,,<NA>,Berlin,"Mo 08:00-13:00,14:00-19:00; Th 09:00-13:00,14:00-18:00; Tu 09:00-12:00,14:00-18:00; We 09:00-18:00; Fr 08:00-13:00",,+493045606426,,,52.550236,13.352935,11001001
+6674312443,node,Kostyantyn Shelkov,,,<NA>,Berlin,"Mo,Tu,Th 11:00-18:00; We,Fr 09:00-13:30",,+49304533025,,,52.54988,13.352447,11001001
+6674312444,node,Kaliakra Bruske,,,<NA>,Berlin,"Mo-Tu,Th 09:00-12:00,14:30-18:00; We,Fr 09:00-12:00",,+49304533166,,,52.5498,13.352633,11001001
+6681304919,node,Faruk Yashar & Kollegen,Oppelner Straße,46-47,<NA>,Berlin,Mo-Th 09:00-19:00; Fr 09:00-14:00,,+49306126863,,https://zahnarztpraxis-friedrichshain-kreuzberg.de/,52.500134,13.441441,11002002
+6694854107,node,Zahnarztpraxis,Mellenseestraße,24,10319,Berlin,Mo 08:00-14:00; Tu 13:00-19:00; We 08:00-12:00; Th 13:30-19:00,no,,,,52.49374,13.51155,11011011
+6702453596,node,Dr. Med. Dent. Johannes Zielasko,Ferdinandstraße,25,12209,Berlin,"Mo,We,Th 08:30-12:00; Mo,Tu,Th 15:00-19:00; Tu 09:00-12:00; Fr 08:00-12:00",,,,,52.426273,13.329565,11006006
+6703425592,node,Zahnarzt Moabit,Stromstraße,64,10555,Berlin,"Mo-Th 09:00-19:00, Fr 09:00-16:00",no,+49303915005,,https://www.zahnarzt-moabit.de/,52.525185,13.342467,11001001
+6710543735,node,Dipl.-Stom. Christine Barz,Falkenberger Straße,27,13088,Berlin,"Mo, Tu, We 09:00-18:00; Th 08:00-13:00; PH off",yes,+49309269475,post@za-barz.de,https://www.za-barz.de/,52.55508,13.475466,11003003
+6721252983,node,Zahnärztin Christiane Wehnert,Adele-Sandrock-Straße,113,12627,Berlin,"Mo,Fr 08:00-12:00, Tu 08:00-16:00, We,Th 11:00-19:00; PH off",,+49309915163,,,52.536926,13.6199665,11010010
+6724790486,node,Dr. Med. A. Uebel,Eduardstraße,18,<NA>,Berlin,Mo 08:00-16:00; Tu 08:00-15:00; Th 12:00-20:00; Fr 08:00-14:00,no,+49305104117,,,52.50515,13.49349,11011011
+6727913393,node,Zahnarztpraxis Talesnik,Flughafenstraße,76,12049,Berlin,"Mo,Tu,Th 09:00-12:00,14:30-18:30; We 09:00-12:00,14:30-20:30; Fr 09:00-12:00 ""nach Vereinbarung""; Sa,Su,PH off",no,,,,52.480625,13.422461,11008008
+6738634363,node,Dr. Paul Held,Tempelhofer Damm,178,12099,Berlin,"Mo,We,Th 10:00-12:00,13:15-17:30; Tu 10:00-12:00,13:15-19:30 || ""und nach Vereinbarung""",,,,,52.46137,13.384638,11007007
+6764573665,node,Dr. Sandra G. Ammar,Lankwitzer Straße,9,12209,Berlin,"Mo,Tu,Th 09:00-13:00,14:00-18:00",no,,,,52.429256,13.331236,11006006
+6775428889,node,Zahnarztpraxis Edent,,,<NA>,Berlin,"Mo 09:00-18:00; Tu 09:00-20:00; We,Fr 09:00-14:00; Th 09:00-19:00; Sa,Su,PH off",,,,,52.480072,13.42628,11008008
+6915035485,node,Claudia Ruppert-Münnich,,,<NA>,Berlin,"Mo 08:00-18:00; Tu 08:00-14:00; We,Fr 08:00-12:00; Th 08:00-18:00; PH off",,,,,52.386868,13.401875,11007007
+6917396184,node,Dörfer Kieferorthopädie,Tauentzienstraße,5,10789,Berlin,Mo-Th 12:00-19:00,,+4930547167400,praxis-tauentzien@dr-doerfer.de,https://www.dr-doerfer.de/,52.502888,13.340876,11007007
+7025879203,node,Marco Michael,Danziger Straße,141,10407,Berlin,Mo 11:00-18:00; Tu 08:00-16:00; We 08:00-15:00; Th 11:00-19:00; Fr 08:00-14:00,limited,,,https://zahnarztdanziger141.de/,52.534966,13.436313,11003003
+7025879210,node,Zahnarzt Erich Meißner,Danziger Straße,153,10407,Berlin,,,,,https://zahnarzt-prenzlauerberg.com/,52.534172,13.437976,11003003
+7069825872,node,Zahnärzte,Hufelandstraße,14,<NA>,Berlin,Mo-Th 08:00-19:00; Fr 08:00-13:00,limited,,,,52.53212,13.431097,11003003
+7069855807,node,Zahnarzt Carsten Becker,Bötzowstraße,30,10407,Berlin,"Mo,Tu 09:30-12:00,13:00-18:00; We 09:30-14:00; Th 15:00-17:00,07:00-12:00,13:00-16:00; Fr 07:00-12:30",limited,,,,52.53167,13.434392,11003003
+7076940677,node,Zahnärzte Am Nordbahnhof,Schlegelstraße,14,10115,Berlin,Mo-Fr 08:00-19:00,limited,,,,52.53043,13.3882265,11001001
+7077103550,node,Zahnärzte Im Gesundheitszentrum,Rummelsburger Straße,13,10315,Berlin,Mo-Th 08:00-19:00; Fr 08:00-13:00,yes,,,,52.504154,13.511906,11011011
+7095755745,node,Zahnarzt René Zabel,Pasteurstraße,3,10407,Berlin,"Mo 08:00-12:00,15:00-19:00; Tu,Th 12:00-19:00; We,Fr 08:00-14:00",limited,,,,52.534386,13.431844,11003003
+7148689080,node,Zahnärzte Brunotte,Bundesallee,126,12161,Berlin,"Mo-Th 09:00-14:00,15:00-19:00; We,Fr 09:00-14:00",no,,,,52.470055,13.328707,11007007
+7160347385,node,Zahnarztpraxis Wenzel & Vandré,,,10707,Berlin,"Mo,Th 09:00-20:00; Tu 08:00-17:00; We 08:00-14:00; Fr 08:00-14:00",,+49308813075,info@wenzel-vandre.de,https://wenzel-vandre.de/,52.497894,13.314394,11004004
+7161466780,node,Dr. Thomas Badke & Partner,,,<NA>,Berlin,,,+493097995220,rezeption@familienpraxis.berlin,https://familienpraxis.berlin/,52.53969,13.505666,11011011
+7186526975,node,About:Dents,Greifswalder Straße,122,10409,Berlin,"Mo,Tu,We, Th 08:00-20:000; Fr 08:00-14:00",,,,,52.545418,13.447561,11003003
+7233554308,node,Zahnarztpraxis Breyer - Jonscher,Greifswalder Straße,165,10409,Berlin,"Mo,Th 09:00-14:30; Tu,We 12:00-19:00",limited,,,https://www.breyer-jonscher-zahnarztpraxis.de/,52.54218,13.4395,11003003
+7235107559,node,Zahnarzt Katzorke,Simon-Dach-Straße,3,10245,Berlin,"Mo,Tu,Fr 08:00-13:00; We,Th 12:00-18:00",,,,,52.512405,13.45714,11002002
+7238653682,node,Christina Klein,Kienitzer Straße,20,12053,Berlin,,,,,https://www.zahnarztpraxisberlin.de/christina-klein-zahnarztpraxis,52.477345,13.435812,11008008
+7239146475,node,Zahnarztpraxis Gundi Haase,Friedelstraße,24,12047,Berlin,"Mo, We, Fr 10:00-16:00; Tu, Th 10:00-18:00",,+493062900418,,http://zahnhaase.de,52.491917,13.428228,11008008
+7250675994,node,Cuculescu & Partner,,,<NA>,Berlin,"Mo,Tu,Th 09:00-13:00, 14:00-19:00; We 14:00-19:00; Fr 09:00-13:00 || ""und nach Vereinbarung""",,,info@zahnarzt-cuculescu.de,,52.473297,13.427905,11008008
+7255687766,node,George Chirilas,Weisestraße,13,12049,Berlin,Tu-Th 09:00-16:30; Fr 09:00-16:00; Sa 09:00-12:45,,,,,52.477863,13.423597,11008008
+7255720028,node,Zahnärzte Manukyan & Kollegen,Fontanestraße,18,12049,Berlin,"Tu,Th 12:00-20:00; Fr 09:00-14:00; Mo,We 09:00-15:00",no,,,,52.478943,13.421741,11008008
+7258836029,node,Dr. Károly Horváth,Hermannstraße,256-258,12049,Berlin,"Mo,Tu,Th,Fr 09:00-12:00, Tu,We 15:00-19:00",no,+49306214080,,https://www.dr-horvath.de/,52.48594,13.424505,11008008
+7258885928,node,Holger Heyn Und Kollegen,Hermannstraße,158a,12051,Berlin,Mo-Th 08:00-20:00; Fr 08:00-18:00; Sa 10:00-16:00,,+49306064152,zahnarztpraxis.heyn@gmail.com,https://www.zahnarztpraxis-neukoelln.de/,52.4673,13.4322195,11008008
+7258912252,node,Zahnärztliche Gemeinschaftspraxis,Hermannstraße,147,12051,Berlin,Mo-Th 08:00-18:00; Fr 08:00-14:00,no,+49306252486,,https://www.alldente.de/,52.46455,13.433219,11008008
+7272877267,node,Zahnarzt Dr. Michael,Dunckerstraße,11,10437,Berlin,"Mo,Th 13:00-19:00; Tu 09:00-15:00; Fr 08:00-14:00",,,,,52.542587,13.4211,11003003
+7280430677,node,Dr. Ingrid Ispas,,,<NA>,Berlin,"Mo-We,Fr 09:00-12:00; Mo,Th 14:00-18:00",no,+49307858022,,,52.492767,13.381717,11002002
+7284438905,node,Zahnzentrum Kreuzberg,Urbanstraße,31,10967,Berlin,Mo-Fr 08:00-20:00,no,+49306944647,,https://www.zahnzentrum-kreuzberg.de,52.49143,13.413824,11002002
+7297187780,node,Praxisgemeinschaft Für Zahnheilkunde,Karl-Marx-Straße,132,12043,Berlin,"Tu,We,Sa 12:00-20:00; Th 10:00-18:00; Fr 12:00-18:00",,,,,52.47724,13.438468,11008008
+7297187784,node,Zahnarztpraxis,Karl-Marx-Straße,124,12043,Berlin,"Mo,Th 10:00-19:00; Tu 08:00-19:00; We,Fr 08:00-14:00",,,,,52.477833,13.438026,11008008
+7310701581,node,Prenzl Zahnärzte,Danziger Straße,57,10435,Berlin,Mo-Fr 07:30-19:30,limited,+493023327510,,,52.539833,13.421615,11003003
+7326618585,node,Zahnärztliche Gemeinschaftspraxis Exner & Hausl,,,<NA>,Berlin,,no,+49302513037,zahnaerzte.exner.hausl@t-online.de,http://www.zahnaerzte-in-kreuzberg.de/,52.49782,13.385153,11002002
+7335401290,node,Dr. Kreller & Dr. Joos,,,<NA>,Berlin,"Mo-Fr 09:00-13:00; Mo,Tu,Th 15:00-18:00",no,,,,52.495934,13.296651,11004004
+7361597386,node,Johan Michael Schmidt,Uhlandstraße,118,10717,Berlin,,,,,,52.489513,13.323145,11004004
+7380197218,node,Zahnarztzentrum Am Potsdamer Platz,Eichhornstraße,2,10785,Berlin,"Mo 07:00 -14:00,Tu 14:00 - 21:00, We 14:00 - 21:00, Th 07:00 - 14:00, Fr 08:00 - 16:00",yes,+493025925100,,,52.50599,13.374185,11001001
+7401129455,node,Zahnarztpraxis K. Yildirgan,,,<NA>,Berlin,"Mo,Th 09:00-19:00; Tu 09:00-17:00; We 09:00-15:00; Fr 09:00-13:00 || ""nach Vereinbarung""",,,,,52.465107,13.435386,11008008
+7419089364,node,Q213,Kurfürstendamm,213,10719,Berlin,,,+493088922800,,https://www.q213.de/,52.5022,13.325697,11004004
+7422294536,node,Kieferorthopädie,,,<NA>,Berlin,"Mo-Th 08:00-12:00, 13:00-18:00",,,,,52.478233,13.436685,11008008
+7428911686,node,Peter Euler,,,<NA>,Berlin,"Mo-We 09:00-14:00,15:00-19:00; Th,Fr 09:00-15:00",,,,,52.55801,13.342504,11001001
+7438355333,node,My Teeth Bliss,Blissestraße,33,10713,Berlin,"Mo 09:00-19:00, Tu 08:00-14:00,We 09:00-19:00, Thu 09:00-15:00, Fr 10:00-15:00",,,,https://www.myteethbliss.de/,52.48212,13.3205805,11004004
+7504035344,node,Dr. Claus-H. Gutsche,Rheinstraße,19,12161,Berlin,Mo-Th 08:30-19:30; Fr 09:00-15:00,,+49308528039,,,52.468857,13.3320875,11007007
+7523172840,node,Dr. Barbara Poralla,,,<NA>,Berlin,"Mo-Tu,Th 08:00-12:00,14:00-18:00 open ""Voranmeldung erbeten""; We,Fr 08:00-12:00 open ""Voranmeldung erbeten""; PH closed",,,,,52.38613,13.405261,11007007
+7546074497,node,Dr. Brigitta Wilke,Hauptstraße,76 II,12159,Berlin,Mo 10:00-17:00; Tu-Th 10:00-18:00,,,,,52.47417,13.338069,11007007
+7548355343,node,Sabine Quack,Wühlischstraße,15/16,10245,Berlin,Mo-We 08:00-19:00; Th 09:00-19:00; Fr 08:00-13:00,no,0306114583,,https://www.zap-sabinequack.de/,52.508476,13.462665,11002002
+7553714904,node,Zahnarztpraxis Sofija Stoljar,Richardstraße,43,12055,Berlin,"Mo 10:00-18:00, Tu 13:00-18:00, We 12:00-18:00, Th 09:00-18:00, Fr 09:30-13:00 || ""und nach Vereinbarung""; PH off",,,,,52.47356,13.445265,11008008
+7560353413,node,Dieter Voit,Detmolder Straße,64a,10715,Berlin,Mo-We 10:00-17:00; Th 10:00-18:00; Fr 08:00-12:00,,,,,52.47857,13.326592,11004004
+7563880561,node,Andreas Kretschmer,Detmolder Straße,16,10715,Berlin,"Mo 09:00-12:00,15:30-18:30; Tu 09:00-12:00,15:30-18:30; Th 09:00-12:00,15:30-18:30; Fr 09:00-15:00",,,,,52.478912,13.322014,11004004
+7563880571,node,Feine Zähne,Detmolder Straße,2,10715,Berlin,"""Mo-Fr nach Vereinbarung""",,,,,52.47887,13.327198,11004004
+7598149816,node,Magda Doumit,Bundesallee,67,12161,Berlin,"Mo,Th 09:00-12:00,13:00-16:00; Tu,We 11:00-14:00,16:00-19:00; Fr 09:00-13:00",,+49308526063,,https://www.zahnarztpraxis-doumit.de/,52.475906,13.328046,11007007
+7599664901,node,Swissmedai Mvz,Bundesallee,140,12161,Berlin,"Mo,Tu,Th,Fr 09:00-18:00; We 09:00-13:00; PH off",no,,,https://www.swissmedzahnmedizin.de/,52.47672,13.328814,11007007
+7609527375,node,Zahnarzt N. Schaar,,,<NA>,Berlin,,,,,,52.55026,13.350698,11001001
+7609889241,node,Zahnarztpraxis Dr. Amina-Roxane Fielitz,Teltower Damm,51,14167,Berlin,,no,,,,52.429554,13.260151,11006006
+7620604045,node,Oralchirurgie,Lauterstraße,16,12159,Berlin,"Mo,Tu,Th 09:00-17:00; We ""nach Vereinbarung""; Fr 09:00-13:00",,+49308594972,,https://www.mesgarian.de/,52.471977,13.334959,11007007
+7633023878,node,S. Arshadi,Müllerstraße,114A,13349,Berlin,Mo 10:00-14:00; Tu 13:00-18:00; We 09:00-12:00; Th 10:00-18:00; Fr 09:00-11:00,no,,,,52.55535,13.342728,11001001
+7633128465,node,"Stefan Günter, J.P.Reister",Georg-Wilhelm-Straße,3,10711,Berlin,"""Sprechstunden nach Vereinbarung""",,,,https://www.prophylaxepraxis-berlin.de/,52.498116,13.290644,11004004
+7640877832,node,Dr. Udo Sauer,Sarrazinstraße,23,12159,Berlin,"""Termine nur nach tel. Vereinbarung""",no,,,,52.47372,13.329809,11007007
+7653520293,node,Kieferorthopädie,Lauterstraße,16,12159,Berlin,,,,,https://www.kieferorthopaedie-berlin.de/,52.47198,13.334909,11007007
+7658184212,node,Henning Dudat,Dickhardtstraße,61-62,12159,Berlin,Mo 08:00-17:00; Tu 10:00-19:00; We 13:00-18:00; Th 08:00-18:00; Fr 08:00-13:00,no,,,,52.471344,13.335634,11007007
+7659253634,node,Praxis Für Ästhetische Zahnmedizin,Wexstraße,2,10825,Berlin,"Mo 14:00-18:30; Tu,Th 11:00-17:00; We 08:00-13:00",,,,http://www.pfazm.de/,52.47897,13.342783,11007007
+7660694118,node,Tobias Mache,Niedstraße,22,12159,Berlin,"""Termine nach Vereinbarung""",,,,,52.47266,13.329357,11007007
+7679907384,node,Kieferorthopädie An Der Kaisereiche,Saarstraße,1,12161,Berlin,"Mo-Th 09:00-13:00,14:00-18:00",no,+493085109077,,https://kfo-kaisereiche.de/,52.468594,13.333034,11007007
+7680001265,node,Iris Göhringer,Saarstraße,5,12161,Berlin,"Mo 10:00-20:00; Tu 08:00-15:00; We 13:00-20:00; Th,Fr 08:00-11:00",,+493085757205,,http://www.irisgoehringer.de/,52.468143,13.334192,11007007
+7680118563,node,Detlef Bruhn,Beckerstraße,10,12157,Berlin,"Mo-Th 09:00-13:30,15:30-19:00; We,Fr 09:00-15:00",,+49308551340,,https://drbruhn.de/,52.467068,13.339415,11007007
+7683100379,node,Horst Wendorff,Schmargendorfer Straße,16,12159,Berlin,Mo-Fr 07:30-20:00; Sa 08:30-14:00,no,+49308522168,,https://za-wendorff.de/,52.471657,13.330116,11007007
+7683719228,node,Sonja Herrmann,Sponholzstraße,28-29,12159,Berlin,"""Termine nach Vereinbarung""",,,,https://www.dr-sonja-herrmann.de/,52.47098,13.340606,11007007
+7687404788,node,Erhard Templiner,Eichborndamm,243,13437,Berlin,,,,,,52.590683,13.325287,11012012
+7687756087,node,Geist,,,<NA>,Berlin,,,,,,52.574192,13.31312,11012012
+7700452317,node,Svetlana Savić-Paltin,Blissestraße,12,10713,Berlin,"Mo,Tu,Th,Fr 09:00-12:00, Mo-Th 15:00-18:00",,,,http://www.zahnaerzte-berlin-wilmersdorf.de,52.485046,13.320081,11004004
+7704696588,node,Mohammed Azzawi,,,<NA>,Berlin,"Mo,Tu,Th 09:00-18:00; We,Fr 08:00-14:00",,,,,52.500927,13.397783,11002002
+7705812130,node,Zahnarztpraxis Platto,Rheinstraße,41,12161,Berlin,Mo-Th 09:00-20:00; Fr 09:00-16:00,,+493085102930,,http://zahnarzt-platto.de/,52.465218,13.329084,11006006
+7707711192,node,Dr. Günter Matthies,Westfälische Straße,31,10709,Berlin,"We,Fr 09:00-13:00, Tu 14:00-18:30, Th 14:00-17:00, Tu,Th 09:00-12:00",,,,,52.495743,13.297629,11004004
+7707719360,node,,Bundesplatz,3,10715,Berlin,"Mo-Th 09:00-12:00,13:00-18:00",,,,https://www.drschenk-kfo.com/,52.47953,13.327602,11004004
+7728839480,node,Daniel Babel,Liebenwalder Straße,32,13347,Berlin,"Mo,Tu,Th 09:00-12:00,15:00-18:00; We,Fr 09:00-13:00",,,,,52.551983,13.358475,11001001
+7730784543,node,Dental Total,Zabel-Krüger-Damm,17,13469,Berlin,Mo-Th 08:00-18:00; Fr 08:00-14:00,,,,https://www.dentaltotal.de,52.609005,13.327105,11012012
+7733685993,node,,,,<NA>,Berlin,,,,,,52.423584,13.51206,11008008
+7740589457,node,Zahnarztpraxis Michael Klein & Dr. Thomas Klein & Dr. Cristoph Klein (Msc),Regattastraße,125,12527,Berlin,"Mo, We-Th 08:00-19:00; Tu 07:00-19:00; Fr 07:00-14:00",,0306729797,zahnarztpraxisklein@hotmail.com,,52.417484,13.580699,11009009
+7746191687,node,,,,<NA>,Berlin,,,,,,52.584976,13.363051,11003003
+7746191688,node,Kaschte,,,<NA>,Berlin,"Mo,Tu,Th 14:00-19:00; We,Fr,Sa 10:00-13:00",,,,,52.58706,13.367728,11003003
+7762091086,node,Gemeinschaftspraxis Zahnärtzinnen Bislanis,Nogatstraße,25,12051,Berlin,"Mo,Tu,Th 11:00-18:00; Fr 09:30-15:00; We ""nach Vereinbarung""",,,,,52.46932,13.431132,11008008
+7773837716,node,Zahnärzte Am Bundesplatz,Bundesallee,55,10715,Berlin,Mo-Th 08:30-19:00; Fr 08:30-16:00,,,,https://www.zahnaerzteambundesplatz.de/,52.48152,13.328924,11004004
+7775875896,node,G. Dochow,Rheinstraße,30,12161,Berlin,"Mo 09:00-17:00; Tu,Th 12:00-19:00; Fr 09:00-13:00",,,,,52.466957,13.330022,11007007
+7776221536,node,Dr. Michael Vortmann,Holsteinische Straße,22,12161,Berlin,,,,,,52.465694,13.331743,11006006
+7785697821,node,Zahnarztpraxis Schirmer,Hedwigstraße,11,12159,Berlin,Mo-We 09:00-19:00; Th-Fr 09:00-12:30,,+49308513233,info@zahnschirm.de,https://zahnschirm.de/,52.471542,13.339622,11007007
+7799378780,node,"Bianca Wark, Chung-U Nam",Rheinstraße,35,12161,Berlin,"""Termine nach Vereinbarung: 852 67 56""",,,,https://zahnhimmel.de/,52.466198,13.329312,11007007
+7804846351,node,Zahnarztpraxis Habich,Berliner Straße,141,10715,Berlin,"Mo,Th 14:00-20:00; Tu,We 09:00-15:00",,,,https://www.zahnarzt-habich.de/,52.48633,13.32411,11004004
+7809936545,node,Claudius Kubina,,,<NA>,Berlin,"Mo,Tu,Th 09:00-12:00, Fr 09:00-12:00; PH off, Mo,Tu,Th 14:00-17:00",,,,,52.386368,13.399228,11007007
+7813617850,node,Zahnarztpraxis Alexander Piosik,Breisgauer Straße,12,14129,Berlin,Mo-Th 08:00-19:00; We 08:00-15:00; Fr 08:00-13:00,,,,,52.43782,13.215412,11006006
+7814038847,node,Panodontis,Spessartstraße,13,14197,Berlin,"""Termine nach Vereinbarung""",,,,https://www.panodontis.de/,52.47477,13.314808,11004004
+9461140248,node,Pia Mocker,Zimmermannstraße,34,12163,Berlin,,,,,,52.459885,13.321017,11006006
+7814038851,node,Dr. Werner H. Mendler,Aßmannshauser Straße,11,14197,Berlin,"Tu,Fr ""nach telefonischer Vereinbarung""",no,,,,52.474987,13.313936,11004004
+7816112858,node,Seligmann Zahnärzte In Friedenau,Hauptstraße,68a,12159,Berlin,"Mo-Th 08:00-20:45; We,Fr 08:00-16:00",no,+49308527530,hallo@seligmann.org,https://dr-seligmann.de/,52.476025,13.340356,11007007
+7821177808,node,Olaf H. Körner,Bundesallee,53,10715,Berlin,"Mo,We,Th 09:00-13:00, Tu,Fr 09:00-12:00, Mo,We,Th 14:00-18:00",,,,https://www.zahnarzt-praxis-wilmersdorf.de/,52.48225,13.329427,11004004
+7844240258,node,Zahnarztpraxis Dr. Sebastian Albrecht,Laubacher Straße,35,14197,Berlin,Mo-Th 08:00-20:00; Fr 08:00-13:00,,,,http://zahnarztalbrecht.de/,52.475388,13.319939,11004004
+7844240264,node,Dr. Susanne Karsten;Dr. Claudia Dietrich,Aßmannshauser Straße,11a,14197,Berlin,"Mo-Fr 09:00-12:00, Mo,Tu,Th 15:00-18:00",,,,http://www.karsten-dietrich.de/,52.474888,13.313835,11004004
+7859148818,node,Zahnärzte In Friedenau,Menzelstraße,2,12157,Berlin,"Mo-Th 09:00-12:00,15:00-18:00; Fr 09:00-12:00",,+49308550737,,https://zahnpraxis-friedenau.de/,52.46762,13.339772,11007007
+7859148821,node,Uwe Scherf,Moselstraße,1,12159,Berlin,"Mo,Tu,Th 09:00-13:00,14:00-18:00; We,Fr 09:00-14:00",,+49308522813,,http://zahnarztpraxis-uwe-scherf.de/,52.468887,13.333481,11007007
+7859148824,node,J.-U. Arndt,Rheinstraße,56,12159,Berlin,Mo-Th 08:00-20:00; Fr 08:00-15:30,,+40307829988,,https://www.zahnarzt-arndt.de/,52.46945,13.333532,11007007
+7867810049,node,Kinderzahnarzt Dr. Monzer Solyman,Winsstraße,43,10405,Berlin,"Mo-Tu 09:00-14:00, 15:00-19:00; We-Th 09:00-15:00; Fr 09:00-14:00",,+49304423788,info@dr-solyman.de,https://www.dr-solyman.de/,52.536694,13.427694,11003003
+7869270562,node,Dr. Med. Dent. Wolfgang Schilling,,,<NA>,Berlin,"Mo-Th 10:00-13:00, 14:00-18:00; Fr 10:00-14:00",,,,,52.42012,13.492077,11008008
+7897421785,node,Zahnärzte Kiefer & Hudecek,,,<NA>,Berlin,"Mo,Th 12:00-20:00; Tu,Fr 08:00-16:00; We,Sa,Su,PH off",,,,,52.467907,13.3479185,11007007
+7902838213,node,Antje Brandt,Alt-Rudow,64-66,12355,Berlin,"Mo 11:00-16:00; Tu 09:00-13:00, 15:00-18:00; Th 09:00-13:00, 15:00-18:00; Fr 09:00-13:00",,+49306632019,,,52.417267,13.495684,11008008
+7904323485,node,Dentaffin,Belziger Straße,69,10823,Berlin,Mo 09:00-14:30; Tu 08:00-19:00; We 09:00-16:00; Th 10:00-20:00; Fr 08:00-13:00,,,,,52.484814,13.346529,11007007
+7934345263,node,Zahnarztpraxis Sylvia Mainzer & Carsten Lambrecht,Schloßstraße,67,12165,Berlin,Mo-Th 08:00-18:00; Fr 08:00-14:00,no,+49308345023,praxis@meinzer-lambrecht-zahnarzt.com,https://www.meinzer-lambrecht-zahnarzt.com,52.453793,13.317141,11006006
+7959695698,node,Annette Magiera,,,<NA>,Berlin,Mo-Th 08:00-18:00; Fr 09:00-12:00,,+49304617095,,,52.55163,13.367804,11001001
+7994883598,node,Rajka Živkovic;Karin-Biesel-Živkovic,Johann-Georg-Straße,21/22,10709,Berlin,Mo-Fr 08:30-18:30; Sa 09:00-14:30,,,,,52.496174,13.29804,11004004
+7994883610,node,Dr. Birgit Guizetti,Kurfürstendamm,139,10711,Berlin,"Mo,We 09:00-16:00; Tu,Th 09:00-18:00; Fr 09:00-12:00",,,,,52.497562,13.295713,11004004
+7995684587,node,Harald Roller,Hauptstraße,100,10827,Berlin,"Mo-Fr 08:00-13:00, Mo,Tu,Th 14:00-19:00",,+49307820307,,https://www.mein-zahnarzt-in-schoeneberg.de/,52.47966,13.34592,11007007
+7995684604,node,Harald Zirkler,Hauptstraße,111,10827,Berlin,Mo-Th 09:00-18:00; Fr 09:00-16:00,,,,http://www.zahnarzt-zirkler.de/,52.48139,13.348223,11007007
+8000704917,node,Zahnmedizin Martin Thomas,Residenzstraße,130,13409,Berlin,"Mo 09:00-14:00,15:00-17:00; Tu 10:00-14:00,15:00-18:00; We 10:00-14:00; Th 10:00-14:00,15:00-18:00; Fr 09:00-12:00",no,,,,52.568916,13.362035,11012012
+8004581239,node,Dr. Stefan Naumann,Auguste-Viktoria-Straße,7,14193,Berlin,,,,,https://www.dr-naumann.berlin/,52.491673,13.290866,11004004
+8007613102,node,Alexander Krom,Geisenheimer Straße,34,14197,Berlin,"Mo,Tu,Th 09:00-12:00,15:00-18:00; We 09:00-12:00; Fr 09:00-14:00",no,+49308212773,,,52.46979,13.316686,11004004
+8046844289,node,Zahnarzt Ludwig Lippert,,,<NA>,Berlin,"Mo-Fr 09:00-13:00, Mo,Tu,Th 14:00-19:00, We 14:00-17:00, Fr 14:00-16:00",,,,,52.493675,13.418482,11002002
+8091797800,node,Zahnarztpraxis Am Stadtpark,Albrechtstraße,36a,12167,Berlin,"Mo,We 09:00-20:00; Tu,Th 09:00-16:00; Fr 09:00-14:00",,,,,52.45183,13.333287,11006006
+8094802658,node,Bastian Pandura,Wiesbadener Straße,3,12161,Berlin,Mo 09:00-18:00; Tu 09:00-19:00; We 14:00-19:00; Th 09:00-14:00; Fr 09:00-13:00,,,,http://www.zahnarztpraxis-pandura.de/,52.471703,13.326445,11007007
+8118755947,node,Gunther Schwarz,Goßlerstraße,29,12161,Berlin,,,,,,52.470684,13.327382,11007007
+8119481790,node,Christiane Kannenberg,Grunewaldstraße,27,12165,Berlin,"Mo,Th 08:00-18:00; Tu 08:00-16:00; We 13:00-20:00; Fr 08:00-14:00",,,,https://www.zahnarztpraxis-berlin-steglitz.de/,52.460163,13.309956,11006006
+8121763036,node,Yan Kruglyakov,Bundesallee,84,12161,Berlin,"Mo,Th 09:00-12:00,13:00-18:00; Tu 11:00-18:00; Fr 09:00-13:00 ""und nach Vereinbarung""",,,,,52.46917,13.327973,11007007
+8122194420,node,Dezsö Sztankay,Bundesallee,92,12161,Berlin,Mo-Th 09:00-19:00; Fr 09:00-14:00,,,,https://www.dr-sztankay.de/,52.467297,13.327918,11007007
+8143926005,node,Margareta Sliwinski,Südwestkorso,19,14197,Berlin,"Mo-Th 10:00-12:30,13:00-18:00",,,,,52.472008,13.319549,11004004
+8146859268,node,Yuriy Sorokin,Plönzeile,2,12459,Berlin,"Mo 13:00-19:00; Tu 08:00-14:00; We 08:00-15:00; Th 13:00-19:00; Fr 08:00-13:00 || Tu 14:00-19:00 open ""Kindersprechstunde""",yes,,,,52.461857,13.522678,11009009
+8147270770,node,Bernalin Kaya,Heylstraße,33,10825,Berlin,,,+493078891144,info@zahnboegen.de,https://www.zahnboegen.de,52.480736,13.346129,11007007
+8156098125,node,Zahnarztpraxis Bismarckstr. 49,Bismarckstraße,49,12169,Berlin,"Mo 08:30-13:00, 14:00-19:00; Tu 08:00-13:00, 14:00-19:00; We 08:00-13:00, 14:00-19:00; Th 08:30-13:00, 14:00-19:00; Fr 08:30-13:00, 14:00-19:00",,,,,52.45322,13.33901,11006006
+8165603043,node,City Dent,Hedemannstraße,13,10969,Berlin,"Mo,Tu,Th 09:00-13:00,15:00-18:00; We 09:00-13:00; Fr 09:00-14:00",,,,,52.503094,13.390228,11002002
+8177206748,node,Kleene Große Zähne,Schloßstraße,114,12163,Berlin,"Mo,Tu 13:00-18:00; We 09:00-13:00,15:00-18:00; Th 09:00-14:00 || ""Termine nach Vereinbarung""",,+49307914891,,https://www.kleene-grosse-zaehne.de/,52.461952,13.325957,11006006
+8185198474,node,"Dr. Heinze, Za Agababyan",Sesenheimer Straße,17,10627,Berlin,"Mo-Tu,Th 09:00-12:00,15:00-19:00",no,,,,52.5106,13.30752,11004004
+8199219279,node,Dr. Rainer Hohenwald Und Kolleginnen,Rüdesheimer Straße,43,14197,Berlin,"Mo-Fr 09:00-13:00,15:00-18:30",limited,,,,52.46916,13.312076,11004004
+8200085123,node,Yvonne Ende,Breitenbachplatz,10,14195,Berlin,"Mo-Fr 09:00-13:00, Mo,Th 14:00-18:00, Tu 14:00-19:00",no,,,https://www.zahnarztbreitenbachplatz.de/,52.467236,13.308045,11006006
+8200085132,node,Dr. Klaus Hunger,Schorlemerallee,7A,14195,Berlin,"Mo,Tu,Th 09:00-13:00,14:00-17:30; We 08:00-12:00,13:00-16:30",,,,http://www.dr-hunger.de/,52.46602,13.305521,11006006
+11341635444,node,Christiane Weigmann,Dottistraße,20,10367,Berlin,,no,,,,52.51436,13.48215,11011011
+8215826720,node,Carola Mayerhofer-Djordjevic,,,<NA>,Berlin,"Mo-Fr 09:00-14:00, Mo,Tu 15:00-18:00, Th 15:00-20:00",,,,,52.502724,13.388799,11002002
+8222417374,node,Dr. Ingo Eberth,Goßlerstraße,17,12161,Berlin,Mo-Fr 09:00-18:00,,0302153774,info@zahnarzt-eberth.de,https://www.zahnarzt-eberth-friedenau.de/,52.46874,13.324044,11007007
+8222751499,node,Zahnarztpraxis Dr. Balbach,Breite Straße,51,14199,Berlin,"Mo 08:00-12:00,14:00-18:00; Tu 08:00-14:00; We 13:00-19:00; Th 13:00-19:00; Fr 09:00-14:00",no,+49308244211,post@zahnarztpraxis-schmargendorf.de,https://zahnarztpraxis-schmargendorf.de,52.47315,13.29839,11004004
+8222836697,node,Siegfried Gerlach,Büsingstraße,15,12161,Berlin,"""Sprechzeiten nach telefonischer Vereinbarung""",,+49308511010,,https://dr-gerlach.de/,52.468105,13.325949,11007007
+8223127032,node,Zahnärzte Schöneberg,Hauptstraße,131,10827,Berlin,"Mo-Th 08:00-13:00,14:00-18:00; Fr 08:00-13:00",,+49307817210,praxis@zahnaerzte-schoeneberg.de,https://zahnaerzte-schoeneberg.de/,52.484344,13.353441,11007007
+8235472592,node,"Mechthild Jonczyk-Hauke, Lutz Schubert",Corinthstraße,50,10245,Berlin,"Mo-Th 08:00-19:00; Fr 08:00-13:00 || ""und nach Vereinbarung""",,,,,52.49924,13.463443,11002002
+8245997143,node,Zahnarztpraxis B18,Badensche Straße,18,10715,Berlin,,,,,http://www.zahnarztpraxisb18.de,52.486233,13.3323345,11004004
+8245997157,node,Christoph Kathke,Innsbrucker Straße,35,10825,Berlin,"Mo,Tu,Th 08:00-19:00; We,Fr 08:00-16:00",,,,,52.48017,13.343437,11007007
+8257529776,node,Fadila Sörensen,Berliner Straße,154,10715,Berlin,,,,,,52.487,13.330405,11004004
+8264511433,node,Zahnmedic,Marburger Straße,2,10789,Berlin,,,,,https://www.zahnmedic.de/,52.50323,13.336935,11004004
+8264511449,node,Dental Care,Marburger Straße,12,10789,Berlin,,,,,,52.50202,13.336505,11004004
+8265318072,node,Dr. Katja Hasselberg,Salzburger Straße,11,10825,Berlin,"Mo,Th 13:00-19:00; Tu 09:00-15:00; We,Fr 08:00-14:00",,,,https://dr-hasselberg.de/,52.488087,13.341384,11007007
+8265318080,node,Zahnarztpraxis Herrn,Martin-Luther-Straße,99,10825,Berlin,"Mo,Tu,Th 09:00-12:00,15:00-18:00; Fr 09:00-12:00",no,,,https://www.zahnarztpraxis-herrn.de/,52.481983,13.345352,11007007
+8327512912,node,A. Parish,Rheinstraße,34,12161,Berlin,"Mo,Fr 08:00-13:00, Tu,Th 09:00-14:00,15:00-19:00, Mo 14:00-18:00",,,,https://zahnarzt-friedenau.jimdofree.com/,52.466408,13.329525,11007007
+8327512914,node,Simone Fritzsche,Roennebergstraße,3,12161,Berlin,"""Termine nach Vereinbarung""",,,,https://www.simone-fritzsche.de/,52.46792,13.330445,11007007
+8327564917,node,Yanina Ketzelmann,Lauterstraße,17-18,12159,Berlin,"Mo-Th 08:00-19:00; Fr ""nach Vereinbarung""",,+4930609836861,,,52.47175,13.334997,11007007
+8329244783,node,Zahnarztpraxis Dr. Schneider,Quickborner Straße,96,13439,Berlin,"Mo 09:00-12:00, 13:00-18:00; Tu 09:00-12:00, 14:00-20:00; We 12:00-15:00, 16:00-20:00; Th 09:00-12:00, 14:00-20:00; Fr 09:00-12:00, 13:00-18:00; Sa ""nach Vereinbarung""",yes,+49304151626,praxis@zahnaerzte-schneider-berlin.de,https://www.zahnaerzte-schneider-berlin.de,52.606495,13.3643055,11012012
+8330301607,node,Die Zahnärzte,Turmstraße,72,10551,Berlin,"Mo-Fr 08:15-13:00,14:00-18:45",,,,,52.526573,13.332491,11001001
+8355407918,node,Jutta Kassner,Markelstraße,59,12163,Berlin,,,,,,52.46372,13.325281,11006006
+8373187489,node,Smile & Smile Zahnarztpraxis,Hermannstraße,44,12049,Berlin,"Mo,Tu,Th 10:00-18:00; We,Fr 10:00-13:00",no,,,,52.478996,13.425401,11008008
+8378546958,node,Dentalstudio Friedenau,Hackerstraße,6,12161,Berlin,Mo 10:00-18:00; Tu 09:00-15:00; We 12:00-19:00; Th 10:00-15:00,,,,https://www.dentalstudio-friedenau.de/,52.46605,13.324334,11007007
+8378546970,node,Identis,Schloßstraße,110,12163,Berlin,,,,,https://www.identis.net,52.46108,13.325297,11006006
+8378546974,node,Manuela Langhoff,Schloßstraße,19,12163,Berlin,"Mo 10:00-18:00; Tu,We 08:00-14:00; Th 13:00-20:00; Fr 08:00-13:00",,,,https://www.zahnarztpraxislanghoff.de/,52.46084,13.3241625,11006006
+8379002233,node,Ngoc Hieu Ngo,Hackerstraße,27,12161,Berlin,"Mo,Tu,Th 09:30-18:00; We 13:00-18:00; Fr 09:00-13:30",,,,,52.465904,13.324816,11007007
+8422865841,node,Ladewig & Ladewig,Berliner Straße,9,10715,Berlin,"Mo,Tu,Th 08:00-12:00,14:30-18:00; We 08:00-14:30; Fr 08:00-14:00",,,,https://www.zahnarzt-ladewig.de/,52.487698,13.33242,11004004
+8430105026,node,Andreas Krautien,Wildenbruchplatz,6,12045,Berlin,"Mo-Tu 08:30-12:30, 14:30-18:00; We 08:30-13:30; Th 13:00-19:00; Fr 08:30-13:00 || ""und nach Vereinbarung""",,,,,52.483307,13.444775,11008008
+8467557734,node,Zahnarztpraxis Am Kreuzberg,Bergmannstraße,2,10961,Berlin,Mo-Th 09:00-18:00,,,,,52.489773,13.387722,11002002
+8486926095,node,Karras & Braunsdorf,Beckerstraße,3,12157,Berlin,,no,,,https://www.zahnärztinnen-berlin.de/,52.467224,13.342834,11007007
+8505637973,node,Dr. Flentje · Zahnarztpraxis,Fürstendamm,1A,13465,Berlin,"Mo-Th 08:00-13:00,15:00-20:00, Fr 08:00-13:00",no,,,,52.63268,13.292322,11012012
+8508648491,node,Zahnarztpraxis Dr. Uta Kalinke,Zeltinger Platz,5,13465,Berlin,"Mo 08:00-15:00; Tu,Th 11:00-18:00; We off; Fr 08:00-12:00",no,,,,52.633717,13.289929,11012012
+8508833124,node,Georg Scherpf Zahnarzt,Fürstendamm,66,13465,Berlin,"""Nach Vereinbarung""",,,,,52.632637,13.293152,11012012
+8520443317,node,Dr. Caemmerer,Hohefeldstraße,41,13467,Berlin,Mo 08:00-14:00; Tu 12:00-19:00; We 08:00-14:00; Th 12:00-19:00; Fr 08:00-13:00,,,,,52.623707,13.301986,11012012
+8541213000,node,Susanne Schicks,Babelsberger Straße,12,10715,Berlin,Mo 08:30-14:00; Tu 12:00-19:00; We 10:00-17:00; Fr 11:00-18:00,,,,https://www.zahnarztpraxis-in-wilmersdorf.de/,52.484726,13.334868,11004004
+8542075825,node,Familienzahnmedizin Frohnau,Ludolfingerplatz,4,13465,Berlin,,,,,,52.63316,13.288087,11012012
+8611586643,node,Annette Voeste,Müllerstraße,36,13353,Berlin,Mo-Th 08:00-20:00; Fr 09:00-15:00,,,,https://praxis-voeste.de,52.549206,13.354788,11001001
+8618994034,node,Sabine Pöggel,Wildenbruchstraße,91,12045,Berlin,"Mo,We 09:00-15:00; Tu,Th 09:00-13:00,14:00-19:00; Fr 09:00-14:00",,,,,52.481995,13.440263,11008008
+8618994038,node,Zahnarzt Udo Kleine,Erkstraße,1A,12043,Berlin,"Mo,Tu,Th 09:00-12:00,15:00-18:00; We 09:00-14:00; Fr ""nach Vereinbarung""",no,,,,52.48082,13.435743,11008008
+8628376808,node,Zahnarztpraxis Dr. Joselowitsch,Bülowstraße,23,10783,Berlin,"Mo,Tu,Th 09:00-18:00; We,Fr 09:00-13:00",,,,,52.49778,13.360895,11007007
+8637686158,node,Zahnarztpraxis Wolram Schmitz,Zwickauer Damm,11,12353,Berlin,"Mo-Fr ""Nach Vereinbahrung""",,+49306612258,rezeption@zahnarzt-schmitz.de,https://www.zahnarzt-schmitz.de/,52.42257,13.483865,11008008
+8637878900,node,Praxis Für Oralchirurgie,Feurigstraße,52,10827,Berlin,"""Termine nach Vereinbarung""",,,,https://www.oralchirurgen.berlin/,52.483196,13.354029,11007007
+8691573557,node,Dr. Jörg-Michael Lorenz;Dr. Deniz Uğur-Lorenz,Hauptstraße,34 / 35,10827,Berlin,,,,,,52.484676,13.352598,11007007
+8691573577,node,Dr. Susanne C. Albrecht,Badensche Straße,54,10825,Berlin,,,,,,52.4854,13.339871,11007007
+8712315659,node,Zahnarzt Am Rüdesheimer Platz,Rüdesheimer Straße,8,14197,Berlin,"Mo 08:00-13:00,14:00-18:00; Tu,Th 09:00-13:00,14:00-19:00; We,Fr 08:00-15:00",no,+49308277700,,http://www.zahnarzt-ruedi.de,52.472836,13.314004,11004004
+8744163625,node,Tanja Bohrmann,Birkbuschstraße,16,12167,Berlin,Mo-Fr 09:00-18:00,,,,,52.45021,13.322529,11006006
+8850856434,node,Dentalzentrum Mariendorf,Birnhornweg,5,12107,Berlin,,,,,http://wp.dentalzentrum-mariendorf.de/,52.42398,13.394606,11007007
+8863272990,node,Zahnarztpraxis Jens Lehrke,Reuterstraße,89,12053,Berlin,"Mo-Fr 08:00-19:00 || ""Sa und Spättermine nach Vereinbarung""",no,,,,52.48235,13.428853,11008008
+8890344632,node,Zahnarzt Praxis,,,<NA>,Berlin,,,,,,52.54134,13.393222,11001001
+8895185217,node,Dr. C. Nauschütz & Dr. V. Roman,,,<NA>,Berlin,"Mo-Tu, Th 09:00-18:00; We 08:00-19:00; Fr 08:00-14:00",,+493076503836,,,52.39412,13.4120245,11007007
+8901865138,node,,Marchwitzastraße,26,12681,Berlin,Mo-Th 08:00-20:00; PH off,,+49305441051,praxis@zahnarztpraxis-nicoleschmidt.de,https://zahnarztpraxis-nicoleschmidt.de,52.522507,13.545103,11010010
+8972523895,node,Zahnarztpraxis Dr. Karin Wolf,Rhinstraße,15,10315,Berlin,Mo 12:00-19:00; Tu 09:00-17:00; We 09:00-13:00; Th 08:00-12:00; Fr off; Sa off; PH off,no,,,,52.5129,13.518024,11011011
+9010130120,node,Oralchirurgische Praxis Wilmersdorfer Straße,Wilmersdorfer Straße,58,10627,Berlin,"Mo-Tu,Th 08:00-20:00; We 08:00-16:00; Fr 08:00-17:00; Sa-Su,PH off",,+493031991770,za@torklus.de,http://www.praxis-torklus.de,52.507458,13.306165,11004004
+9011256400,node,Berliner Mundart,Hauptstraße,23-24,10827,Berlin,,,,,https://www.berliner-mundart.de/,52.486088,13.355459,11007007
+9011846032,node,Thilo Gaspar,Belziger Straße,34,10823,Berlin,"Mo,Tu,Th 09:00-12:00, We,Fr 09:00-14:00, Mo,Th 15:00-18:00, Tu 15:00-20:00",,,,,52.486797,13.352204,11007007
+9032836575,node,Meindentist-Praxis Hellersdorf,Janusz-Korczak-Straße,17,12627,Berlin,Mo-Fr 08:00-20:00; Sa 09:00-15:00;PH off,yes,+4930403613161,praxis-januszkorczak@meindentist.de,https://meindentist.de/hellersdorf-2/ueber-die-praxis/praxisphilosophie/,52.538628,13.602097,11010010
+9063225314,node,Christian Koch,Sybelstraße,69,10629,Berlin,"Mo,Tu,Th 09:00-13:00,15:00-18:00; Fr 09:00-13:00",,,,https://zahnaerzte-berlin-charlottenburg.de/,52.501957,13.312614,11004004
+9073478427,node,Denspoint,Calvinstraße,2,10557,Berlin,Mo-Th 08:00-20:00; Fr 08:00-13:00,no,+49303917644,,https://www.denspoint.de,52.523716,13.3519125,11001001
+9102103460,node,Thomas Seefeldt,Raumerstraße,21,10437,Berlin,"Mo,Th 08:00-12:00,13:00-15:00; Tu,We 13:00-18:30; Fr ""by appointment""",,,,,52.541233,13.423447,11003003
+9133253730,node,Dr. Med. Peter Czaikowski Fachzahnarzt,Senftenberger Straße,1,12627,Berlin,"Mo,Tu 08:00-12:00,15:00-19:00, We 08:00-13:00, Th 15:00-20:00, Fr 08:00-13:00; PH off",,+4930208983114,,https://www.arzttermine.de/arzt/dr-peter-czaikowski,52.5383,13.601247,11010010
+9138261917,node,Dr. Med. Dent. Gabriele Grafentin,Heerstraße,417,13593,Berlin,"Mo-Tu,Fr 9:00 - 14:30; We-Th 15:00 - 20:00 || ""nach Vereinbarung""",,,,,52.519455,13.164082,11005005
+9149937185,node,Dr. Korbel Praxis Für Umwelt-Zahnmedizin,Giesebrechtstraße,21,10629,Berlin,"Mo-Th 08:30-18:00, Fr 08:30-12:00",yes,+49303236161,z@hnaerzte.info,https://zahnschmelz.info,52.503044,13.308688,11004004
+9165152477,node,Dr. Thomas Hohlfeld,,,<NA>,Berlin,Mo-Tu 12:00-18:00; We-Fr 08:30-15:00,no,+49304911503,praxis-dr.hohlfeld@mail.de,https://dr-thomas-hohlfeld.jimdofree.com/,52.571404,13.380089,11012012
+9180698922,node,Kieferorthopädie Dr. Käppler & Dres. Kossack,Hönower Straße,74,12623,Berlin,"Mo-Th 08:00-12:00,14:00-18:00; PH off",,+49309917062,post@kfo-behandlung.de,https://kfo-behandlung.de,52.511246,13.612629,11010010
+9193385058,node,Kiez Zahnarztpraxis,Kottbusser Damm,95,10967,Berlin,Mo-Fr 09:00-19:00; Sa 09:00-12:00,no,,,,52.493988,13.4217615,11008008
+9204620167,node,Dr. Med. Kerstin Hanig - Fachzahnärztin Für Kieferorthopädie,Bucher Chaussee,5,13125,Berlin,,,,,,52.616512,13.485909,11003003
+9233618517,node,Neodent,Kaiser-Friedrich-Straße,90,<NA>,Berlin,,,,,,52.51474,13.3012705,11004004
+9266867542,node,"Dr. Markus Hoffmann, Gerhard Gneist",Spießweg,35,13437,Berlin,"Mo,Tu,Th 09:00-18:00; We,Fr 09:00-15:00",no,,,,52.593456,13.326335,11012012
+9286946466,node,Smile Dent,,,<NA>,Berlin,"Mo,We,Th 08:00-18:00; Tu 10:00-20:00; Fr 08:00-16:00",,,,,52.438095,13.38754,11007007
+9294235735,node,Dr. Teichmann,Nazarethkirchstraße,56,13347,Berlin,"Mo,Tu,Th,Fr 09:00-13:00, Mo,Tu,Th 14:00-18:00, We 09:00-14:00",,+49304567616,,,52.547276,13.358345,11001001
+9302038355,node,Praxisclinic Berlin,,,<NA>,Berlin,"Mo 10:00-15:00; Tu 08:00-15:00; We 08:00-19:00; Th,Fr 12:00-19:00; Sa 10:00-12:00",,,,,52.438534,13.334327,11006006
+9344492307,node,Dr. Grun,Manfred-Von-Richthofen-Straße,16,12101,Berlin,,,,,,52.483326,13.382141,11007007
+9362866627,node,Ulrike Ariane Lechler,Scharnweberstraße,44,12587,Berlin,"Mo 13:00-18:00; Tu,Th 08:00-12:00; We 13:00-19:00",,+49306455563,zahnarztpraxislechler-ulrike@freenet.de,http://zahnarzt-friedrichshagen.de/,52.452736,13.628277,11009009
+9394199738,node,Dr. Annette Klose,Bizetstraße,108,13088,Berlin,"""Nach Vereinbarung""",,+493096069848,,,52.54916,13.460811,11003003
+9397831459,node,Zahnarztpraxis Tobias Bahr + Susanne Jung,Florastraße,78,13187,Berlin,"Mo, Tu, Th 09:00-19:00; We 13:00-19:00; Fr 09:00-12:00",no,,,,52.56572,13.40277,11003003
+9404797519,node,Zahnärzte Im Bismarckviertel,Lauenburger Straße,2,12157,Berlin,Mo-Fr 08:00-18:00,,+49307912501,,https://www.zahnaerzteimbismarckviertel.de/,52.46375,13.335251,11006006
+9420355139,node,Dipl.-Stom. Sabine Mansfeld,Berliner Allee,82,13088,Berlin,Tu 11:00-19:00; Th 08:00-14:00; Fr 08:00-12:00,,,praxis@eschner-mansfeld.de,,52.549236,13.456066,11003003
+9420708924,node,Dr. Farina Fenske,Herbert-Baum-Straße,5,13088,Berlin,"Mo,Tu 11:00-19:00; We 09:00-13:00; Th 09:00-16:00",,,,,52.5489,13.456134,11003003
+9429184192,node,Romina Sjølund,Kurfürstendamm,130,10711,Berlin,,,,,,52.497044,13.292059,11004004
+9429571795,node,Zahnarztpraxis Perić,Karl-Marx-Straße,175,12043,Berlin,"Mo-Fr 08:30-12:00, Mo,Tu,Th 13:30-16:30, Fr 13:30-16:00",,,,,52.47457,13.440361,11008008
+9429571799,node,Zahnarzt M. Abo Hamada,Finowstraße,25a,12045,Berlin,"Mo,Th 09:00-17:00;Tu 11:00-19:00;We 09:00-15:00;Fr 09:00-13:00",,,,,52.482174,13.442654,11008008
+9434234316,node,Za Dembinski/Reinnagel,Kissingenstraße,45,13189,Berlin,Mo-Th 08:00-18:00; Fr 08:00-11:00,no,,,http://www.pankow-zahnarzt.de/,52.56683,13.416816,11003003
+9436903921,node,Integrative Kieferorthopädie König,Stubnitzstraße,1,13189,Berlin,"Mo 10:00-13:00, 14:00-18:00; Tu,We 10:00-13:00, 14:00-19:00;Th 09:00-14:00",no,+493091745061,info@integrative-kieferorthopaedie.de,https://www.integrative-kieferorthopaedie.de,52.566795,13.416594,11003003
+9448502492,node,Dental21 Berlin Friedrichshain,Eldenaer Straße,26,10247,Berlin,Mo-Th 08:00-19:30; Fr 08:00-14:30,,+493083797905,,,52.520164,13.4684,11002002
+9461140237,node,B. P. Wylutzki;Ariane Bauch,Lepsiusstraße,54,12163,Berlin,,,,,https://www.zaehne.org/,52.461388,13.3176155,11006006
+9461140253,node,"Dr. Thorsten Gehrke, Carola Busse-Gehrke",Zimmermannstraße,2,12163,Berlin,,,,,https://paropraxisberlin.de/,52.459686,13.322526,11006006
+9461408625,node,Matthias Schulze,Schloßstraße,26,12163,Berlin,,,,,,52.45957,13.322907,11006006
+9461408628,node,J. Schafir,Schloßstraße,22,12163,Berlin,"Mo,Tu,Th 09:00-13:00, Fr 09:00-14:00, Mo,Tu,Th 15:00-19:00, We 13:00-19:00",,,,https://zahnarzt-schafir.de/,52.460136,13.323462,11006006
+9461579635,node,Zahnarztpraxis Blümel & Dahlem,Schloßstraße,107-108,12163,Berlin,"Mo,Th 11:00-19:00; Tu,We 08:00-15:00; Fr 08:00-14:00",,,,https://zahnaerzte-in-steglitz.de,52.460667,13.32483,11006006
+9461579642,node,Praxisgemeinschaft Dickhardtstraße,Dickhardtstraße,42,12161,Berlin,"Mo,Fr 08:00-13:00; Tu-Th 13:00-19:00",,+49308515000,,https://www.zahnarzt-friedenau-berlin.de/,52.46771,13.335002,11007007
+9461788108,node,Dr. Med. Dent. Eva Helldörfer,Amendestraße,109,13409,Berlin,"Mo, Th 09:00-18:00; Tu 11:00-19:00",,+49304962021,,,52.56751,13.362953,11012012
+9461900800,node,Dr. Kurt Feierl,Residenzstraße,10,13409,Berlin,Mo-Fr 09:00-18:00,,,,,52.572174,13.359531,11012012
+9461900891,node,,,,<NA>,Berlin,,,,,,52.568596,13.361199,11012012
+9500078395,node,Zahnarztpraxis Am Olivaer Platz,,,<NA>,Berlin,Mo-Th 08:00-20:00; Fr 08:00-14:00,yes,,,,52.49713,13.31294,11004004
+9502948681,node,Zahnarztpraxis Dr. Gamig,,,<NA>,Berlin,,,,,,52.494556,13.310253,11004004
+9502968275,node,Matern Dental,,,<NA>,Berlin,,,,,,52.494614,13.310269,11004004
+9504263793,node,Zahnärztin Berlin Weissensee,Smetanastraße,16,13088,Berlin,Mo-Fr 09:00-18:00,no,,,https://www.zahnaerztin-berlin-weissensee.de/,52.548492,13.458989,11003003
+9505635795,node,Karl Wasserkampf,,,<NA>,Berlin,"Mo,We 10:00-18:00; Tu,Th,Fr 09:00-15:00",,,,,52.495853,13.310762,11004004
+9505688602,node,Dr. Siebert,,,<NA>,Berlin,,,,,,52.499992,13.316368,11004004
+9506134389,node,Monika Nowak,,,<NA>,Berlin,,,,,,52.499165,13.308483,11004004
+9509428765,node,Zahnarztpraxis Heidt,,,<NA>,Berlin,"Mo,Tu,Th 10:00-14:00,15:00-19:00; We,Fr 09:00-14:00",,,,,52.497128,13.321846,11004004
+9510054932,node,Zahnarztpraxis Lisa Berisha,,,<NA>,Berlin,,,,,,52.49907,13.31133,11004004
+9512131903,node,Kovačev & Albert,,,<NA>,Berlin,,,,,,52.50891,13.296627,11004004
+9548281672,node,Iwona Burzynska Und Partner,Schloßstraße,27,12163,Berlin,,,,,https://www.burzynska.de/,52.45919,13.32261,11006006
+9548281673,node,Zahnärzte Am Schloss,Schloßstraße,28,12163,Berlin,,,,,http://www.zahnaerzte-am-schloss-berlin.de/,52.459045,13.3223505,11006006
+9548281678,node,"Irina Talesnik, Dr. Igor Talesnik",Schloßstraße,29,12163,Berlin,Mo-Th 10:00-18:00; Fr 10:00-14:00,,+49307908430,,https://www.zahnarztpraxis-talesnik.net/,52.458916,13.3222275,11006006
+9549472740,node,Zahnarztpraxis Michael Hahne,,,<NA>,Berlin,,,,,,52.524796,13.304596,11004004
+9556678093,node,Dent 95,Schloßstraße,95,12163,Berlin,"Mo-Fr 08:00-19:00; Sa,Su,PH off",yes,,,,52.45842,13.322571,11006006
+9556678094,node,Andrea Vath,,,<NA>,Berlin,"Mo,We,Fr 08:00-14:00; Tu,Th 14:00-20:00; PH,Sa,Su off",,+49305532331,,https://www.zahnarztpraxis-vath.de/,52.458336,13.322551,11006006
+9556678096,node,Lothar Lübke Und Brigitte Lübke,Schloßstraße,93,12163,Berlin,,,,,,52.458233,13.322341,11006006
+9558016966,node,Zahnarztpraxis Karl W. Eisenberg,Albrechtstraße,127,12165,Berlin,"Mo,Th 13:00-20:00; Tu,Fr 08:00-14:00; We 08:00-13:00",no,,,,52.456146,13.324358,11006006
+9560632311,node,Paro-Endo,Bismarckstraße,24,10625,Berlin,,,,info@paro-endo-berlin.de,https://www.paro-endo-berlin.de/,52.512283,13.312139,11004004
+9586774574,node,Dentes,Richard-Wagner-Straße,50,10585,Berlin,,,,,,52.516182,13.307021,11004004
+9587639165,node,Mund-Kiefer-Gesicht-Chirurgie Westend,,,<NA>,Berlin,,,,,,52.51133,13.268516,11004004
+9587997325,node,Dirk Scheve,Nestorstraße,4,10711,Berlin,"Mo,Tu,Th 08:00-12:00,14:00-18:00; We,Fr 08:00-12:00",,,,https://drscheve.de/,52.499477,13.300056,11004004
+9587997334,node,Herbert Burdich,Nestorstraße,7,10709,Berlin,"Mo,Th 12:00-19:00; Tu 09:00-15:00; Fr 09:00-14:00",,,,,52.497807,13.299748,11004004
+9592884384,node,,Wilmersdorfer Straße,123,10627,Berlin,"Mo-Fr 08:00-20:00; Sa-Su,PH off",no,,,,52.509235,13.306208,11004004
+9592884387,node,Zahnarztpraxis Dörte Rohwedder,Wilmersdorfer Straße,125,10627,Berlin,Mo 12:00-19:00; Tu 08:00-14:00; We 12:00-19:00; Th 08:00-14:00,,,,,52.509525,13.306162,11004004
+9598362840,node,Annett & Roger Traboulsi,Wilmersdorfer Straße,52,10627,Berlin,"Mo-Th 08:30-19:00; Fr 08:30-15:00; Sa-Su,PH off",limited,,,,52.50889,13.305702,11004004
+9600037400,node,About:Dents,Greifswalder Straße,122,10409,Berlin,"Mo,Tu 10:30-19:00, We,Th 08:30-19:00, Fr 08:30-14:00, Mo,Tu 17:00-18:00, Th 10:00-11:00",,0304217041,,http://www.about-dents.de,52.54529,13.44797,11003003
+9608422622,node,Zahnarztpraxis Anja Wolfgram,,,<NA>,Berlin,Mo 08:00-17:00; Tu 08:00-15:00; We 10:00-19:00; Th 12:00-19:00; Fr 08:00-12:00,no,,,,52.573895,13.406895,11003003
+9611720491,node,Ivana Naumann,Pestalozzistraße,78,10627,Berlin,"Mo-Th 08:00-19:00; Fr 09:30-17:00; Sa,Su,PH off",,,,,52.507774,13.3073015,11004004
+9611720493,node,Dr. Uta Lemke,Pestalozzistraße,80,10627,Berlin,,,,,,52.507717,13.307954,11004004
+9631262547,node,Voslamber Praxis Für Kieferorthopädie,Fechnerstraße,23,10717,Berlin,,,,,https://kieferorthopaede-in-berlin.de,52.48872,13.320463,11004004
+9631262555,node,,Gasteiner Straße,9,10717,Berlin,,,,,http://www.zahnarztpraxis-wilmersdorf.de/,52.48779,13.322032,11004004
+9632071017,node,Hans-Peter Fusenig,Sachsenwaldstraße,29,12157,Berlin,"Mo,Tu,Th 09:00-13:00, Mo,We 14:00-18:00, Tu,Th 14:00-19:00, Fr 09:00-14:00",,,,,52.4627,13.341597,11006006
+9692661751,node,Dr. Antje Lindhammer,,,<NA>,Berlin,,,,,https://www.dr-lindhammer.de,52.531906,13.457254,11003003
+9704349404,node,Dr. Dieter Hankel/ Dr. Bettina Heukenkamp,,,<NA>,Berlin,"Mo-Th 09:00-12:00, 14:00-19:00",,+493079404075,,,52.447407,13.342746,11006006
+9704352559,node,Faire Dentaire Dr. Ladwig,Albrechtstraße,70,12167,Berlin,"Mo, Tu, Th, Fr 07:00-19:00; Tu 08:00-19:00; Sa 10:00-14:00",,,,,52.44722,13.342214,11006006
+9713211078,node,Kieferorthopädie Korb,Oberfeldstraße,2,12683,Berlin,"Mo-Th 08:00-13:00,14:00-18:00; Fr ""nach Vereinbarung""; PH off",yes,,,,52.513824,13.554317,11010010
+9756756767,node,Zahnarztpraxis Dr. Kristina Latt,Sabinensteig,14,13053,Berlin,"Mo 07:30-10:30,11:30-14:30; Tu 09:30-12:30,13:30-16:30; We-Th 12:30-15:00,16:00-19:00; Fr 08:00-14:00",,,,,52.54903,13.493374,11011011
+9786074937,node,Dr. Miethe,Wiltbergstraße,28,<NA>,Berlin,"Mo 08:00-18:00; Tu, Th 08:00-20:00; We 08:00-13:00",,+49309492173,,https://www.zahnarzt-miethe.de/,52.636513,13.493378,11003003
+9786588756,node,Praxis Für Zahnmedizin,Wildenbruchstraße,14,12045,Berlin,"Mo 09:00-16:00; Tu,Th 09:00-18:30; We 09:00-14:00; Fr 09:00-13:00",no,,,,52.48391,13.443282,11008008
+9795581153,node,Mvz Medeco,Prinzenallee,89-90,13357,Berlin,Mo-Fr 07:00-24:00; Sa-Su 07:00-21:00,yes,,,,52.55272,13.381401,11001001
+9815364438,node,Rubby Akhionbare;Sofia Friedel-Römer,Mariendorfer Damm,82,12109,Berlin,,,,,https://zahnarzt-mariendorf.com/,52.44533,13.385523,11007007
+9815364446,node,Goncy Geyik,Mariendorfer Damm,78,12109,Berlin,"Mo 08:00-18:00; Tu 09:00-18:00; We,Fr 08:00-12:00; Th 09:00-18:00",,,,https://www.praxisgeyik.de/,52.44577,13.385438,11007007
+9820874123,node,Gohdarz Hajo Und Cheirko Hajo,Emser Straße,26,12051,Berlin,"Mo,Tu,Th 09:00-18:00; We,Fr 09:00-15:00",,,,,52.468987,13.433888,11008008
+9837099330,node,Maziar Fazeli,Albrechtstraße,12,12167,Berlin,Mo-Fr 10:00-18:00; Sa 10:00-16:00,,,,https://www.kieferorthopädie-berlin-steglitz.de/,52.455276,13.325452,11006006
+9839824871,node,Fachzahnarztpraxis Für Oralchirurgie Implantologie,Britzer Damm,73,12347,Berlin,"Mo,Tu,Th 09:00-17:00; We,Fr 09:00-12:00",yes,,,,52.456146,13.437459,11008008
+9860099481,node,Zahnarzt Alexander Nachimowski,Karl-Marx-Straße,88,12043,Berlin,"Mo,Tu,Th 09:00-13:00, 14:00-18:00; We 12:00-20:00; Fr 09:00-14:00; Sa open ""nach Vereinbarung""",no,,,,52.48061,13.435276,11008008
+9879638282,node,,Gersdorfstraße,35,12105,Berlin,,,,,,52.447178,13.37162,11007007
+9883516253,node,Peter Völkel,Karl-Marx-Straße,156,12043,Berlin,Mo-Th 08:00-19:00; Fr 08:00-14:00,,,,,52.47589,13.439311,11008008
+9914475786,node,Stephan York Kledzik,Jahnstraße,5,12347,Berlin,"Mo-Fr 09:00-12:00, Mo,Tu,Th 16:00-18:00, Fr 14:00-16:00",,,,,52.461197,13.445096,11008008
+9924009696,node,Zahnarztpraxis Dr. Andreas Nietzold Und Sibylle Reimers,Klosterstraße,34-35,<NA>,Berlin,Mo-Fr 09:00-13:00; Mo-Th 14:00-18:00,,+49303313423,,https://www.zahnarztpraxis-nietzold-reimers.de,52.532085,13.19831,11005005
+9932814913,node,Zahnarztpraxis,Möllendorffstraße,111,10367,Berlin,"Mo,Th,Fr 08:00-13:00,Tu,We 08:00-19:00||""nach Vereinbarung""; PH off",,+49305533127,,,52.516132,13.478659,11011011
+9937197345,node,Zahnarztpraxis Nancy Mallkowsky,Oschatzer Ring,10,12627,Berlin,,,+49309918065,info@zahnaerztin-hellersdorf.de,https://zahnaerztin-hellersdorf.de/,52.54153,13.614987,11010010
+9956807118,node,Dentalzentrum Plus,Wilmersdorfer Straße,112,10627,Berlin,"Mo-Fr 08:00-20:00; Sa,Su,PH off",,+49308560940,,https://dentalzentrumplus.de/standorte/charlottenburg/,52.50698,13.306857,11004004
+9970925115,node,Zahnärzte Feuerlandhöfe,Chausseestraße,38,10115,Berlin,Mo-Th 09:00-19:00; Fr 09:00-14:00,yes,,,,52.533543,13.379642,11001001
+9983043617,node,Zahnarztpraxis Christine Rexer,Gethsemanestraße,4,10437,Berlin,Mo 11:30-19:00; Tu 09:30-16:00; We 08:00-13:00; Th 10:00-18:00; Fr 08:00-12:00,,,,,52.547638,13.4173355,11003003
+9994345862,node,Zahnarztpraxis Wenk,Stargarder Straße,80,10437,Berlin,"Mo,We-Th 08:30-18:00; Tu 08:30-14:00; Fr 08:30-12:00",,,,,52.547985,13.414469,11003003
+10003704990,node,Zahnärztin Sigrid Weigl,Beusselstraße,39,10553,Berlin,,,,,,52.531944,13.328773,11001001
+10015432817,node,Apodontos Mvz,Kirchplatz,1,13591,Berlin,"Mo 10:00-18:00; Tu, Th 08:00-16:00",,+49303662352,,,52.540825,13.145994,11005005
+10030317353,node,Zahnarztpraxis Georg Und Antje Possekel,Bismarckstraße,66,12157,Berlin,"Mo,We-Fr 08:30-12:30,14:30-18:30, Tu,Fr 08:30-12:30",,+49307966129,info@zahn-arzt.berlin,https://www.zahn-arzt.berlin/,52.46115,13.339717,11006006
+10032352476,node,Lidija Dejanović,,,<NA>,Berlin,,,,,,52.43746,13.34506,11006006
+10035635747,node,Uta Berndt,Stargarder Straße,3,10437,Berlin,"Mo,We,Fr 08:00-14:00; Tu,Th 13:00-20:00",,,,,52.54738,13.414341,11003003
+10035905182,node,Zahnarzt Christian Vogt,Auguste-Viktoria-Straße,7A,13467,Berlin,,,,,,52.61865,13.312947,11012012
+10053346450,node,Zahnarzt Mario Fleischer & Partner,Greifswalder Straße,205,10405,Berlin,"Mo 09:00-15:00; Tu-We 09:00-14:00,15:00-19:00; Th 09:00-17:00,18:00-20:00; Fr 09:00-14:00,15:00-18:00; Sa 09:00-14:00",yes,+4930814785741,,,52.53307,13.428934,11003003
+10081973300,node,99 Zahnspangen,Albrechtrstraße,99,<NA>,Berlin,Mo-Th 09:00-18:00; Fr 08:00-13:00,,+4930397988210,,https://www.kieferorthopaede-steglitz.berlin/,52.452953,13.332316,11006006
+10090590167,node,Zahnklinik Medeco,Klosterstraße,18,13581,Berlin,"Mo-Fr 07:00 - 21:00; Sa,Su 09:00-18:00",no,,,,52.529987,13.195133,11005005
+10103295228,node,Jia-Li Chen,Immanuelkirchstraße,27,10405,Berlin,"Mo 14:00-19:00; Tu 09:00-12:00,14:00-16:00; We,Th 09:00-12:00,14:00-18:00; Fr 09:00-12:00",limited,,,,52.53241,13.424884,11003003
+10103312533,node,Holger Menz / Frank Strahlendorf,Greifswalder Straße,207 B,10405,Berlin,Mo-Th 08:00-19:00; Fr 08:00-17:00,,+49304426621,,,52.532764,13.428456,11003003
+10118851429,node,Schrinner-Kfo,Schönwalder Straße,12,13347,Berlin,"Mo,We,Fr 09:00-12:00,13:00-18:00; Tu,Th 10:00-13:00,14:00-19:00",no,+49304618154,,https://www.schrinner-koenig.de/,52.542194,13.371927,11001001
+10121509313,node,Uta Köpke,Büsingstraße,19,12161,Berlin,"Mo,Tu,Th 10:00-12:00, 14:00-18:00; We, Fr ""nach Vereinbarung""",,,,,52.466785,13.326217,11007007
+10124692452,node,M. Simsek,Hauptstraße,21,10827,Berlin,"Mo,Tu,Th 09:00-12:00,14:00-16:00; Fr 09:00-13:00",,,,,52.48641,13.356226,11007007
+10124884251,node,Zahnarztpraxis Moutsidis,Hauptstraße,147,10827,Berlin,"Mo,We 09:00-15:00; Tu 09:00-13:00,14:00-19:00; Th 09:00-13:00,14:00-20:00; Fr 09:00-13:00,14:00-18:00",,+49307824084,,https://www.zahndoktor-berlin.de/,52.487442,13.357967,11007007
+10124884256,node,Zahnarztpraxis Susanne Spilker,Vorbergstraße,1,10823,Berlin,,,,,,52.48885,13.358063,11007007
+10124884258,node,Doc T,Vorbergstraße,8,10823,Berlin,"""Termine nach Vereinbarung""",,,,http://www.doct-zahnarzt.de/,52.489365,13.355248,11007007
+10124884276,node,,Innsbrucker Straße,58,10825,Berlin,,,,,https://www.dr-hink.de/,52.48797,13.340601,11007007
+10137901020,node,Tempeldent,Ringbahnstraße,76-80,12103,Berlin,Mo-Th 09:00-20:00; We 09:00-15:00; Fr 09:00-14:00,yes,+493026399080,,https://www.tempeldent.de/,52.468792,13.384431,11007007
+10180980046,node,B. Fadel,Berliner Straße,18,10715,Berlin,,,,,https://www.berliner-kieferorthopaede.de/,52.48694,13.327853,11004004
+10186687941,node,Zahnarztpraxis Steinberg,Frankfurter Allee,245,10365,Berlin,,,,,https://www.zahnarztpraxis-steinberg.com,52.512085,13.497401,11011011
+10197888974,node,Felix Stukenborg,Muthesiusstraße,38,12163,Berlin,,,,,https://praxis-stukenborg.de/,52.460213,13.317625,11006006
+10215280317,node,Zahn33,,,<NA>,Berlin,Mo-Fr 08:00-20:00,yes,,,,52.505238,13.44015,11002002
+10227001860,node,Zahnarztpraxis Dental Smile,,,<NA>,Berlin,"Mo-Fr 09:00-13:00, Mo,Tu,Th 13:30-17:00, We 13:00-18:00",,,,,52.52035,13.347669,11001001
+10248382943,node,Med Aesthetico,,,<NA>,Berlin,"Mo,Tu,Th 11:00-19:00; We,Fr 09:00-15:00",,,,,52.497776,13.326639,11004004
+10259494163,node,Helena Ritter,,,<NA>,Berlin,"Tu,We,Fr 09:00-12:00, Mo 13:00-18:00, We 15:00-18:00, Th 09:00-14:00",no,,,,52.43321,13.463613,11008008
+10261282722,node,Familienzahnmedizin Prenzlauer Berg,Schivelbeiner Straße,19,10439,Berlin,Mo-Tu 12:00-20:00; We 08:00-14:00; Th 07:00-14:00; Fr 08:00-12:30,,+403067891875,info@zahnarzt-prenzlauerberg.de,https://zahnarztpraxis-panescu.de/,52.551495,13.404833,11003003
+10293894599,node,Berlin Smile,Heidestraße,14,<NA>,Berlin,Mo-Fr 08:00-20:00,limited,,,,52.531853,13.367302,11001001
+10314816001,node,Zahnarzt Wael Alah Raschi,Hauptstraße,160,10827,Berlin,,,,,,52.48999,13.360291,11007007
+10554177339,node,Zahnärzte Prenzlauer Berg,Senefelderstraße,28,10437,Berlin,"Mo-Th 08:00-20:00; Fr ""by appointment""",,,,,52.541767,13.422726,11003003
+10587136573,node,Hajo Hantel,,,<NA>,Berlin,"Mo, We 12:00-19:00; Tu, Th 08:00-14:00",no,0309248384,mail@zahnarzt-hantel.de,https://www.zahnarzt-hantel.de/,52.55283,13.437652,11003003
+10597843064,node,Irina Schmidt,,,<NA>,Berlin,Mo 08:00-18:00; Tu 11:00-18:00; We 08:00-18:00; Th 08:00-14:00; Fr 08:00-14:00,,,,,52.557323,13.414588,11003003
+10608880228,node,Zenker & Partner,Ferdinandstraße,21,12209,Berlin,"Mo-Fr 08:30-12:30,13:30-18:30",,,,,52.425323,13.330399,11006006
+10683766929,node,Zahnarztpraxis Dr. Eichhorst,,,<NA>,Berlin,Mo 10:00-19:00; Tu 12:00-19:00; We-Fr 08:00-13:00; Fr 10:00-17:00; PH closed,,+493040536595,,,52.610867,13.318372,11012012
+10690055583,node,Dorina Diebow,Normannenstraße,38,10367,Berlin,"Mo 8:00-14:00; Tu, We 11:00-20:00; Th 8:00-14:00; Fr ""nach Vereinbarung""",,,,,52.516273,13.482062,11011011
+10738464551,node,Zahnklinik Dentalis Lichterfelde,,,<NA>,Berlin,Mo-Fr 07:30-21:00; Sa 08:00-17:00; Su 09:00-14:30,,,,,52.43972,13.300699,11006006
+10752546950,node,Mehringdamm Zmm,,,<NA>,Berlin,,,,,,52.49051,13.3862095,11002002
+10758671271,node,Zahnärztin Frieauff,,,<NA>,Berlin,,,+49308141850,,info@zahnarztpraxis-berlin-zehlendorf.de,52.4491,13.253289,11006006
+10770257781,node,,,,<NA>,Berlin,,,,,,52.528976,13.445971,11003003
+10785164777,node,Dr. Med. Dent. Achim Wundt;Cathrin Wundt,Carmerstraße,7,10623,Berlin,,no,,,,52.506958,13.323435,11004004
+10785164782,node,Kieferorthopädie Savignyplatz,Carmerstraße,5,10623,Berlin,,,,,https://www.zahnmedizinisches-fachzentrum-berlin.de/,52.507393,13.323967,11004004
+10785164784,node,White Cocoon,Carmerstraße,5,10623,Berlin,,,,,https://www.white-cocoon.de,52.507442,13.324017,11004004
+10802640715,node,Alexeins,Alexanderplatz,1,10178,Berlin,Mo-Fr 08:00-19:00; Sa 08:30-13:30,yes,+4930688391288,mail@alex1-berlin.de,https://www.alex1-berlin.de/,52.52127,13.412599,11001001
+10875819631,node,Zahnärztliches Mvz Berlin,Kottbusser Damm,72,10967,Berlin,Mo-Th 09:00-18:00; Fr 09:00-15:00,,,,,52.48976,13.424401,11008008
+10883024305,node,Zahnklinik Medeco,,,<NA>,Berlin,"Mo-Fr 07:00-21:00; Sa,Su 09:00-18:00",yes,2309560,,,52.50717,13.378599,11002002
+10905828912,node,Dr. Annette Seewaldt,,,<NA>,Berlin,,,,,,52.489155,13.359541,11007007
+10932196196,node,Corinna Kant,Sigmaringer Straße,6,10713,Berlin,,,,,http://www.zahnarztpraxis-kant.de/,52.48877,13.319728,11004004
+10962336335,node,Katrin Hansen,Möllendorffstraße,11,10367,Berlin,"Mo 08:00-14:00; Tu-We 12:00-19:00; Th 09:00-15:00; Fr ""nach Vereinbarung""",,,,,52.517353,13.480424,11011011
+10992362278,node,Zahnarztpraxis Catrin Finger,Zerndorfer Weg,54,13465,Berlin,"Mo-Th 09:00-12:00, Tu 15:00-18:00, Th 17:00-22:00",,+493088660534,info@zahnarztfinger.de,https://www.zahnarztfinger.de/,52.637615,13.301394,11012012
+10995087335,node,Andreas Wein,,,<NA>,Berlin,"Mo-Th 09:00-18:00; We 15:00-18:00; Fr 09:00-14:00 || ""nach Vereinbarung""",,+49304161171,,,52.598167,13.355677,11012012
+10996127321,node,Zahnarztpraxis Urich & Weber,,,<NA>,Berlin,"Mo,We 08:00-18:00; Tu,Th 10:00-20:00; Fr 08:00-13:00",,,,,52.59721,13.355836,11012012
+11001061730,node,Zahnzimmer,Kaiser-Wilhelm-Straße,30,12247,Berlin,"Mo-Th 09:00-12:00,14:00-18:00; We 14:00-18:00; Fr 09:00-12:00",yes,0308336024,,https://zahnzimmer.berlin/,52.431763,13.337439,11006006
+11002529646,node,Maher Nwaiser,,,<NA>,Berlin,"Mo-Th 09:00-12:00,14:00-18:00; We 09:00-12:00; Fr 09:00-13:00",,+49304161026,praxis@nwaiser.de,https://www.nwaiser.de/,52.59764,13.35558,11012012
+11002529648,node,Robert & Laura Hornig,,,<NA>,Berlin,"Mo-Th 09:00-13:00,15:00-18:00; We off; Fr 09:00-13:00",,+49304250334,,https://www.zahnarztpraxis-hornig.de/,52.597664,13.355627,11012012
+11006949323,node,,,,<NA>,Berlin,,,,,,52.44124,13.58421,11009009
+11007207465,node,Abdullah Al-Wadhaf,Reinickendorfer Straße,5,<NA>,Berlin,Mo 09:00-18:00; Tu 09:00-15:00; Th 09:00-17:30; Fr 08:30-13:00,no,,,,52.54094,13.370479,11001001
+11010465091,node,Zahnärzte Wittenau Zahnarzt M. Moazzen Und Kollegen,,,<NA>,Berlin,Mo-Th 09:00-19:00; Fr 09:00-13:00,yes,,,,52.595234,13.333388,11012012
+11027823893,node,Katja Hagenstein,,,<NA>,Berlin,"Mo 09:00-16:00; Tu,Th 09:00-18:00; We 09:00-14:00; Fr 09:00-13:00; PH off",,+49304169045,,,52.59112,13.346693,11012012
+11035783625,node,Matthias Fromin,,,<NA>,Berlin,"Mo-Fr ""by appointment""",,+49302170211,,,52.49283,13.353816,11007007
+11049874968,node,Dr. Terkhany,Grüner Weg,46,12359,Berlin,"Mo 09:00-15:00, Tu 09:00-13:00, 14:00-19:00, We 13:00-19:00,Th 09:00-15:00",,+49306012098,,https://www.zahnarzt-britz.de/,52.441544,13.4546,11008008
+11051662714,node,Dr. Dent. Jalil Mohammadi Mosanen,,,<NA>,Berlin,Mo-Fr 08:00-18:00,,+49304946030,,,52.557755,13.37902,11001001
+11060621705,node,Cendenta,Elsterwerdaer Platz,3,12683,Berlin,Mo-Fr 08:00-19:00,,03021960970,,https://cendenta.de/,52.504974,13.558268,11010010
+11064828761,node,Tùng Trần,,,<NA>,Berlin,Mo-Th 11:00-14:00,,,,,52.51489,13.498158,11011011
+11128599464,node,Dr. Jan B. Schibenes & Kollegen,Normannenstraße,1-2,<NA>,Berlin,"Mo 09:00-17:00; Tu,Th 11:30-19:30; We 08:30-16:30",,+493035122218,praxis@dr-schibenes.de,https://www.dr-schibenes.de,52.51609,13.480386,11011011
+11135664497,node,Zahnarztpraxis Kerstin Hillenberg,,,<NA>,Berlin,,,,,,52.61338,13.473243,11003003
+11177334844,node,Dentalzentrum Plus,,,<NA>,Berlin,Mo-Fr 08:00-19:00 ;Sa 09:00-14:00,yes,,,,52.519123,13.564906,11010010
+11182155138,node,Zahnarztpraxis Wilhelmsruh,Hauptstraße,29 A,13158,Berlin,,,,,https://zahnarztpraxis-wilhelmsruh.de/,52.587006,13.368251,11003003
+11200740093,node,,Rheinsteinstraße,1,10318,Berlin,Mo 08:00-15:00; Tu 12:00-20:00 ; We 12:00-19:00; Th 08:00-14:00; Fr 08:00-13:00,,,,,52.48296,13.526422,11011011
+11200740095,node,,Rheinsteinstraße,1,10318,Berlin,"Mo,Th 12:00-19:00; Tu 12:00-17:00 open ""CMD-Sprechstunde""; We,Fr open ""nach tel. Vereinbarung""",,,,,52.48293,13.526453,11011011
+11207741271,node,Mundpropaganda,,,<NA>,Berlin,,yes,,,,52.532448,13.420709,11003003
+11227873573,node,Praxis Für Kieferorthopädie Mitte,Invalidenstraße,7,10115,Berlin,,,+493040042900,,https://www.kieferorthopaede-berlin.de/de/mitte/index.php,52.532135,13.3925,11001001
+11245635862,node,Cinderella Kolarikal,Rochstraße,1,10178,Berlin,,no,,,,52.524376,13.407559,11001001
+11377676159,node,Joselowitsch Dental,,,<NA>,Berlin,"Mo 08:00-13:00, 14:00-19:00; Tu 08:00-13:00, 14:00-19:00; We 08:00-13:00; Th 08:00-13:00, 14:00-19:00; Fr 08:00-13:00",,+49309317062,,https://www.dr-zahnarzt.berlin/,52.5453,13.571895,11010010
+11407396944,node,Smile Shine,Bamberger Straße,49,10779,Berlin,,,,,https://www.zahnarztpraxis-sreekumar.de/,52.494102,13.337537,11007007
+11407518399,node,Alexandra Stein,Kufsteiner Straße,5,10825,Berlin,,,,,https://www.zahnarztpraxis-stein.com/,52.487633,13.337285,11007007
+11414440181,node,Zahnarztpraxis Dirk Kondak & Kolleginnen,Frankfurter Allee,151,10365,Berlin,,,,,https://www.zahnarztpraxis-dirk-kondak.de/,52.513203,13.48198,11011011
+11422559631,node,Zahnärzte Am Leo,,,<NA>,Berlin,"Mo,We 09:00-13:00,14:00-17:00; Tu,Th,Fr 10:00-13:00,14:00-18:00",,,,,52.54589,13.3593025,11001001
+11510695754,node,D. Naumann,,,<NA>,Berlin,Mo-Th 09:00-18:00; Fr 09:00-15:00,,,,,52.550102,13.385051,11001001
+11510743372,node,Praxisgemeinschaft Martin Funke,,,<NA>,Berlin,"Mo-Th 08:00-12:00,14:00-18:00",,+493048637855,,https://www.zahnarzt-martin-funke.de,52.571705,13.407227,11003003
+11514477186,node,Dr. Med. Dent. Ulrike Müller,Holsteinische Straße,19,10717,Berlin,,,,,,52.491066,13.325082,11004004
+11538214175,node,Perleweiss,,,<NA>,Berlin,Mo-Th 09:00-18:00; Fr 09:00-15:00,,,,,52.535637,13.35623,11001001
+11540450286,node,Dentaxx Britz,Britzer Damm,116,12347,Berlin,Mo-Fr 08:00-20:00,no,+49306064053,praxis-britz@dentaxx.de,https://zahnarzt-praxis-britz.de,52.452408,13.438144,11008008
+11556295674,node,Silke Conrad,Hohenzollerndamm,182,10713,Berlin,"Mo,Th 10:00-18:00; We,Fr 09:00-14:00",,,,https://www.zahnpraxis-conrad.de/,52.490795,13.316337,11004004
+11556295679,node,Boris Wais,Hohenzollerndamm,187,10713,Berlin,,,,,,52.491596,13.318783,11004004
+11556295680,node,Dr. Medic. Stom. Gennady Esterov,Hohenzollerndamm,187,10713,Berlin,,,,,,52.491604,13.318831,11004004
+11556823126,node,Orthodont,,,<NA>,Berlin,"Mo-We 09:00-13:00, Mo,Tu,Th 14:00-18:00, We 14:00-18:30",,,,,52.467823,13.490114,11009009
+11603093695,node,,,,<NA>,Berlin,,,,,,52.516857,13.309353,11004004
+11635521513,node,Berodent,Handjerystraße,3,12159,Berlin,Mo-Fr 10:00-18:00,,,,https://berodent-kfo.de/,52.476357,13.332464,11007007
+11638252150,node,Dr. Ulrich Weik,,,<NA>,Berlin,"Mo-Fr 08:00-12:00, Mo,Tu 14:00-18:00, Th 14:00-20:00",,,,,52.453358,13.438047,11008008
+11659638737,node,Dr. Gunnar Frahn,,,<NA>,Berlin,,,,,,52.48404,13.52577,11011011
+11809481769,node,Zahnarztpraxis Kantstrasse,,,10627,Berlin,"Mo-Tu, Th 10:00-18:00; We 09:00-18:00; Fr 09:00-13:00",,0303138579,kontakt@zahnarzt-kantstr.de,https://zahnarzt-kantstr.de/,52.50677,13.30832,11004004
+11809513162,node,Zahnarztpraxis Berger,Ehrlichstraße,32,10318,Berlin,,,,,,52.48089,13.519486,11011011
+11813466857,node,Novowhite,,,<NA>,Berlin,,,+4930330998670,,https://www.novowhite.de/,52.513557,13.478921,11011011
+11828745705,node,Dentalzentrum Grünau,,,<NA>,Berlin,Mo-Th 08:00-20:00; Fr 08:00-18:00,yes,,,,52.41246,13.5731,11009009
+11828745706,node,Zahnarztpraxis Dr. Lucas & Dr. Herold,,,<NA>,Berlin,"Mo,Th 08:00-13:00; 14:00-18:00; Tu,We 09:00-13:00; 14:00-19:00; Fr 09:00-13:00",yes,,,,52.41247,13.572536,11009009
+11845019725,node,Happybite Zahnzentrum,Lehrter Straße,23B,10557,Berlin,"Mo-We 08:00-20:00; Th,Fr 08:00-18:00; Sa,Su,PH off",,,,https://www.happybite-berlin.de,52.53057,13.362333,11001001
+11866782286,node,Frank Hoffmann,,,<NA>,Berlin,"Mo-Th 09:00-12:00,13:30-17:30",,,,,52.432728,13.471992,11008008
+11877912192,node,,,,<NA>,Berlin,"Mo,Th 09:00-18:00, Tu,We 08:00-15:30, Fr 08:00-14:00; PH off",no,,,,52.512524,13.4182625,11001001
+11897217628,node,Priesterjahn Ruth,Romy-Schneider-Straße,1,13599,Berlin,Mo 09:00-17:00; Tu 12:00-20:00; We 09:00-12:00; Th 11:00-19:00,,+493033776483,,,52.544926,13.224443,11005005
+11898924401,node,,,,<NA>,Berlin,,,+49305445424,info@zahnarztpraxis-mahlsdorf.de,https://www.zahnarztpraxis-mahlsdorf.de/,52.50873,13.613604,11010010
+11925432203,node,Huhndorf,Neustädtische Kirchstraße,6,<NA>,Berlin,,yes,+493020634610,,https://zahnmedizin-huhndorf.de,52.51876,13.385678,11001001
+11956048098,node,Jens Matzat,Friedrich-Engels-Straße,52,<NA>,Berlin,"Mo, Tu, Th 13:00-19:00; We 08:00-14:00; Fr 08:00-13:00",no,0304772123,,,52.584763,13.390726,11003003
+11983860345,node,Biss45,,,<NA>,Berlin,"Mo-Th 09:00-12:00, 13:00-19:00; Fr-Su, PH off",,+4930959989320,,https://biss45.de/,52.511814,13.304538,11004004
+12037489221,node,Zahnarztpraxis Dr. Nancy Stahl,,,<NA>,Berlin,"Mo,Th 08:00-12:00,15:00-18:00; Tu,We,Fr 08:00-12:00",,,,,52.501766,13.297401,11004004
+12069832753,node,Zahnarztpraxis Irina Lin,,,<NA>,Berlin,"Mo-Tu,Th 09:00-20:00; We 09:00-15:00; Fr 09:00-17:00; PH closed",,,,,52.47818,13.438347,11008008
+12085739244,node,Meindentist,Anklamer Straße,26,10115,Berlin,Mo-Fr 08:00-20:00,,+493051999933,praxis-anklamer@meindentist.de,https://meindentist.de/berlin/mitte/,52.53627,13.401024,11001001
+12112303001,node,Zahnärzte Norman Scheidereiter Und Susann Unger,Prinzenallee,50,13359,Berlin,"Mo 09:30-13:00, 14:00-18:30; Tu, Th 09:00-13:00, 14:00-18:30; Fr 09:00-13:00",,+49304946206,,https://www.zahnarzt-wedding.de/de,52.559402,13.386461,11001001
+12125365862,node,Meindentist,Karl-Marx-Straße,188,12043,Berlin,Mo-Fr 08:00-20:00,,+4930695282669,,https://meindentist.de/berlin/neukoelln/,52.47331,13.440579,11008008
+12133771514,node,Dipl.-Stom. Heidrun Eschner,Berliner Allee,82,13088,Berlin,Tu 08:00-14:00; Th 11:00-19:00; Fr 08:00-12:00,,+49309246064,praxis@eschner-mansfeld.de,https://eschner-mansfeld.de,52.549236,13.456056,11003003
+12145644749,node,,Kantstraße,15A,10623,Berlin,,,+49303133237,,,52.50609,13.326645,11004004
+12153293351,node,Von Wolff,,,<NA>,Berlin,,,,,,52.5016,13.313442,11004004
+12158159246,node,Caterina Vogel,Königsberger Straße,43,<NA>,Berlin,"Mo,We 10:00-18:00; Tu 08:00-14:00; Th 13:00-20:00; Fr 09:00-13:00",,+49307722080,,,52.42839,13.323907,11006006
+12158159251,node,Sibylle Hardt,Königsberger Straße,45,<NA>,Berlin,"Mo 12:00-19:30; Tu 11:00-13:00,14:00-19:30; Th 10:00-13:00,14:00-18:00; Fr 09:00-13:00",,+49307728275,,https://www.zahn-hardt.de,52.428257,13.324393,11006006
+12163449471,node,Zahnarztpraxis Lankwitz Dr. Roman Blühdorn,Kaulbachstraße,67A,<NA>,Berlin,Sprechzeiten nach Vereinbarung,,+49308525219,info@zahnarztpraxis-lankwitz.de,,52.439014,13.341284,11006006
+12177706124,node,,,,<NA>,Berlin,"Mo,Tu,Th 09:00-18:00, We,Fr 09:00-15:00; PH off",no,+49305588626,,,52.51877,13.421924,11001001
+12183247396,node,Lagrou,Müllerstraße,151,<NA>,Berlin,,,+49304538089,,,52.546616,13.358323,11001001
+12188572093,node,Dr. Karin Wellnitz,Rheinsteinstraße,4,10318,Berlin,Mo 10:00-18:00; Tu 08:30-15:00; We 12:00-19:00; Th 08:00-15:00; Fr 08:00-13:00,,,,,52.482704,13.526805,11011011
+12192559687,node,Dr. Wolfgang Bender,,,<NA>,Berlin,,,,,,52.453285,13.438619,11008008
+12241368367,node,Mvz Dr. Siebers,Soorstraße,26,<NA>,Berlin,Mo-Do 07:00-19:00; Fr 07:00-14:00,,+493031802300,info@zahnarzt-siebers.de,https://www.zahnarzt-siebers.de/,52.510437,13.277197,11004004
+12271801546,node,Dr. Thielicke,,,<NA>,Berlin,,,,,,52.559868,13.34947,11001001
+12291736948,node,Meindentist,Franz-Ehrlich-Straße,9,12489,Berlin,Mo-Fr 08:00-20:00,,+4930403684844,,https://meindentist.de/adlershof/franz-ehrlich-str/,52.433933,13.54118,11009009
+12306933220,node,Prophylaxepraxis Yvonne Wowk,,,<NA>,Berlin,Mo 08:00-19:00; Tu 11:00-19:00; We 08:00-16:00; Th 13:00-20:00; Fr 08:00-14:00,,,,,52.570873,13.410689,11003003
+12314441299,node,"Dr. Med. Dent. Martin Kraemer
+Gemeinschaftspraxis",Hildburghauser Straße,29 b,<NA>,Berlin,,,+49307218420,,,52.41305,13.352793,11007007
+12323800377,node,Dent Gmbh Zahntechnisches Labor,,,<NA>,Berlin,,,,,,52.551373,13.441471,11003003
+12395604492,node,Zahnarztpraxis Löger,,,<NA>,Berlin,"Mo,Th 08:00-19:00, Tu,Fr 08:00-12:00, We 08:00-12:30, Tu 13:00-18:00",,,,,52.5169,13.479473,11011011
+12400804018,node,Dr. Jain,,,<NA>,Berlin,,,,,,52.510536,13.283404,11004004
+12404664952,node,"Dr. Simon, Simon-Kurzawa",,,<NA>,Berlin,Mo-Th 09:00-19:00; Fr 09:00-17:00,,,,,52.409668,13.404395,11007007
+12420649482,node,Boris Shrage & Kollegen,,,<NA>,Berlin,"Mo 09:00-13:00,14:00-18:00; Tu 11:00-15:00,16:00-20:00; We 10:00-14:00; Th 09:00-15:00; Fr 09:00-14:00",,,,,52.500263,13.325518,11004004
+12420725581,node,Reese & Wilke,,,<NA>,Berlin,,limited,,,,52.500652,13.330494,11004004
+12488509944,node,Dr. Annegret Presting-Koite,Gierkeplatz,12,10585,Berlin,Mo 12:00-19:00; Tu-We 09:00-19:00; Th-Fr 09:00-16:00,,+49303418585,,,52.517685,13.302713,11004004
+12499058001,node,Zahnarztpraxis Dr. Ziegler,Müllerstraße,56-58,13349,Berlin,,,03045199191,praxiszipi@t-online.de,https://www.zahnarztpraxisdrziegler.de/,52.55438,13.346769,11001001
+12509442854,node,Konzeptdental,Residenzstraße,122,<NA>,Berlin,,,+49304959090,,https://www.zahn-reinickendorf.de,52.566456,13.363332,11012012
+12565804410,node,,,,<NA>,Berlin,,,,,,52.465553,13.38461,11007007
+12587462774,node,Dentologicum,,,<NA>,Berlin,,,,,,52.56364,13.363987,11012012
+12594249966,node,Zahnärzte Buckow,,,<NA>,Berlin,,,,,,52.423187,13.435841,11008008
+12610058101,node,M. Nakhoda-Laas,Schönwalder Straße,30,13347,Berlin,"Mo-Tu, Th 09:00-12:00, 15:00-18:00; Fr 09:00-12:00",,4652432,,,52.54227,13.3750725,11001001
+12613103902,node,Zahnarztpraxis Dr. Jochen Steuerwald Und Kollegen,Eisenacher Straße,,10781,Berlin,"Mo,Tu,Th 09:00-13:00,14:00-18:00; We,Fr 08:00-13:00",no,,,,52.490017,13.349319,11007007
+12618380489,node,Zahnarztpraxis Am Anhalter Bahnhof,,,<NA>,Berlin,"Mo,Tu,Th,Fr 08:00-13:00, Mo,Tu,Th 14:00-18:00, We 09:00-15:00",yes,,,,52.504498,13.380923,11002002
+12673203083,node,Dr.Med.Dent. Stefan Rattunde,Olympische Straße,10,<NA>,Berlin,,,0303042313,,https://www.zahnarzt-rattunde.de/,52.516624,13.258131,11004004
+12708075962,node,Zahnärztin Dr. Med. Dent. Judith Mehner,,,<NA>,Berlin,Mo 12:00-19:00; Tu 08:00-15:00; We 08:00-12:00; Th 14:00-20:00,,,,,52.428013,13.584706,11009009
+12715717105,node,Zahnmedizin,,,<NA>,Berlin,"Mo,We 09:00-15:00; Tu,Th 13:00-20:00; Fr 09:00-14:00",,,,,52.447147,13.57594,11009009
+12715905761,node,Zahnarztpraxis Dr. Döpel,Lichtenberger Straße,1,10178,Berlin,"Mo-Do 08:00-13:00,14:00-19:00; Fr 08:00-13:00",,+49304273664,,https://www.dr-doepel.de/,52.52194,13.428488,11002002
+12716214025,node,Zahnmedizin Tiergarten,Melanchthonstraße,12,10557,Berlin,,,+49303917410,,https://www.zahnmedizin-tiergarten.de/,52.521416,13.352558,11001001
+12723910763,node,Zahnkult Am Weißensee,Berliner Allee,158,13088,Berlin,Mo 08:00-20:00; Tu 08:00-19:00; We-Th 08:00-20:00; Fr 08:00-18:00,,,,https://zahnkult.berlin,52.551968,13.466226,11003003
+12761936900,node,Zahnärzte Am Friedrichshain,Matthiasstraße,11,10249,Berlin,Mo-Fr 08:00-20:00,,+493042028952,praxis@zaf-berlin.de,https://www.zaf-berlin.de/,52.52324,13.440329,11002002
+12800708138,node,Zahnärztin Irina Herzog,Lübecker Straße,51,<NA>,Berlin,"Mo,Th 15:00-19:00; Tu-We 08:00-16:00; Fr 08:00-13:00",,+493039789255,,,52.526764,13.345175,11001001
+12830935663,node,Beate Bünger,,,<NA>,Berlin,"Mo,Th 09:00-13:00,15:00-19:00; Tu 09:00-14:00 || 14:00-21:00; We,Fr 09:00-14:00",,,,,52.55479,13.343889,11001001
+12860637971,node,Zahnarztpraxis Olyslager & Uffmann,,,<NA>,Berlin,,,+493044737030,,https://www.praxissenefelder.de,52.5433,13.423775,11003003
+12905424134,node,Dr. Gudrun Anschütz,Karl-Marx-Straße,192,12055,Berlin,,,,,,52.47304,13.440701,11008008
+12911295748,node,Ulrich Knabe,Mariendorfer Damm,144,12107,Berlin,closed,,,,,52.43848,13.387527,11007007
+12912238368,node,Zahnarztpraxis Silvia Hartung,Palisadenstraße,82,10243,Berlin,"Mo,We 09:00-15:00; Tu,Th 09:00-18:00",,+49304271997,info@zahnarzt-fhain.de,https://zahnarzt-fhain.de/,52.520233,13.43285,11002002
+12912290103,node,Zahnarzt Friedrichshain,Frankfurter Allee,42,10247,Berlin,Mo-Th 08:00-19:00; Fr 08:00-12:00,no,+49302912161,,https://zahnarztfriedrichshain.com/,52.514675,13.462918,11002002
+12926260443,node,Dr. Leuenberg Zahnarztpraxis,Charlottenburger Straße,1,13086,Berlin,"Mo 08:00-14:30; Tu 13:00-19:30; We 13:00-19:30; Th 08:00-14:30; Fr ""mit Termin""",,+49309253416,mail@leuenberg-zahnarztpraxis.de,https://www.leuenberg-zahnarztpraxis.de,52.550053,13.453648,11003003
+12945024511,node,Dr. Uta Janssen,Manfred-Von-Richthofen-Straße,18,12101,Berlin,,,,,https://www.zahnarzt-in-tempelhof.de/,52.48319,13.3818655,11007007
+12969012336,node,Zahnarztpraxis Metz,Karl-Marx-Allee,61,10243,Berlin,"Mo,Tu,Th 08:00-13:00,14:00-18:00; Fr 08:00-13:00",,+49304272544,,,52.518578,13.4315,11002002
+13058146861,node,Zahnarztpraxis Birgit Samarrai,,,<NA>,Berlin,"Mo,We,Fr 09:00-15:00; Tu,Th 14:00-19:00",,,,,52.512165,13.288979,11004004
+13088864811,node,Zak,,,<NA>,Berlin,,,,,,52.51126,13.415826,11001001
+13114294294,node,Zauberweiss Zahnarzt Für Kinder,,,<NA>,Berlin,,,,,,52.51357,13.478752,11011011
+28303205,way,Zahnarztpraxis Dr. Meyer,Landsberger Allee,49,10249,Berlin,Mo-Su 20:00-02:00,no,,,,52.524525,13.440629,11002002
+57796020,way,Zahnarztpraxis Dr. Kämpfe & Dr. Midderhoff,Seeburger Weg,13,13581,Berlin,,no,,,,52.52445,13.17632,11005005
+68730451,way,Zahnärztin Dr. Med. Michaela Kirchner,Brunsbütteler Damm,274,13591,Berlin,"Mo,We 12:00-19:00; Tu,Th 08:00-14:00; Fr 08:00-12:00 || ""nach Vereinbarung""",,,,,52.533245,13.15568,11005005
+94445292,way,Mvz Medeco Berlin Dahlem,Podbielskiallee,89,14195,Berlin,"Mo-Fr 07:00-21:00; Sa,Su 09:00-18:00",,+49308419100,,https://www.mvzmedeco.berlin/standort-dahlem,52.458813,13.303023,11006006
+154605413,way,Zahnglück,,,<NA>,Berlin,"Mo-Th 08:00-20:00, Fr 08:00-15:00; PH off",,+493056701770,email@zahnglueck-berlin.de,https://www.zahnglueck-berlin.de,52.496574,13.57769,11010010
+211149952,way,Zahnmanufaktur Zehlendorf,Argentinische Allee,211,14169,Berlin,,,,,https://www.zahnmanufaktur-zehlendorf.com/,52.45116,13.262068,11006006
+212674868,way,Zahnärzte An Den Kaulsdorfer Seen,Achardstraße,24,12621,Berlin,"Mo,We 8:00-12:00,13:00-15:00; Tu,Th 13:00-18:00; Fr 8:00-12:00; Sa,Su,PH off",,+49305660546,praxis.niewolik@t-online.de,https://zahnarztpraxis-niewolik.de,52.499043,13.584715,11010010
+243780677,way,Praxis Für Zahnmedizin,Landsberger Allee,223,13055,Berlin,Mo-Fr 08:00-20:00,yes,+493092408530,info@praxis-zahnmedizin.de,https://www.praxis-zahnmedizin.de/,52.53527,13.485456,11011011
+293129382,way,Zahnarztpraxis Sabrina Smolny,Eichborndamm,290,13437,Berlin,,,,,,52.594746,13.331531,11012012
+16180048,relation,Zahnärzte Patricia Würden Und Heike Köhler,,,<NA>,Berlin,,,,,https://www.praxis-wuerden.de/,52.425896,13.434899,11008008
