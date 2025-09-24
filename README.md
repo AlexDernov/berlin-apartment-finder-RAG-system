@@ -111,20 +111,20 @@ python pipeline.py
 ## Project Structure
 
 project-root/
-│── pipeline.py # Orchestrates the entire workflow
-│── input_parser.py # Processes and maps user input parameters
-│── filter_executor.py # Executes stepwise filtering by user-defined priorities
-│── relaxation.py # Manages and applies relaxation to user constraints
-│── aggregator.py # Aggregates filtered data on the district level
-│── topsis.py # Performs multi-criteria decision analysis (TOPSIS)
-│── filtering.ipynb # Jupyter notebook for interactive pipeline execution
+│
+├── pipeline.py # Orchestrates the entire workflow
+├── input_parser.py # Processes and maps user input parameters
+├── filter_executor.py # Executes stepwise filtering by user-defined priorities
+├── relaxation.py # Manages and applies relaxation to user constraints
+├── aggregator.py # Aggregates filtered data on the district level
+├── topsis.py # Performs multi-criteria decision analysis (TOPSIS)
+├── filtering.ipynb # Jupyter notebook for interactive pipeline execution
 │
 ├── data/
 │ ├── districts.csv # Features & statistics for each district in Berlin
 │ ├── listings.csv # Apartment listings and details
 │
 └── pipeline_results/ # Output files with run-specific timestamps
-
 
 
 ### Advanced TOPSIS Implementation 
