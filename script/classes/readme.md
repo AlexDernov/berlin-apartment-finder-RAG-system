@@ -16,7 +16,8 @@ This repository contains a modular and reproducible pipeline for recommending an
 - `relaxation.py` — Manages and applies relaxation to user constraints when needed.
 - `aggregator.py` — Aggregates filtered data on the district level and merges features.
 - `topsis.py` — Performs multi-criteria decision analysis (TOPSIS) for ranking districts.
-- `filtering.ipynb` — Jupyter notebook interface for entering user requirements and running the pipeline interactively.
+- `pipeline_demo.ipynb` — Jupyter notebook interface for entering user requirements and running the pipeline interactively.
+- `pipeline_demo_with_dashboard.ipynb` — Jupyter notebook interface for entering user preferences and running the pipeline, with interactive bar chart visualizations of district rankings.
 - **Source CSV files:**
     - **district-level CSV:** Features and statistics for each district in Berlin.
     - **listing-level CSV:** All apartment listings and their details.
@@ -57,8 +58,9 @@ This repository contains a modular and reproducible pipeline for recommending an
    - Orchestrates the complete execution: input parsing, filtering, relaxation, aggregation, and ranking.
    - Ensures all steps produce traceable and reproducible outputs.
 
-#### 7. **Interactive Use** (`filtering.ipynb`)
-   - Provides a notebook interface for iterative experimentation, allowing users to set preferences and explore results interactively.
+#### 7. **Interactive Use**
+   - `pipeline_demo.ipynb` — Provides a notebook interface for iterative experimentation, allowing users to set preferences and explore results interactively.
+   - `pipeline_demo_with_dashboard.ipynb` — Enhanced notebook with interactive bar chart visualizations of district rankings and user inputs.
 
 ***
 
@@ -92,9 +94,32 @@ Each time the pipeline is executed, it writes output files to the `pipeline_resu
 ### Using the Pipeline
 
 1. Use the current `district-level CSV` and `listing-level CSV` files in the main project folder.
-2. Use `filtering.ipynb` to define user preferences and launch pipeline execution.
+2. Use `pipeline_demo.ipynb` to define user preferences and launch pipeline execution.
 3. Once finished, review all results in `pipeline_results/`, where each file corresponds to the exact execution, identified by timestamp.
 
+#### Example: Running the Pipeline
+```python
+# Example user input
+user_input = [
+    {"priority": 1, "parameter": "price_euro", "value": 1300, "operator": "<="},
+    {"priority": 2, "parameter": "number_of_rooms", "value": 3, "operator": "<="},
+    {"priority": 3, "parameter": "surface_m2", "value": 60, "operator": "<="},
+    {"priority": 1, "parameter": "graffiti_vandalism_cases_count", "value": 0, "operator": "<="}  # District feature
+]
+
+# Run pipeline
+from pipeline import DistrictRankingPipeline
+
+pipeline = DistrictRankingPipeline(
+    listings_csv="long_term_listings_features.csv",
+    districts_csv="district_level_aggregated_data.csv",
+    min_listings_threshold=20,
+    verbose=True
+)
+
+# Execute pipeline
+result = pipeline.run(user_input) 
+```
 ***
 
 
