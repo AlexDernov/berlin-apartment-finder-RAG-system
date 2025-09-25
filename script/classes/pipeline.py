@@ -103,8 +103,8 @@ class DistrictRankingPipeline:
     """
 
     def __init__(self,
-                 listings_csv: str = "data_droped_streets.csv",
-                 districts_csv: str = "district_level_aggregated_data (3).csv",
+                 listings_csv: str = "long_term_listings_features_.csv",
+                 districts_csv: str = "district_level_aggregated_data.csv",
                  min_listings_threshold: int = 20,   # You can adjust this parameter
                  verbose: bool = True):
         """
