@@ -230,31 +230,25 @@ with execution_timer("Pipeline execution"):
 ```
 ### Expected Output
 
-The pipeline will return a ranking of Berlin districts based on your criteria, with scores calculated using the **TOPSIS method**:
+The pipeline will return a ranking of Top 5 Berlin districts based on your criteria, with scores calculated using the **TOPSIS method**:
 
 | Rank  | District ID | Score   | Listings | Rooms | Area (m²) | Graffiti |
 |-------|-------------|---------|----------|-------|-----------|----------|
-| 1st ★ | 11009009    | 99.49   | 49       | 1.3   | 27        | 0        |
-| 2nd ★ | 11010010    | 83.26   | 43       | 1.8   | 47        | 0        |
-| 3rd ★ | 11001001    | 73.24   | 31       | 1.2   | 35        | 0        |
-| 4th   | 11007007    | 66.96   | 25       | 1.3   | 40        | 0        |
-| 5th   | 11004004    | 56.17   | 19       | 1.4   | 40        | 0        |
-| 6th   | 11003003    | 54.50   | 18       | 1.6   | 45        | 0        |
-| 7th   | 11002002    | 51.97   | 15       | 1.3   | 34        | 0        |
-| 8th   | 11011011    | 44.97   | 11       | 1.4   | 39        | 0        |
-| 9th   | 11008008    | 37.40   | 8        | 1.4   | 43        | 0        |
-| 10th  | 11012012    | 32.69   | 6        | 1.3   | 45        | 0        |
-| 11th  | 11006006    | 30.60   | 6        | 2.0   | 52        | 0        |
-| 12th  | 11005005    | 4.43    | 23       | 1.7   | 50        | 7        |
+| 1     | 11009009    | 99.49   | 49       | 1.3   | 27        | 0        |
+| 2     | 11010010    | 83.26   | 43       | 1.8   | 47        | 0        |
+| 3     | 11001001    | 73.24   | 31       | 1.2   | 35        | 0        |
+| 4     | 11007007    | 66.96   | 25       | 1.3   | 40        | 0        |
+| 5     | 11004004    | 56.17   | 19       | 1.4   | 40        | 0        |
 
 
 ### Key Insights
 
-- **Top 3 Districts**: Mitte (97.1%), Reinickendorf (96.6%), Tempelhof Schöneberg (96.2%) best match your criteria.  
-- **Safety Filter**: Most districts have 0 graffiti, vandalism, and robbery cases, except **Spandau** which has 7 graffiti cases.  
-- **Hospital Access**: All top districts are within 1 km of the nearest hospital.  
-- **Price & Space**: Districts offer varying combinations of room sizes and living areas within your budget.  
-- **Summary**: 12 districts analyzed • Average score: 86.9%.
+- **Top 3 Districts (by score):** `11009009` (99.5%), `11010010` (83.3%), and `11001001` (73.2%) are the best matches.  
+- **Safety:** All top-5 districts report **0 graffiti cases**.  
+- **Living space:** Room sizes are modest (1.2–1.8 rooms) with areas ranging **27–47 m²**.  
+- **Listings availability:** District `11009009` dominates with **49 listings**, while others range between 19–43.  
+- **Summary:** Results show clear separation — top district outperforms the rest by a wide margin.
+
 
 
 ## Visualization
