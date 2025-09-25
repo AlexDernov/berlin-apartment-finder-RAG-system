@@ -207,8 +207,11 @@ flowchart TD
 ### 1. Prepare Dataset
 user_input = [
     {"priority": 1, "parameter": "price_euro", "value": 1300, "operator": "<="},
+    
     {"priority": 2, "parameter": "number_of_rooms", "value": 3, "operator": "<="},
+    
     {"priority": 3, "parameter": "surface_m2", "value": 60, "operator": "<="},
+    
     {"priority": 1, "parameter": "graffiti_vandalism_cases_count", "value": 0, "operator": "<="}  # District feature
 ]
 
