@@ -264,7 +264,7 @@ The pipeline will return a ranking of Berlin districts based on your criteria, w
 ![Relaxed Filters Dashboard](script/classes/images/relaxed_filters_dashboard.png)
 
 ### Edgecase Filters Dashboard
-![Edgecase Filters Dashboard](./images/scenario_2_edge_case_-_very_low_price_original_dashboard_20250924_122654.png)
+![Edgecase Filters Dashboard](script/classes/images/edgecase_filters_dashboard.png)
 
 ### Future Work
 
