@@ -260,7 +260,6 @@ The pipeline will return a ranking of Berlin districts based on your criteria, w
 ### Original Filters Dashboard
 ![Original Filters Dashboard](./images/scenario_1_standard_user_input_original_dashboard_20250924_122651.png)
 
-
 ### Relaxed Filters Dashboard
 ![Relaxed Filters Dashboard](./images/scenario_2_edge_case_-_very_low_price_relaxed_dashboard_20250924_122654.png)
 
