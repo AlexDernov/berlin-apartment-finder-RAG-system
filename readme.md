@@ -138,7 +138,6 @@ berlin_recommender_system/
 │
 ├── research/                              # Research notebooks and MCDM methods
 │   ├── notebooks_scripts/                 # Supporting scripts for research
-│   │
 │   ├── TOPSIS.ipynb
 │   ├── TOPSIS_test.py
 │   ├── TOPSIS_test_validator.py
