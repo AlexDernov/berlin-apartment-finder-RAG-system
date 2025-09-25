@@ -111,65 +111,65 @@ python pipeline.py
 ## Project Structure
 ```
 berlin_recommender_system/
-data_preparation/ # Data preprocessing and preparation
-├── notebooks/ # Jupyter notebooks for data exploration
-│ ├── db_script.ipynb
-│ ├── distance.ipynb
-│ ├── distances_banks_hospitals_transport.ipynb
-│ ├── district_agg_table.ipynb
-│ ├── feature_engg_nearest_amenities_long_term_listings.ipynb
-│ └── venue_distance.ipynb
-├── processed_data/ # Cleaned & aggregated datasets
-│ ├── district_level_aggregated_data.csv
-│ └── long_term_listings_features.csv
-├── raw_data/ # Raw input datasets
-│ ├── banks.csv
-│ ├── bus_tram_stops.csv
-│ ├── dental_offices.csv
-│ ├── hospitals.csv
-│ ├── kindergartens.csv
-│ ├── parks.csv
-│ ├── playgrounds.csv
-│ ├── pools.csv
-│ ├── schools.csv
-│ ├── universities.csv
-│ └── venues.csv
-└── readme.md # Documentation for data preparation
-
-research/ # Research notebooks and MCDM methods
-├── notebooks_scripts/ # Supporting scripts for research
-├── TOPSIS.ipynb
-├── TOPSIS_test.py
-├── TOPSIS_test_validator.py
-├── ahp.ipynb
-├── content_based_ranking.ipynb
-├── filtering_district_level.ipynb
-├── filtering_listings_level.ipynb
-├── parameter_priority_value.ipynb
-├── promethee.ipynb
-├── real_estate_recommender_systems_research_2024.md
-└── research_MCDM.md
-
-script/classes/ # Core pipeline implementation
-├── images/ # Visualizations & diagrams
-│ ├── block_diagram.png
-│ ├── relaxation_diagram.png
-│ └── topsis_diagram.png
-└── pipeline_results/ # Pipeline outputs (CSVs, logs, notebooks)
-├── aggregator.py
-├── district_level_aggregated_data.csv
-├── filter_executor.py
-├── input_parser.py
-├── long_term_listings_features.csv
-├── pipeline.py
-├── pipeline_demo.ipynb
-├── pipeline_demo_with_dashboard.ipynb
-├── readme.md
-├── relaxation.py
-└── topsis.py
-
-├── readme.md # Main project documentation
-├── requirements.txt # Python dependencies
+├── data_preparation/                # Data preprocessing and preparation
+│   ├── notebooks/                   # Jupyter notebooks for data exploration
+│   │   ├── db_script.ipynb
+│   │   ├── distance.ipynb
+│   │   ├── distances_banks_hospitals_transport.ipynb
+│   │   ├── district_agg_table.ipynb
+│   │   ├── feature_engg_nearest_amenities_long_term_listings.ipynb
+│   │   └── venue_distance.ipynb
+│   ├── processed_data/              # Cleaned & aggregated datasets
+│   │   ├── district_level_aggregated_data.csv
+│   │   └── long_term_listings_features.csv
+│   ├── raw_data/                    # Raw input datasets
+│   │   ├── banks.csv
+│   │   ├── bus_tram_stops.csv
+│   │   ├── dental_offices.csv
+│   │   ├── hospitals.csv
+│   │   ├── kindergartens.csv
+│   │   ├── parks.csv
+│   │   ├── playgrounds.csv
+│   │   ├── pools.csv
+│   │   ├── schools.csv
+│   │   ├── universities.csv
+│   │   └── venues.csv
+│   └── readme.md                    # Documentation for data preparation
+│
+├── research/                        # Research notebooks and MCDM methods
+│   ├── notebooks_scripts/           # Supporting scripts for research
+│   ├── TOPSIS.ipynb
+│   ├── TOPSIS_test.py
+│   ├── TOPSIS_test_validator.py
+│   ├── ahp.ipynb
+│   ├── content_based_ranking.ipynb
+│   ├── filtering_district_level.ipynb
+│   ├── filtering_listings_level.ipynb
+│   ├── parameter_priority_value.ipynb
+│   ├── promethee.ipynb
+│   ├── real_estate_recommender_systems_research_2024.md
+│   └── research_MCDM.md
+│
+├── script/classes/                  # Core pipeline implementation
+│   ├── images/                      # Visualizations & diagrams
+│   │   ├── block_diagram.png
+│   │   ├── relaxation_diagram.png
+│   │   └── topsis_diagram.png
+│   └── pipeline_results/            # Pipeline outputs (CSVs, logs, notebooks)
+│       ├── aggregator.py
+│       ├── district_level_aggregated_data.csv
+│       ├── filter_executor.py
+│       ├── input_parser.py
+│       ├── long_term_listings_features.csv
+│       ├── pipeline.py
+│       ├── pipeline_demo.ipynb
+│       ├── pipeline_demo_with_dashboard.ipynb
+│       ├── readme.md
+│       ├── relaxation.py
+│       └── topsis.py
+│
+├── readme.md                        # Main project documentation
+└── requirements.txt                 # Python dependencies
 ```
 
 ### Flowchart (Mermaid syntax)
