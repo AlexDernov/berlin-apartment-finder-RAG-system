@@ -182,7 +182,7 @@ flowchart TD
     A[User Input] --> B[Value Filtering Class]
 
     %% Branch 1: Listings Filters
-    B --> C[Filter DF Class<br>output: original_filtered_df]
+    B --> C[Filter DF Class<br>output: original_filtered_df] 
     C --> D[Aggregation Class<br>original result]
     D --> E[Merged with District DF]
     E --> F[user_df ready for algo]
