@@ -136,17 +136,17 @@ berlin_recommender_system/
 │   │   └── venues.csv
 │   └── readme.md                          # Documentation for data preparation
 │
-├── research/                              # Research notebooks and MCDM methods
-│   ├── notebooks_scripts/                 # Supporting scripts for research
-│   ├── TOPSIS.ipynb
-│   ├── TOPSIS_test.py
-│   ├── TOPSIS_test_validator.py
-│   ├── ahp.ipynb
-│   ├── content_based_ranking.ipynb
-│   ├── filtering_district_level.ipynb
-│   ├── filtering_listings_level.ipynb
-│   ├── parameter_priority_value.ipynb
-│   ├── promethee.ipynb
+├── research/                            # Research notebooks and MCDM studies
+│   ├── notebooks_scripts/               # Supporting scripts and notebooks for research
+│   │   ├── TOPSIS.ipynb
+│   │   ├── TOPSIS_test.py
+│   │   ├── TOPSIS_test_validator.py
+│   │   ├── ahp.ipynb
+│   │   ├── content_based_ranking.ipynb
+│   │   ├── filtering_district_level.ipynb
+│   │   ├── filtering_listings_level.ipynb
+│   │   ├── parameter_priority_value.ipynb
+│   │   └── promethee.ipynb
 │   ├── real_estate_recommender_systems_research_2024.md
 │   └── research_MCDM.md
 │
