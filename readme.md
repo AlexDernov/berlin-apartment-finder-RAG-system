@@ -228,11 +228,6 @@ with execution_timer("Pipeline execution"):
     result = pipeline.run(user_input)
  
 ```
-### 3. Run TOPSIS
-topsis = AdvancedTOPSIS(df, criteria, weights, benefit_criteria)
-ranking = topsis.calculate_scores()
-print(ranking)
-
 ### Expected Output
 
 The pipeline will return a ranking of Berlin districts based on your criteria, with scores calculated using the **TOPSIS method**:
