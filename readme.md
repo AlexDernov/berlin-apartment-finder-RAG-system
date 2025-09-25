@@ -218,8 +218,8 @@ user_input = [
 from pipeline import DistrictRankingPipeline
 
 pipeline = DistrictRankingPipeline(
-    listings_csv="data_droped_streets.csv",
-    districts_csv="district_level_aggregated_data (3).csv",
+    listings_csv="long_term_listings_features.csv",
+    districts_csv="district_level_aggregated_data.csv",
     min_listings_threshold=20,
     verbose=True
 )
@@ -232,20 +232,21 @@ with execution_timer("Pipeline execution"):
 
 The pipeline will return a ranking of Berlin districts based on your criteria, with scores calculated using the **TOPSIS method**:
 
-| Rank      | District ID | District Name           | Score (%) | Listings | Rooms | Area (m²) | Hospital Dist (km) | Graffiti | Vandalism | Robbery |
-|-----------|------------|------------------------|-----------|----------|-------|-----------|------------------|----------|-----------|---------|
-| 1st ★     | 11001001   | Mitte                  | 97.1%     | 26       | 1.4   | 43        | 0.59             | 0        | 0         | 0       |
-| 2nd ★     | 11012012   | Reinickendorf          | 96.6%     | 4        | 1.5   | 46        | 0.54             | 0        | 0         | 0       |
-| 3rd ★     | 11007007   | Tempelhof Schöneberg   | 96.2%     | 20       | 1.4   | 37        | 0.69             | 0        | 0         | 0       |
-| 4         | 11002002   | Friedrichshain Kreuzberg | 95.9%   | 16       | 1.6   | 43        | 0.53             | 0        | 0         | 0       |
-| 5         | 11004004   | Charlottenburg Wilmersdorf | 95.7% | 13       | 1.6   | 45        | 0.42             | 0        | 0         | 0       |
-| 6         | 11009009   | Treptow Köpenick       | 93.3%     | 6        | 1.8   | 51        | 0.58             | 0        | 0         | 0       |
-| 7         | 11008008   | Neukölln               | 93.2%     | 3        | 1.7   | 43        | 0.82             | 0        | 0         | 0       |
-| 8         | 11011011   | Lichtenberg            | 92.7%     | 7        | 1.3   | 37        | 0.97             | 0        | 0         | 0       |
-| 9         | 11003003   | Pankow                 | 92.2%     | 7        | 1.9   | 50        | 0.73             | 0        | 0         | 0       |
-| 10        | 11006006   | Steglitz Zehlendorf    | 91.8%     | 3        | 2.0   | 53        | 0.52             | 0        | 0         | 0       |
-| 11        | 11010010   | Marzahn Hellersdorf    | 91.2%     | 42       | 1.9   | 48        | 0.88             | 0        | 0         | 0       |
-| 12        | 11005005   | Spandau                | 7.0%      | 4        | 1.8   | 46        | 0.50             | 7        | 0         | 0       |
+| Rank  | District ID | Score   | Listings | Rooms | Area (m²) | Graffiti |
+|-------|-------------|---------|----------|-------|-----------|----------|
+| 1st ★ | 11009009    | 99.49   | 49       | 1.3   | 27        | 0        |
+| 2nd ★ | 11010010    | 83.26   | 43       | 1.8   | 47        | 0        |
+| 3rd ★ | 11001001    | 73.24   | 31       | 1.2   | 35        | 0        |
+| 4th   | 11007007    | 66.96   | 25       | 1.3   | 40        | 0        |
+| 5th   | 11004004    | 56.17   | 19       | 1.4   | 40        | 0        |
+| 6th   | 11003003    | 54.50   | 18       | 1.6   | 45        | 0        |
+| 7th   | 11002002    | 51.97   | 15       | 1.3   | 34        | 0        |
+| 8th   | 11011011    | 44.97   | 11       | 1.4   | 39        | 0        |
+| 9th   | 11008008    | 37.40   | 8        | 1.4   | 43        | 0        |
+| 10th  | 11012012    | 32.69   | 6        | 1.3   | 45        | 0        |
+| 11th  | 11006006    | 30.60   | 6        | 2.0   | 52        | 0        |
+| 12th  | 11005005    | 4.43    | 23       | 1.7   | 50        | 7        |
+
 
 ### Key Insights
 
@@ -260,11 +261,11 @@ The pipeline will return a ranking of Berlin districts based on your criteria, w
 ### Original Filters Dashboard
 ![Original Filters Dashboard](script/classes/images/original_filters_dashboard.png)
 
-### Relaxed Filters Dashboard
-![Relaxed Filters Dashboard](script/classes/images/relaxed_filters_dashboard.png)
-
 ### Edgecase Filters Dashboard
-![Edgecase Filters Dashboard](script/classes/images/edgecase_filters_dashboard.png)
+![Edgecase Filters Dashboard](script/classes/images/edge_case_original_dashboard.png)
+
+### Relaxed Filters Dashboard
+![Relaxed Filters Dashboard](script/classes/images/edge_case_relaxed_dashboard.png)
 
 ### Future Work
 
