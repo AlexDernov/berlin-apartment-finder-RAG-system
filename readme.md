@@ -136,8 +136,8 @@ berlin_recommender_system/
 │   │   └── venues.csv
 │   └── readme.md                          # Documentation for data preparation
 │
-├── research/                            # Research notebooks and MCDM studies
-│   ├── notebooks_scripts/               # Supporting scripts and notebooks for research
+├── research/                              # Research notebooks and MCDM studies
+│   ├── notebooks_scripts/                 # Supporting scripts and notebooks for research
 │   │   ├── TOPSIS.ipynb
 │   │   ├── TOPSIS_test.py
 │   │   ├── TOPSIS_test_validator.py
