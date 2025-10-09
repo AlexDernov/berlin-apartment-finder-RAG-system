@@ -50,7 +50,7 @@ BERT（Bidirectional Encoder Representations from Transformers）: deep learning
 
 BERT is a transformers model pretrained on a large corpus of English data in a **self-supervised fashion**. This means it was pretrained on the raw texts only, with **no humans labeling**them in any way (which is why it can use lots of publicly available data) **with an automatic process to generate inputs and labels** from those texts. However, in the **fine tuning stage**, we still need to **label (e.g. BIO Annotation: Begin of slot, I: Inside of slot and O: None of slot)** to perform the supervised learning, such as classification, answer of the questions and etc. More precisely, it was pretrained with two objectives:
 
-	•Masked language modeling (MLM): taking a sentence, the model randomly masks 15% of the words in the input then run the entire masked sentence through the model and has to predict the masked words. This is different from traditional recurrent neural networks (RNNs) that usually see the words one after the other, or from autoregressive models like GPT which internally masks the future tokens. It allows the model to learn a bidirectional representation of the sentence.
+•  Masked language modeling (MLM): taking a sentence, the model randomly masks 15% of the words in the input then run the entire masked sentence through the model and has to predict the masked words. This is different from traditional recurrent neural networks (RNNs) that usually see the words one after the other, or from autoregressive models like GPT which internally masks the future tokens. It allows the model to learn a bidirectional representation of the sentence.
 
 •	Next sentence prediction (NSP): the models concatenates two masked sentences as inputs during pretraining. Sometimes they correspond to sentences that were next to each other in the original text, sometimes not. The model then has to predict if the two sentences were following each other or not.
 
@@ -75,7 +75,7 @@ google-bert/bert-base-uncased · Hugging Face
 4.	Can misinterpret highly domain-specific jargon
 5.	Large model size needs higher memory and latency
    
-# Applications: Chatbots, Shopping(virtual health) assistant and booking assistants
+#### Applications: Chatbots, Shopping(virtual health) assistant and booking assistants
 
 
 # (3)Embedding and semantic similarity
@@ -102,7 +102,7 @@ The tools for embedding: BERT/Sentence-BERT, OpenAI Embedding, spaCy vectors
 3.	Computing embedding fpr large corpora can be expensive
 4.	Needs post- processing or thresholds to interpret results
    
-# Application: Search Engines(find document match meaning), Chatbots, Recommendation systems(suggest similar content based on meaning), Healthcare NLP(match medical report with similar diagnoses or symptoms)
+#### Application: Search Engines(find document match meaning), Chatbots, Recommendation systems(suggest similar content based on meaning), Healthcare NLP(match medical report with similar diagnoses or symptoms)
 Duplicate detection.
 
 # (4)LLM prompt engineering ( few-shot examples to JSON output)
@@ -133,5 +133,5 @@ For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 5.	Unlike BERT or spaCy, it is hard to interpret why the model made the decisions.
 6.	Results can shift when using different base model or API.
 
-# Application: Chatbots, Education and Healthcare (extraction patient reports), Information extraction
+#### Application: Chatbots, Education and Healthcare (extraction patient reports), Information extraction
 
