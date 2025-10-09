@@ -34,8 +34,11 @@ We can combine with the TF-IDF and stopwords to extract the token and require ma
 
  spaCy is a modern, neural-based NLP library optimized for speed and production use.
 It provides:
+
 •  Linguistic features: POS tagging, dependency parsing, NER.
+
 •  Pre-trained models: en_core_web_sm, en_core_web_trf (Transformer-based).
+
 •  Matcher or EntityRuler for rule-based slot detection.
 
  ✅Advantages
@@ -66,6 +69,7 @@ It provides:
 •  Question answering, summarization, etc.
 
 The models are provided in the Hugging Faces:
+
 google-bert/bert-base-uncased · Hugging Face
 
 ✅ Advantages
@@ -87,14 +91,19 @@ google-bert/bert-base-uncased · Hugging Face
 
 # (3)Embedding and semantic similarity
 Embedding is way pf representing words, sentences or documents as a numeric vectors(list of numbers) in a continuous vector space. Semantic Similarity means how close in meaning two pieces of text are, using their embeddings. It is often calculated using cosine similarity, which measures the angles between two vectors.
- How It Works
+ 
+ **How It Works**
+ 
+ 
 	1. Text → Embedding (vector)
+	
 Example: embedding("find an apartment in Berlin") → [0.21, -0.33, 0.78, ...]
-	2. Compare embeddings using **cosine similarity**:
+
+	2.  Compare embeddings using cosine similarity:
 
        similarity=(A⋅B)/(∣∣A∣∣×∣∣B∣∣)
 
-	3. The closer the value is to 1, the more semantically similar the texts are.
+	3.  The closer the value is to 1, the more semantically similar the texts are.
 
 The tools for embedding: BERT/Sentence-BERT, OpenAI Embedding, spaCy vectors 
 
@@ -102,26 +111,26 @@ The tools for embedding: BERT/Sentence-BERT, OpenAI Embedding, spaCy vectors
 1.	Capture semantic relationships, beyond exact words
 2.	Works well across synonyms and paraphrases
 3.	Easy to store embeddings and perform similarity search
-4.	Can be used in search, c
+4.	Can be used in search, classification, clustering, summarization, etc.
+   
 ❌ Disadvantages
 1.	May still confuse subtle context 
 2.	Quality depends on pretraining data and model
 3.	Computing embedding fpr large corpora can be expensive
 4.	Needs post- processing or thresholds to interpret results
    
-#### Application: Search Engines(find document match meaning), Chatbots, Recommendation systems(suggest similar content based on meaning), Healthcare NLP(match medical report with similar diagnoses or symptoms)
-Duplicate detection.
+#### Application: Search Engines(find document match meaning), Chatbots, Recommendation systems(suggest similar content based on meaning), Healthcare NLP(match medical report with similar diagnoses or symptoms), Duplicate detection.
 
 # (4)LLM prompt engineering ( few-shot examples to JSON output)
 Prompt engineering is the practice of designing effective prompts(instructions and examples) to guide a large language model(LLM), like GPT, FLAN-T5 or Llama to produce the desired output without training or fine tuning the model. Instead of changing the model parameters, we can change the input prompt to control the output behavior.
 It provides: 
 	A task instruction
 
-	A few Examples (input -> output pairs)
+•  A few Examples (input -> output pairs)
 
-	Performing the task on a new input
+•	Performing the task on a new input
 
-	No training or fine tuning is required
+•	No training or fine tuning is required
 
 
 We take the FLAN-T5 as example, it is created by google and it is used for text to text transformer. T5 can be used as Translation, Summarization, Classification, Information extraction. FlAN-T5 extends T5 by fine tuning on thousands of instruction-based tasks, it understands better than T5. The FLAN-T5 needs smaller memory than the OpenAI and Liama. The model is provided by Hugging Face:
@@ -144,4 +153,8 @@ For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 6.	Results can shift when using different base model or API.
 
 #### Application: Chatbots, Education and Healthcare (extraction patient reports), Information extraction
+
+# Recommendation: 
+Based on this project, since we have limited user requests (training data) and are using a personal computer (CPU), we can use the FLAN-T5 model (LLM) without additional training, or use spaCy to convert strings into parameters. The advantage of FLAN-T5 is that it requires no annotation or training and does not demand large memory.
+
 
