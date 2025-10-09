@@ -13,9 +13,13 @@
 
 NLTK (Natural Language Toolkit) is a traditional NLP library that focuses on rule-based and statistical text analysis.
 We can combine with the TF-IDF and stopwords to extract the token and require manual rule creation for domain-specific phrase.:
+
 •	Tokenization (word_tokenize)
+
 •	Part-of-Speech (POS) tagging
+
 •	Named Entity Recognition (NER) via built-in chunkers
+
 •	TF-IDF or frequency-based keyword scoring
 
 ✅ Advantages
@@ -56,8 +60,11 @@ BERT is a transformers model pretrained on a large corpus of English data in a *
 
 It provides:
 •  Sentence classification (→ Intent detection)
+
 •  Token classification (→ Slot filling / NER)
+
 •  Question answering, summarization, etc.
+
 The models are provided in the Hugging Faces:
 google-bert/bert-base-uncased · Hugging Face
 
@@ -85,7 +92,7 @@ Embedding is way pf representing words, sentences or documents as a numeric vect
 Example: embedding("find an apartment in Berlin") → [0.21, -0.33, 0.78, ...]
 	2. Compare embeddings using **cosine similarity**:
 
-similarity=(A⋅B)/(∣∣A∣∣×∣∣B∣∣)
+       similarity=(A⋅B)/(∣∣A∣∣×∣∣B∣∣)
 
 	3. The closer the value is to 1, the more semantically similar the texts are.
 
@@ -109,8 +116,11 @@ Duplicate detection.
 Prompt engineering is the practice of designing effective prompts(instructions and examples) to guide a large language model(LLM), like GPT, FLAN-T5 or Llama to produce the desired output without training or fine tuning the model. Instead of changing the model parameters, we can change the input prompt to control the output behavior.
 It provides: 
 	A task instruction
+
 	A few Examples (input -> output pairs)
+
 	Performing the task on a new input
+
 	No training or fine tuning is required
 
 
