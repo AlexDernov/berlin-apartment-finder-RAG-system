@@ -172,12 +172,13 @@ For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 # Comparsion of these Methods
 ________________________________________
 🧩 Summary Table
-| Method     | Pros                         | Cons                            | Best For                | Example        |
-| ---------- | ---------------------------- | ------------------------------- | ----------------------- | -------------- |
-| Rule-Based | Simple, fast, transparent    | Not scalable, brittle           | Tokenization, regex NER | NLTK           |
-| ML         | Interpretable, fast          | Needs features, limited context | Intent, slot filling    | JMBSF          |
-| Embeddings | Semantic match, multilingual | No reasoning, static            | Search, clustering      | MiniLM, E5     |
-| LLMs       | Context-rich, versatile      | Expensive, opaque               | Generation, parsing     | BERT, T5, FLAN |
+| Method     | Pros                         | Cons                            | Best For                | Example                  |
+| ---------- | ---------------------------- | ------------------------------- | ----------------------- | ------------------------ |
+| Rule-Based | Simple, fast, transparent    | Not scalable, brittle           | Tokenization, regex NER | NLTK, spaCy              |
+| ML         | Interpretable, fast          | Needs features, limited context | Intent, slot filling    | Logistic Regression, SVM |
+| Embeddings | Semantic match, multilingual | No reasoning, static            | Search, clustering      | MiniLM, E5               |
+| LLMs       | Context-rich, versatile      | Expensive, opaque               | Generation, parsing     | BERT, T5, FLAN, GPT      |
+
 
 ________________________________________
 
