@@ -97,7 +97,7 @@ google-bert/bert-base-uncased · Hugging Face
 
 
 # (3)Embedding and semantic similarity
-Embedding is way pf representing words, sentences or documents as a numeric vectors(list of numbers) in a continuous vector space. Semantic Similarity means how close in meaning two pieces of text are, using their embeddings. It is often calculated using cosine similarity, which measures the angles between two vectors.
+Embedding is way of representing words, sentences or documents as a numeric vectors(list of numbers) in a continuous vector space. Semantic Similarity means how close in meaning two pieces of text are, using their embeddings. It is often calculated using cosine similarity, which measures the angles between two vectors.
  
  **How It Works**
  
