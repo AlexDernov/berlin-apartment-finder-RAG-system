@@ -169,12 +169,26 @@ For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 
 #### Application: Chatbots, Education and Healthcare (extraction patient reports), Information extraction
 
+# Comparsion of these Methods
+________________________________________
+🧩 Summary Table
+| Method     | Pros                         | Cons                            | Best For                | Example        |
+| ---------- | ---------------------------- | ------------------------------- | ----------------------- | -------------- |
+| Rule-Based | Simple, fast, transparent    | Not scalable, brittle           | Tokenization, regex NER | NLTK           |
+| ML         | Interpretable, fast          | Needs features, limited context | Intent, slot filling    | JMBSF          |
+| Embeddings | Semantic match, multilingual | No reasoning, static            | Search, clustering      | MiniLM, E5     |
+| LLMs       | Context-rich, versatile      | Expensive, opaque               | Generation, parsing     | BERT, T5, FLAN |
+
+________________________________________
+
+
+
 # Recommendation: 
 Based on this project, since we have a limited number of user requests (training data) and are working on a personal computer (CPU-based environment), we can either use the FLAN-T5 large language model (LLM) with fine-tuning or apply spaCy to convert text strings into structured parameters.
 
 The advantage of using FLAN-T5 is that it can perform well without the need for extensive data annotation or large-scale training, and it requires relatively low memory resources, making it suitable for lightweight or resource-constrained applications.
 
-# References
+
 # References
 
 1. [BERT GitHub Repository](https://github.com/google-research/bert/blob/master/README.md)
