@@ -61,7 +61,14 @@ BERT is a transformers model pretrained on a large corpus of English data in a *
 
 •	Next sentence prediction (NSP): the models concatenates two masked sentences as inputs during pretraining. Sometimes they correspond to sentences that were next to each other in the original text, sometimes not. The model then has to predict if the two sentences were following each other or not.
 
+Example: 
+| **Utterance**                                     | **Tokens**                                                   | **Labels**                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| I want a 2 bedroom apartment in Berlin under 2000 | [I, want, a, 2, bedroom, apartment, in, Berlin, under, 2000] | [O, O, O, B-bedrooms, I-bedrooms, O, O, B-city, O, B-price] |
+
+
 It provides:
+
 •  Sentence classification (→ Intent detection)
 
 •  Token classification (→ Slot filling / NER)
@@ -86,7 +93,7 @@ google-bert/bert-base-uncased · Hugging Face
 4.	Can misinterpret highly domain-specific jargon
 5.	Large model size needs higher memory and latency
    
-#### Applications: Chatbots, Shopping(virtual health) assistant and booking assistants
+#### Applications: Chatbots, Shopping assistant, booking assistants and virtual health assistant
 
 
 # (3)Embedding and semantic similarity
@@ -97,7 +104,7 @@ Embedding is way pf representing words, sentences or documents as a numeric vect
  
 	1. Text → Embedding (vector)
 	
-Example: embedding("find an apartment in Berlin") → [0.21, -0.33, 0.78, ...]
+      Example: embedding("find an apartment in Berlin") → [0.21, -0.33, 0.78, ...]
 
 	2.  Compare embeddings using cosine similarity:
 
@@ -123,8 +130,10 @@ The tools for embedding: BERT/Sentence-BERT, OpenAI Embedding, spaCy vectors
 
 # (4)LLM prompt engineering ( few-shot examples to JSON output)
 Prompt engineering is the practice of designing effective prompts(instructions and examples) to guide a large language model(LLM), like GPT, FLAN-T5 or Llama to produce the desired output without training or fine tuning the model. Instead of changing the model parameters, we can change the input prompt to control the output behavior.
+
 It provides: 
-	A task instruction
+
+• A task instruction
 
 •  A few Examples (input -> output pairs)
 
@@ -132,8 +141,14 @@ It provides:
 
 •	No training or fine tuning is required
 
+We take FLAN-T5 as an example. It was developed by Google and is based on a text-to-text transformer architecture. The original T5 (Text-to-Text Transfer Transformer) can perform various natural language processing tasks such as translation, summarization, classification, and information extraction.
 
-We take the FLAN-T5 as example, it is created by google and it is used for text to text transformer. T5 can be used as Translation, Summarization, Classification, Information extraction. FlAN-T5 extends T5 by fine tuning on thousands of instruction-based tasks, it understands better than T5. The FLAN-T5 needs smaller memory than the OpenAI and Liama. The model is provided by Hugging Face:
+FLAN-T5 extends T5 by being fine-tuned on thousands of instruction-based tasks, which enables it to better understand and follow human instructions compared to the original T5 model.
+
+Compared with large language models such as OpenAI’s GPT series and Meta’s LLaMA, FLAN-T5 requires less memory and computational resources. If higher accuracy is desired, FLAN-T5 can still be further fine-tuned on domain-specific datasets.
+
+The model is available on the Hugging Face platform, where various versions of FLAN-T5 can be accessed for research and practical applications.
+
 
 For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 
@@ -155,6 +170,25 @@ For text abstract: jasonmcaffee/flan-t5-large-samsum · Hugging Face
 #### Application: Chatbots, Education and Healthcare (extraction patient reports), Information extraction
 
 # Recommendation: 
-Based on this project, since we have limited user requests (training data) and are using a personal computer (CPU), we can use the FLAN-T5 model (LLM) without additional training, or use spaCy to convert strings into parameters. The advantage of FLAN-T5 is that it requires no annotation or training and does not demand large memory.
+Based on this project, since we have a limited number of user requests (training data) and are working on a personal computer (CPU-based environment), we can either use the FLAN-T5 large language model (LLM) with fine-tuning or apply spaCy to convert text strings into structured parameters.
+
+The advantage of using FLAN-T5 is that it can perform well without the need for extensive data annotation or large-scale training, and it requires relatively low memory resources, making it suitable for lightweight or resource-constrained applications.
+
+# References
+# References
+
+1. [BERT GitHub Repository](https://github.com/google-research/bert/blob/master/README.md)
+
+2. [Hugging Face - BERT Base Uncased](https://huggingface.co/google-bert/bert-base-uncased)
+
+3. [Hugging Face -Sentence-similarity]( https://huggingface.co/tasks/sentence-similarity?utm_source=chatgpt.com)
+
+4. [Hugging Face - Semantic search with FAISS](https://huggingface.co/learn/llm-course/en/chapter5/6?utm_source=chatgpt.com)
+
+5. [Hugging Face - FLAN-T5 Large (Samsum)](https://huggingface.co/jasonmcaffee/flan-t5-large-samsum)
+
+6. [Pre-Trained Joint Model for Intent Classification and Slot Filling with Semantic Feature Fusion](https://www.mdpi.com/1424-8220/23/5/2848?utm_source=chatgpt.com)
+
+
 
 
