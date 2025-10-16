@@ -194,3 +194,7 @@ Other methods (Keyword, Intent Classifier, NER) can be revisited later once the 
 - ✅ Build prototype using LLM Prompt Engineering.
 - 🧪 Compare performance and cost with SBERT+regex pipeline.
 - 🧠 Optionally combine both into a hybrid (e.g., SBERT for fast routing, GPT for fallback).
+
+# Google Colab Link
+
+https://colab.research.google.com/drive/1EUHFHgiEBMWKboT93iQZTo4mTKS-WToT?usp=sharing
