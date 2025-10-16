@@ -1,0 +1,98 @@
+[
+  {
+    "original_request": "i would like a apartment nearby the mitte of berlin, rent price less than 2000",
+    "structured_request": {
+      "district": "Mitte",
+      "bedroom": "any",
+      "size": "any",
+      "price": "2000",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  },
+  {
+    "original_request": "i would like a small room but can have a pet , price is less than $200",
+    "structured_request": {
+      "district": "any",
+      "bedroom": "any",
+      "size": "any",
+      "price": "$200",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  },
+  {
+    "original_request": "i like a 2 rooms and neaby mrt, bus stations. the price is less than $2000",
+    "structured_request": {
+      "district": "any",
+      "bedroom": "2",
+      "size": "any",
+      "price": "$2000",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  },
+  {
+    "original_request": "i would like to 3 bedrooms, nearby the mitte district, and rent price less than 2000",
+    "structured_request": {
+      "district": "Mitte",
+      "bedroom": "3",
+      "size": "any",
+      "price": "2000",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  },
+  {
+    "original_request": "i would like to have 100m2 and price less than 1000 euro",
+    "structured_request": {
+      "district": "any",
+      "bedroom": "any",
+      "size": 100,
+      "price": "100",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  },
+  {
+    "original_request": "i would like an apartment 100m2 , price less than 1000 euro, nearby kindergarten and transport stops",
+    "structured_request": {
+      "district": "any",
+      "bedroom": "any",
+      "size": 100,
+      "price": "100",
+      "family": "any",
+      "safety": "any",
+      "transport": "any",
+      "nature": "any",
+      "convenience": "any",
+      "healthcare": "any",
+      "education": "any"
+    }
+  }
+]
