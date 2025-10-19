@@ -2,6 +2,12 @@ import pandas as pd
 import re
 from difflib import get_close_matches
 
+try:
+    from rapidfuzz import process as rf_process, fuzz as rf_fuzz
+    _USE_RAPIDFUZZ = True
+except ImportError:
+    _USE_RAPIDFUZZ = False
+
 # currency (accepts €, euro, euros, eur; supports thousand separators; includes “below”)
 EURO_RX = re.compile(
     r'(?:(?:unter|<=|<|≤|max\.?|bis|under|less than|below|up to)\s*)?'
@@ -42,27 +48,6 @@ def load_canonical(path: str):
         for k in keys:
             idx.append({"key": k, "district": r["district"], "district_id": r["district_id"]})
     return df, pd.DataFrame(idx).drop_duplicates()
-
-# def match_district(text: str, canon_index: pd.DataFrame, cutoff=0.84):
-#     t = _norm(text)
-#     # substring preference = longest key
-#     keys = canon_index["key"].tolist()
-#     subs = [(k,len(k)) for k in keys if k and k in t]
-#     if subs:
-#         k = sorted(subs, key=lambda x: x[1], reverse=True)[0][0]
-#         row = canon_index[canon_index["key"]==k].iloc[0]
-#         return {"district_id": row["district_id"], "district": row["district"], "method":"substring"}
-#     # fuzzy 3-gram
-#     grams = set(" ".join(t.split()[i:j]) for i in range(len(t.split())) for j in range(i+1, min(i+4,len(t.split()))+1))
-#     uniq = list(set(keys))
-#     best = None
-#     for g in grams:
-#         m = get_close_matches(g, uniq, n=1, cutoff=cutoff)
-#         if m:
-#             row = canon_index[canon_index["key"]==m[0]].iloc[0]
-#             best = {"district_id": row["district_id"], "district": row["district"], "method":"fuzzy"}
-#             break
-#     return best
 
 def match_district(text: str, canon_index: pd.DataFrame, fuzzy_cutoff: float = 0.84):
     if not isinstance(text, str) or not text.strip():
@@ -107,6 +92,14 @@ def match_district(text: str, canon_index: pd.DataFrame, fuzzy_cutoff: float = 0
 
     return None
 
+def _ngram_tokens(text, n=3):
+    """Yield all n-grams (as strings) from the text, for n in [1, n]."""
+    if not isinstance(text, str):
+        return
+    tokens = _norm(text).split()
+    for size in range(1, n+1):
+        for i in range(len(tokens) - size + 1):
+            yield " ".join(tokens[i:i+size])
 
 def parse_text(text: str, canon_index: pd.DataFrame):
     out = {"budget_eur": None, "travel_time_min": None, "mode": None,

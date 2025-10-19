@@ -3,6 +3,57 @@ import json, pandas as pd
 from pathlib import Path
 from nlp_rules import load_canonical, parse_text
 
+def to_priority_json(parsed):
+    """
+    Convert parsed dict to a list of dicts with keys:
+    priority, parameter, value, operator
+    """
+    result = []
+    priority = 1
+    # Map parsed fields to parameters
+    if parsed.get("district") is not None:
+        result.append({
+            "priority": priority,
+            "parameter": "district",
+            "value": parsed["district"],
+            "operator": "=="
+        })
+        priority += 1
+    if parsed.get("budget_eur") is not None:
+        result.append({
+            "priority": priority,
+            "parameter": "price",
+            "value": parsed["budget_eur"],
+            "operator": "<="
+        })
+        priority += 1
+    if parsed.get("mode") is not None:
+        result.append({
+            "priority": priority,
+            "parameter": "mode",
+            "value": parsed["mode"],
+            "operator": "=="
+        })
+        priority += 1
+    if parsed.get("travel_time_min") is not None:
+        result.append({
+            "priority": priority,
+            "parameter": "travel_time_min",
+            "value": parsed["travel_time_min"],
+            "operator": "<="
+        })
+        priority += 1
+    if parsed.get("lines"):
+        result.append({
+            "priority": priority,
+            "parameter": "lines",
+            "value": parsed["lines"],
+            "operator": "in"
+        })
+        priority += 1
+    # Add more mappings as needed
+    return result
+
 def main(input_csv: str, canon_csv: str, output_jsonl: str):
     _, idx = load_canonical(canon_csv)
     q = pd.read_csv(input_csv)

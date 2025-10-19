@@ -1,0 +1,247 @@
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 1500, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 1800, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 800, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 1000, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "price", "value": 1200, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1500, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1200, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1000, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 800, "operator": "<="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1800, "operator": "<="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Lichtenberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Reinickendorf", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": null, "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": null, "priority": []}
+{"text": null, "priority": []}
