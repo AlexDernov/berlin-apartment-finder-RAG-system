@@ -1,6 +1,12 @@
 # hakim-murphy Directory
 
-This directory contains scripts, data, and notebooks for the Berlin layered recommender system project. The main goal is to parse user queries, extract structured features, and recommend Berlin districts based on user preferences.
+This directory contains scripts, data, and notebooks for the Berlin layered recommender system project. The main goals and recent work include:
+
+- Parsing user queries and extracting structured features for recommender input
+- Integrating T5 zero-shot intent classification (Hugging Face transformers)
+- Mapping parsed features to a priority/parameter/value/operator format for recommender logic
+- Exporting results in CSV, JSON, and JSONL formats, including correct priority field formatting
+- Debugging and fixing DataFrame index errors in output generation
 
 ## Structure
 
@@ -15,13 +21,17 @@ This directory contains scripts, data, and notebooks for the Berlin layered reco
 - **README.md**
   - This file.
 
+
 ## Workflow
 
 1. **Data Loading**: Load user queries and canonical district data from CSV files.
-2. **NLP Parsing**: Use `nlp_rules.py` to extract features such as budget, travel time, mode, transit lines, and district from free-text queries.
-3. **Feature Extraction**: Normalize and join parsed features with original queries for downstream recommendation.
-4. **Scoring & Recommendation**: Use scoring scripts to rank districts based on user preferences.
-5. **Output**: Save parsed and scored results to CSV and JSONL formats for further analysis or integration.
+2. **NLP Parsing**: Use `nlp_rules.py` to extract features (budget, travel time, mode, transit lines, district, etc.) from free-text queries.
+3. **Intent Classification**: Use T5 model to classify query intent and add to output DataFrames.
+4. **Priority Mapping**: Convert parsed features to recommender-ready priority/parameter/value/operator format using `parse_to_json.py`.
+5. **Feature Extraction**: Normalize and join parsed features with original queries for downstream recommendation.
+6. **Scoring & Recommendation**: Use scoring scripts to rank districts based on user preferences.
+7. **Output**: Save parsed and scored results to CSV, JSON, and JSONL formats, ensuring correct priority field structure for recommender integration.
+8. **Debugging & Error Fixes**: Addressed DataFrame index mismatches and improved output reliability.
 
 ## Getting Started
 
