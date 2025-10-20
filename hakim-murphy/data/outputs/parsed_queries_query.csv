@@ -1,47 +1,47 @@
 text,intent,budget_eur,travel_time_min,mode,lines,district_id,district
-Looking for a semi-furnished apartment in Berlin,furnishing,,,,[],11012012,Reinickendorf
+Looking for a semi-furnished apartment in Berlin,furnishing,,,,[],11005005,Spandau
 Looking for something below 1500 euros,price_constraint,,,,[],11009009,Treptow-Köpenick
 Family-friendly area with access to children’s hospital,family_needs,2000.0,,,[],,
-Looking for something below 2000 euros,price_constraint,,,,[],11012012,Reinickendorf
-Looking for a furnished apartment in Berlin,furnishing,,,,[],11006006,Steglitz-Zehlendorf
-Searching for an apartment with dishwasher,feature_request,,,,[],11008008,Neukölln
+Looking for something below 2000 euros,price_constraint,,,,[],11005005,Spandau
+Looking for a furnished apartment in Berlin,furnishing,,,,[],11005005,Spandau
+Searching for an apartment with dishwasher,feature_request,,,,[],11006006,Steglitz-Zehlendorf
 I want to live in a safe area near parks,environment_preference,,,,[],11008008,Neukölln
-Apartment in Neukölln,city_filter,,,,[],11008008,Neukölln
+Apartment in Neukölln,city_filter,,,,[],11006006,Steglitz-Zehlendorf
 I want to live in a quiet area near cafes,environment_preference,1800.0,,,[],,
-Looking for something below 1800 euros,price_constraint,,,,[],11012012,Reinickendorf
+Looking for something below 1800 euros,price_constraint,,,,[],11005005,Spandau
 A flat with 1 bedroom,room_requirement,800.0,,,[],,
-Looking for something below 800 euros,price_constraint,,,,[],11012012,Reinickendorf
+Looking for something below 800 euros,price_constraint,,,,[],11005005,Spandau
 Searching for an apartment with parking,feature_request,,,,[],11009009,Treptow-Köpenick
 A flat with 2 bedrooms,room_requirement,,,,[],11002002,Friedrichshain-Kreuzberg
-Family-friendly area with access to playgrounds,family_needs,,,,[],11012012,Reinickendorf
-Family-friendly area with access to kindergarten,family_needs,,,,[],11012012,Reinickendorf
+Family-friendly area with access to playgrounds,family_needs,,,,[],11005005,Spandau
+Family-friendly area with access to kindergarten,family_needs,,,,[],11005005,Spandau
 Apartment in Kreuzberg,city_filter,,,,[],11009009,Treptow-Köpenick
-Searching for an apartment with balcony,feature_request,,,,[],11008008,Neukölln
-Looking for something below 1000 euros,price_constraint,,,,[],11012012,Reinickendorf
-A flat with 4 rooms,room_requirement,,,,[],11006006,Steglitz-Zehlendorf
-Need a place close to my office,location_proximity,,,,[],11008008,Neukölln
-Need a place close to public transport,location_proximity,,,,[],11008008,Neukölln
-Searching for an apartment with elevator,feature_request,,,,[],11008008,Neukölln
-Family-friendly area with access to schools,family_needs,,,,[],11008008,Neukölln
-I want to live in a green area near parks,environment_preference,,,,[],11008008,Neukölln
-Need a place close to university,location_proximity,,,,[],11006006,Steglitz-Zehlendorf
-Searching for an apartment with garden,feature_request,,,,[],11012012,Reinickendorf
-Need a place close to Alexanderplatz,location_proximity,,,,[],11012012,Reinickendorf
-A flat with 3 rooms,room_requirement,,,,[],11001001,Mitte
-Apartment in Friedrichshain,city_filter,,,,[],11004004,Charlottenburg-Wilmersdorf
+Searching for an apartment with balcony,feature_request,,,,[],11006006,Steglitz-Zehlendorf
+Looking for something below 1000 euros,price_constraint,,,,[],11005005,Spandau
+A flat with 4 rooms,room_requirement,,,,[],11005005,Spandau
+Need a place close to my office,location_proximity,,,,[],11006006,Steglitz-Zehlendorf
+Need a place close to public transport,location_proximity,,,,[],11006006,Steglitz-Zehlendorf
+Searching for an apartment with elevator,feature_request,,,,[],11006006,Steglitz-Zehlendorf
+Family-friendly area with access to schools,family_needs,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a green area near parks,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
+Need a place close to university,location_proximity,,,,[],11005005,Spandau
+Searching for an apartment with garden,feature_request,,,,[],11005005,Spandau
+Need a place close to Alexanderplatz,location_proximity,,,,[],11005005,Spandau
+A flat with 3 rooms,room_requirement,,,,[],11005005,Spandau
+Apartment in Friedrichshain,city_filter,,,,[],11003003,Pankow
 Looking for something below 1200 euros,price_constraint,,,,[],11002002,Friedrichshain-Kreuzberg
 Need a place close to S-Bahn,location_proximity,,,,[],11001001,Mitte
-Apartment in Charlottenburg,city_filter,2000.0,,,[],11012012,Reinickendorf
+Apartment in Charlottenburg,city_filter,2000.0,,,[],11005005,Spandau
 Need a place close to U-Bahn,location_proximity,,,,[],,
-I want to live in a safe area near forest,environment_preference,,,,[],11001001,Mitte
-I want to live in a lively area near forest,environment_preference,,,,[],11012012,Reinickendorf
+I want to live in a safe area near forest,environment_preference,,,,[],11005005,Spandau
+I want to live in a lively area near forest,environment_preference,,,,[],11005005,Spandau
 Apartment in Prenzlauer Berg,city_filter,,,,[],,
-I want to live in a green area near forest,environment_preference,,,,[],11007007,Tempelhof-Schöneberg
-I want to live in a green area near water,environment_preference,1800.0,,,[],11012012,Reinickendorf
-I want to live in a quiet area near water,environment_preference,,,bike,[],11012012,Reinickendorf
+I want to live in a green area near forest,environment_preference,,,,[],11008008,Neukölln
+I want to live in a green area near water,environment_preference,1800.0,,,[],11005005,Spandau
+I want to live in a quiet area near water,environment_preference,,,bike,[],11005005,Spandau
 I want to live in a green area near cafes,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
 I want to live in a safe area near cafes,environment_preference,,,,[],,
-I want to live in a quiet area near forest,environment_preference,,,,[],11008008,Neukölln
+I want to live in a quiet area near forest,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
 I want to live in a safe area near water,environment_preference,,,,,,
 I want to live in a quiet area near parks,environment_preference,,,,,,
 I want to live in a lively area near water,environment_preference,,,,,,
@@ -247,205 +247,205 @@ Charlottenburg or nearby,city_filter,,,,,,
 "Berlin only, pls no Potsdam",city_filter,,,,,,
 "not leaving Berlin, thanks",city_filter,,,,,,
 ,,1500.0,,,[],,
-,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
 ,,1000.0,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
+,,,,,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,1200.0,,,[],,
-,,,,transit,[],11012012,Reinickendorf
+,,,,transit,[],11005005,Spandau
 ,,,,,[],11004004,Charlottenburg-Wilmersdorf
-,,,,transit,[],11012012,Reinickendorf
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
+,,,,transit,[],11005005,Spandau
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
 ,,,,,[],11003003,Pankow
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
-,,1500.0,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
 ,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,1500.0,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11001001,Mitte
-,,,,,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11006006,Steglitz-Zehlendorf
-,,1200.0,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11012012,Reinickendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,1200.0,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11012012,Reinickendorf
-,,,,bike,[],11001001,Mitte
-,,,,,[],11011011,Lichtenberg
+,,,,,[],11005005,Spandau
+,,,,bike,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],,
-,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11008008,Neukölln
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
 ,,1000.0,,,[],11009009,Treptow-Köpenick
-,,,,transit,[],11012012,Reinickendorf
-,,,,,[],11006006,Steglitz-Zehlendorf
-,,,,transit,[],11012012,Reinickendorf
+,,,,transit,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,transit,[],11005005,Spandau
 ,,,,,[],,
 ,,800.0,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],,
-,,,,,[],11012012,Reinickendorf
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11001001,Mitte
-,,,,,[],11001001,Mitte
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11001001,Mitte
-,,,,bike,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,bike,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],11001001,Mitte
 ,,,,,[],11004004,Charlottenburg-Wilmersdorf
-,,,,transit,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
+,,,,transit,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
-,,2000.0,,,[],11008008,Neukölln
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,2000.0,,,[],11004004,Charlottenburg-Wilmersdorf
 ,,,,,[],,
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11007007,Tempelhof-Schöneberg
 ,,,,,[],11001001,Mitte
 ,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,transit,[],11009009,Treptow-Köpenick
-,,,,bike,[],11001001,Mitte
+,,,,bike,[],11005005,Spandau
 ,,,,,[],,
 ,,,,,[],11001001,Mitte
-,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11006006,Steglitz-Zehlendorf
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11003003,Pankow
-,,,,,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11001001,Mitte
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11001001,Mitte
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11008008,Neukölln
 ,,,,,[],11006006,Steglitz-Zehlendorf
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11007007,Tempelhof-Schöneberg
-,,,,,[],11007007,Tempelhof-Schöneberg
-,,,,,[],,
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],,
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11001001,Mitte
+,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],11003003,Pankow
-,,,,,[],11011011,Lichtenberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
 ,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11001001,Mitte
-,,,,,[],,
-,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11008008,Neukölln
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],11008008,Neukölln
+,,,,,[],11008008,Neukölln
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
 ,,,,,[],11003003,Pankow
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
 ,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
 ,,,,,[],11006006,Steglitz-Zehlendorf
-,,,,,[],,
-,,,,,[],11009009,Treptow-Köpenick
-,,,,transit,[],11011011,Lichtenberg
-,,,,,[],11001001,Mitte
-,,,,,[],11008008,Neukölln
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11003003,Pankow
 ,,,,,[],11003003,Pankow
 ,,,,,[],,
-,,,,,[],11008008,Neukölln
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11008008,Neukölln
 ,,,,,[],,
 ,,,,,[],,
-,,,,,[],11011011,Lichtenberg
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11008008,Neukölln
-,,,,,[],11008008,Neukölln
-,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],,
-,,,,,[],11008008,Neukölln
-,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],11009009,Treptow-Köpenick
-,,,,,[],11008008,Neukölln
-,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],,
 ,,,,,[],11007007,Tempelhof-Schöneberg
-,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],11002002,Friedrichshain-Kreuzberg
-,,,,,[],,
-,,,,,[],11012012,Reinickendorf
-,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],,
-,,,,,[],11011011,Lichtenberg
+,,,,,[],11005005,Spandau
 ,,,,,[],,
 ,,,,,[],11009009,Treptow-Köpenick
+,,,,transit,[],11009009,Treptow-Köpenick
 ,,,,,[],11001001,Mitte
-,,,,,[],,
-,,,,,[],,
-,,,,,[],11012012,Reinickendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11003003,Pankow
+,,,,,[],11003003,Pankow
+,,,,,[],,
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],,
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],,
+,,,,,[],11008008,Neukölln
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11007007,Tempelhof-Schöneberg
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],,
 ,,,,,[],,
 ,,,,bike,[],,
-,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11007007,Tempelhof-Schöneberg
 ,,,,,[],11003003,Pankow
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],11008008,Neukölln
 ,,,,,[],,
 ,,,,,[],11002002,Friedrichshain-Kreuzberg
 ,,,,,[],,
-,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11007007,Tempelhof-Schöneberg
 ,,,,,[],11001001,Mitte
 ,,,,,[],11004004,Charlottenburg-Wilmersdorf
 ,,,,,[],,

@@ -1,0 +1,247 @@
+{"text": "Looking for a semi-furnished apartment in Berlin", "predicted_intent_t5": "furnishing", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for something below 1500 euros", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "price", "value": 1500, "operator": "<="}]}
+{"text": "Family-friendly area with access to children’s hospital", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Looking for something below 2000 euros", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": "Looking for a furnished apartment in Berlin", "predicted_intent_t5": "furnishing", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Searching for an apartment with dishwasher", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "I want to live in a safe area near parks", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Apartment in Neukölln", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "I want to live in a quiet area near cafes", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Looking for something below 1800 euros", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "price", "value": 1800, "operator": "<="}]}
+{"text": "A flat with 1 bedroom", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for something below 800 euros", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "price", "value": 800, "operator": "<="}]}
+{"text": "Searching for an apartment with parking", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "A flat with 2 bedrooms", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Family-friendly area with access to playgrounds", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Family-friendly area with access to kindergarten", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Apartment in Kreuzberg", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Searching for an apartment with balcony", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for something below 1000 euros", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "price", "value": 1000, "operator": "<="}]}
+{"text": "A flat with 4 rooms", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a place close to my office", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a place close to public transport", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Searching for an apartment with elevator", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Family-friendly area with access to schools", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "I want to live in a green area near parks", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Need a place close to university", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Searching for an apartment with garden", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a place close to Alexanderplatz", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "A flat with 3 rooms", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Apartment in Friedrichshain", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Looking for something below 1200 euros", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "price", "value": 1200, "operator": "<="}]}
+{"text": "Need a place close to S-Bahn", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "Apartment in Charlottenburg", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": "Need a place close to U-Bahn", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "I want to live in a safe area near forest", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a lively area near forest", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Apartment in Prenzlauer Berg", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "I want to live in a green area near forest", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a green area near water", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a quiet area near water", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a green area near cafes", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a safe area near cafes", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a quiet area near forest", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a safe area near water", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a quiet area near parks", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a lively area near water", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "I want to live in a lively area near cafes", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Looking for a safe and quiet area with rent under 1500 euros.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1500, "operator": "<="}]}
+{"text": "Need a 2-bedroom apartment near public transportation.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Any neighborhood that’s close to parks and has a local market?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Want something central but not too noisy — maybe near Kreuzberg?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Searching for an affordable studio in a lively part of Berlin.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for a furnished flat with good internet access.", "predicted_intent_t5": "furnishing", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a place close to both work and nature.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Want to live in a district that’s walkable and family-friendly.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Need an apartment in a multicultural area with grocery stores nearby.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Best area for people who enjoy cafes and reading outside.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for a flat with balcony and easy parking.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Apartment needed within 25 minutes of Alexanderplatz.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "Need a 1-bedroom in a quiet street but central location.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for a district that’s not too touristy but still active.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "What’s a good balance between price and accessibility?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Rent must be under 1200 euros, location flexible.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1200, "operator": "<="}]}
+{"text": "Prefer a ground floor apartment with garden access.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Quiet and green neighborhood with some shops nearby.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Best value-for-money area for a single professional.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Seeking a cozy apartment that allows pets.", "predicted_intent_t5": "furnishing", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "We’re a family with 2 kids, need good schools and playgrounds nearby.", "predicted_intent_t5": "family_needs", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "Looking for a calm area close to a kindergarten and a hospital.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Affordable housing with 3 bedrooms and green spaces.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Which areas are best for raising a child in Berlin?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a flat near a pediatrician and daycare center.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "Searching for a family-friendly district under 2000 euros.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": "Want to live near a zoo or large park for the kids.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Looking for a 4-room apartment close to international schools.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Safe neighborhood with community events for children?", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Quiet district with low crime and family amenities.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Apartment near elementary school and grocery stores.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "3-bedroom flat in a neighborhood with low traffic.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Need a spacious apartment with elevator and parking.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Searching for a green area with friendly neighbors.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need something near playgrounds and bike paths.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": "Looking for duplex or maisonette for our family.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Best Berlin area for families with newborn babies?", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Prefer district with mix of nature and good schooling.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "Family moving to Berlin — what’s best area for toddlers?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Quiet place near library and family clinic.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Coming to TU Berlin, need a flat close to campus under 1000 euros.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1000, "operator": "<="}]}
+{"text": "Looking for a room in a shared flat near a U-Bahn station.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "What’s the cheapest area near universities with some nightlife?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Exchange student looking for a place with fast internet and good transit.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "Need short-term housing for one semester near Freie Universität.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Looking for student-friendly housing with study cafes nearby.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Prefer something in Kreuzberg or Neukölln under 800 euros.", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 800, "operator": "<="}]}
+{"text": "Any dorm-style housing with private bathrooms?", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Need a furnished studio near Humboldt University.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for housing with easy access to libraries and public transport.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Affordable shared flat close to a student hub.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Coming from abroad, need simple housing with English-speaking landlord.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Flat needed for two students near a large supermarket.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Safe area with some nightlife and coworking spaces.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Quiet housing but within reach of clubs and events.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "Shared apartment with washing machine and good kitchen.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Any student discounts or housing cooperatives available?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Low-cost flat with heating and reliable Wi-Fi.", "predicted_intent_t5": "unknown", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Studio near gym and bike-friendly streets.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": "Temporary room near language school in Berlin.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Relocating for work — prefer a modern apartment near Mitte with coworking spaces.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "Quiet area within 30 minutes of my office in Charlottenburg.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": "Prefer somewhere stylish with cafes and close to S-Bahn.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "Need a flat near tech hubs, ideally under 1800 euros.", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1800, "operator": "<="}]}
+{"text": "Looking for a 1-bedroom apartment near coworking spaces.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Want to live near Spree and office in Friedrichshain.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Good public transport connections and low noise preferred.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Professional couple seeking a modern flat near startup scene.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Furnished apartment near Potsdamer Platz under 2000 euros.", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 2000, "operator": "<="}]}
+{"text": "Flat needed with good home office setup potential.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Seeking residence with gym access or nearby park.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Must be within walking distance to office and good lunch spots.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "Looking for something pet-friendly near Mitte.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "Apartment near Berlin central station with balcony.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Need a clean and quiet flat for remote work.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "2-bedroom near restaurants and coworking cafes.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Quick U-Bahn access to tech company offices.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "Flat with dishwasher, elevator, and bike storage.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": "Quiet professional building preferred, no student housing.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Easy commute to Alexanderplatz area preferred.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "What’s a fun district with clubs and bars but not crazy expensive?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for roommates in a lively area like Friedrichshain or Neukölln.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Need a studio near good brunch places and indie cinemas.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Best areas for creatives and digital nomads in Berlin?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Want to live close to nightlife but also green spaces.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Seeking cool apartment near art galleries and events.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Shared flat with other artists or designers?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Looking for affordable housing in hip districts.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Which neighborhood is best for young professionals and social life?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "Flat near karaoke bars and vegan food places.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for a 1-bedroom close to techno clubs.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need somewhere that hosts flea markets or local events.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Want a district that’s bike-friendly and full of cafes.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": "Quiet street but near a lively square or plaza.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Best area to meet other expats and creatives?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Flat near music venues and record stores.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Studio in an old building with character.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "Need a flat with rooftop or shared garden for parties.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Which area mixes art, food, and culture best?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "Affordable room near coworking spaces and nightlife.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Need a place with balcony and close to green areas or lakes.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for an apartment near Tempelhofer Feld or Tiergarten.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "What’s the quietest area with good hiking and biking access?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Want to live close to nature but not too far from the city.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Apartment needed near forest or botanical garden.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Quiet area with lots of bird songs and big trees.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "Need 2-bedroom with view of a park or lake.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "Best green districts with community gardens?", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Flat near lakeside running paths or nature trails.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Place to live that feels more like countryside.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Searching for apartment near urban farming zones.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Flat with backyard or easy dog walking routes.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Need fresh air and no traffic pollution.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Which neighborhood is best for stargazing?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "Eco-friendly apartment with solar or green building features.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Close to Berlin's water bodies like Müggelsee.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "Apartment near quiet canals and walking bridges.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Looking for housing near nature reserves.", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "Prefer wooden floors and lots of natural light.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "Minimalist design apartment close to hiking trails.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "can't go above 1200", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "budget is tight, like under 1000", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "max 1500 rent pls", "predicted_intent_t5": "price_constraint", "priority": []}
+{"text": "not paying more than 900", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "cheaper the better, maybe like 800", "predicted_intent_t5": "price_constraint", "priority": []}
+{"text": "need something below 1300", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "looking for low-rent area", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "flat under 1100 would be nice", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "money's tight, so 950 tops", "predicted_intent_t5": "price_constraint", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "ideally less than 1000", "predicted_intent_t5": "price_constraint", "priority": []}
+{"text": "close to my uni", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "near the s-bahn or u-bahn", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}, {"priority": 2, "parameter": "mode", "value": "transit", "operator": "=="}]}
+{"text": "I work in Mitte so something close", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "don't want to commute far", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "prefer something near Friedrichshain", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "gotta be near subway", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "want flat close to my office", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "close to public transport", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "metro nearby is a must", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "somewhere central or near Prenzlauer Berg", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "need 2 beds minimum", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "one bedroom isn't enough", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "studio won't work, 2 rooms?", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "got a kid so 3 rooms maybe", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "need at least 2 separate rooms", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": "no shared bedroom", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "flat with 2 bedrooms", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "2.5 rooms or more", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "need a small office space too", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "living room + 2 beds at least", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": "don't wanna buy furniture", "predicted_intent_t5": "furnishing", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "already furnished pls", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "need a place with couch, bed, etc.", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "bring nothing, so furnished flat", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "move-in ready with furniture", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "don't have my own stuff", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "comes with bed, table?", "predicted_intent_t5": "room_requirement", "priority": []}
+{"text": "need a fully furnished apt", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "no time to furnish", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "just want it to be ready to live in", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Steglitz-Zehlendorf", "operator": "=="}]}
+{"text": "gotta be kid-friendly", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "somewhere with kindergarten close", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "family of 3, quiet place?", "predicted_intent_t5": "family_needs", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "safe area for my kid", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "have a toddler so calm area pls", "predicted_intent_t5": "feature_request", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "no party areas, family lives here", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "need nearby school", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "moving with children", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "must be okay for raising a kid", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "family-focused neighbourhood", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "near a park or green area", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "quiet place, no street noise", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "hate busy areas", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "somewhere peaceful", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "no loud bars nearby pls", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "calm vibes only", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "want nature or river nearby", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "no noisy street", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "like to hear birds not cars", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Treptow-Köpenick", "operator": "=="}]}
+{"text": "somewhere relaxing and chill", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "must have balcony", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "dishwasher please", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "really want a bathtub", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}]}
+{"text": "nice view would be great", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "need elevator in building", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "want wood floors", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "air conditioning needed", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "bike storage important", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "mode", "value": "bike", "operator": "=="}]}
+{"text": "parking would be a plus", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "pet-friendly is a must", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]}
+{"text": "only in Berlin", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "searching in Neukölln only", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]}
+{"text": "Berlin only, no suburbs", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "prefer Kreuzberg or Friedrichshain", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]}
+{"text": "not outside Berlin city", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "gotta be within Ringbahn", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Tempelhof-Schöneberg", "operator": "=="}]}
+{"text": "Berlin Mitte area", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Mitte", "operator": "=="}]}
+{"text": "Charlottenburg or nearby", "predicted_intent_t5": "location_proximity", "priority": [{"priority": 1, "parameter": "district", "value": "Charlottenburg-Wilmersdorf", "operator": "=="}]}
+{"text": "Berlin only, pls no Potsdam", "predicted_intent_t5": "location_proximity", "priority": []}
+{"text": "not leaving Berlin, thanks", "predicted_intent_t5": "location_proximity", "priority": []}

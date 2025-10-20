@@ -10,8 +10,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-13T15:06:02.499746",
@@ -24,8 +24,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-13T15:22:11.814369",
@@ -38,8 +38,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-13T18:10:24.176607",
@@ -80,8 +80,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-14T09:22:18.832261",
@@ -122,8 +122,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "date":"2025-10-14T11:29:39.975837",
@@ -136,8 +136,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "date":"2025-10-14T12:59:29.930191",
@@ -150,8 +150,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-15T07:02:16.400635",
@@ -192,8 +192,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-15T10:38:03.709400",
@@ -220,8 +220,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-15T15:35:17.516326",
@@ -234,8 +234,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "date":"2025-10-15T15:37:24.180438",
@@ -248,8 +248,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-16T08:53:18.301151",
@@ -262,8 +262,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "date":"2025-10-17T19:56:27.428490",
@@ -276,8 +276,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "date":"2025-10-17T19:56:50.800317",
@@ -290,7 +290,7 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   }
 ]

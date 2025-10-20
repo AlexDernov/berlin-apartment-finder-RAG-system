@@ -8,8 +8,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Looking for something below 1500 euros",
@@ -44,8 +44,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Looking for a furnished apartment in Berlin",
@@ -56,8 +56,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Searching for an apartment with dishwasher",
@@ -68,8 +68,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":"I want to live in a safe area near parks",
@@ -92,8 +92,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":"I want to live in a quiet area near cafes",
@@ -116,8 +116,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"A flat with 1 bedroom",
@@ -140,8 +140,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Searching for an apartment with parking",
@@ -176,8 +176,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Family-friendly area with access to kindergarten",
@@ -188,8 +188,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Apartment in Kreuzberg",
@@ -212,8 +212,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":"Looking for something below 1000 euros",
@@ -224,8 +224,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"A flat with 4 rooms",
@@ -236,8 +236,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Need a place close to my office",
@@ -248,59 +248,11 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":"Need a place close to public transport",
-    "intent":"location_proximity",
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":"Searching for an apartment with elevator",
-    "intent":"feature_request",
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":"Family-friendly area with access to schools",
-    "intent":"family_needs",
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":"I want to live in a green area near parks",
-    "intent":"environment_preference",
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":"Need a place close to university",
     "intent":"location_proximity",
     "budget_eur":null,
     "travel_time_min":null,
@@ -312,6 +264,54 @@
     "district":"Steglitz-Zehlendorf"
   },
   {
+    "text":"Searching for an apartment with elevator",
+    "intent":"feature_request",
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":"Family-friendly area with access to schools",
+    "intent":"family_needs",
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":"I want to live in a green area near parks",
+    "intent":"environment_preference",
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":"Need a place close to university",
+    "intent":"location_proximity",
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
     "text":"Searching for an apartment with garden",
     "intent":"feature_request",
     "budget_eur":null,
@@ -320,8 +320,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Need a place close to Alexanderplatz",
@@ -332,8 +332,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"A flat with 3 rooms",
@@ -344,8 +344,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Apartment in Friedrichshain",
@@ -356,8 +356,8 @@
     "lines":[
 
     ],
-    "district_id":"11004004",
-    "district":"Charlottenburg-Wilmersdorf"
+    "district_id":"11003003",
+    "district":"Pankow"
   },
   {
     "text":"Looking for something below 1200 euros",
@@ -392,8 +392,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Need a place close to U-Bahn",
@@ -416,8 +416,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"I want to live in a lively area near forest",
@@ -428,8 +428,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"Apartment in Prenzlauer Berg",
@@ -452,8 +452,8 @@
     "lines":[
 
     ],
-    "district_id":"11007007",
-    "district":"Tempelhof-Schöneberg"
+    "district_id":"11008008",
+    "district":"Neukölln"
   },
   {
     "text":"I want to live in a green area near water",
@@ -464,8 +464,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"I want to live in a quiet area near water",
@@ -476,8 +476,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":"I want to live in a green area near cafes",
@@ -512,8 +512,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":"I want to live in a safe area near water",
@@ -2576,8 +2576,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2600,8 +2600,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2624,8 +2624,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2636,8 +2636,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2660,8 +2660,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2696,8 +2696,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2720,8 +2720,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2732,8 +2732,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2744,8 +2744,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2768,8 +2768,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2780,8 +2780,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2792,8 +2792,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2804,8 +2804,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2816,8 +2816,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -2828,8 +2828,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2840,8 +2840,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2852,8 +2852,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2876,8 +2876,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2888,8 +2888,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2912,8 +2912,20 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2936,8 +2948,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2948,20 +2960,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2972,8 +2972,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -2984,8 +2984,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -2996,8 +2996,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3008,8 +3008,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3020,8 +3020,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3032,8 +3032,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3056,8 +3056,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3068,8 +3068,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3092,8 +3092,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3104,8 +3104,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3116,8 +3116,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
   },
   {
     "text":null,
@@ -3140,8 +3140,8 @@
     "lines":[
 
     ],
-    "district_id":"11007007",
-    "district":"Tempelhof-Schöneberg"
+    "district_id":"11008008",
+    "district":"Neukölln"
   },
   {
     "text":null,
@@ -3164,8 +3164,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3188,8 +3188,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3200,8 +3200,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3212,8 +3212,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3260,8 +3260,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3308,8 +3308,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3320,8 +3320,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3332,8 +3332,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3344,8 +3344,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
   },
   {
     "text":null,
@@ -3356,8 +3356,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3368,8 +3368,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3416,8 +3416,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3428,8 +3428,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3452,8 +3452,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3464,8 +3464,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3476,8 +3476,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11004004",
+    "district":"Charlottenburg-Wilmersdorf"
   },
   {
     "text":null,
@@ -3500,8 +3500,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
   },
   {
     "text":null,
@@ -3512,8 +3512,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -3548,8 +3548,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3560,8 +3560,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3584,8 +3584,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3620,8 +3620,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3644,8 +3644,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3656,8 +3656,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3692,8 +3692,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
   },
   {
     "text":null,
@@ -3728,8 +3728,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3740,32 +3740,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3788,8 +3764,32 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3812,8 +3812,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3824,8 +3824,8 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3836,8 +3836,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3860,8 +3860,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -3874,186 +3874,6 @@
     ],
     "district_id":"11009009",
     "district":"Treptow-Köpenick"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11007007",
-    "district":"Tempelhof-Schöneberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11007007",
-    "district":"Tempelhof-Schöneberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11009009",
-    "district":"Treptow-Köpenick"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11001001",
-    "district":"Mitte"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11003003",
-    "district":"Pankow"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11009009",
-    "district":"Treptow-Köpenick"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11001001",
-    "district":"Mitte"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11001001",
-    "district":"Mitte"
   },
   {
     "text":null,
@@ -4088,6 +3908,186 @@
     "lines":[
 
     ],
+    "district_id":"11008008",
+    "district":"Neukölln"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11003003",
+    "district":"Pankow"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
     "district_id":"11003003",
     "district":"Pankow"
   },
@@ -4148,8 +4148,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -4160,8 +4160,8 @@
     "lines":[
 
     ],
-    "district_id":"11006006",
-    "district":"Steglitz-Zehlendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4196,8 +4196,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
   },
   {
     "text":null,
@@ -4220,8 +4220,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -4244,8 +4244,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -4316,8 +4316,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
   },
   {
     "text":null,
@@ -4328,8 +4328,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4340,20 +4340,8 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
+    "district_id":"11004004",
+    "district":"Charlottenburg-Wilmersdorf"
   },
   {
     "text":null,
@@ -4376,128 +4364,8 @@
     "lines":[
 
     ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
     "district_id":null,
     "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11008008",
-    "district":"Neukölln"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
   },
   {
     "text":null,
@@ -4520,8 +4388,56 @@
     "lines":[
 
     ],
-    "district_id":"11008008",
-    "district":"Neukölln"
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11004004",
+    "district":"Charlottenburg-Wilmersdorf"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4534,6 +4450,162 @@
     ],
     "district_id":"11002002",
     "district":"Friedrichshain-Kreuzberg"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11006006",
+    "district":"Steglitz-Zehlendorf"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11008008",
+    "district":"Neukölln"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":null,
+    "district":null
   },
   {
     "text":null,
@@ -4580,80 +4652,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4702,30 +4702,6 @@
     ],
     "district_id":null,
     "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":null,
-    "district":null
-  },
-  {
-    "text":null,
-    "intent":null,
-    "budget_eur":null,
-    "travel_time_min":null,
-    "mode":null,
-    "lines":[
-
-    ],
-    "district_id":"11011011",
-    "district":"Lichtenberg"
   },
   {
     "text":null,
@@ -4760,8 +4736,32 @@
     "lines":[
 
     ],
-    "district_id":"11001001",
-    "district":"Mitte"
+    "district_id":null,
+    "district":null
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11009009",
+    "district":"Treptow-Köpenick"
+  },
+  {
+    "text":null,
+    "intent":null,
+    "budget_eur":null,
+    "travel_time_min":null,
+    "mode":null,
+    "lines":[
+
+    ],
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4796,8 +4796,8 @@
     "lines":[
 
     ],
-    "district_id":"11012012",
-    "district":"Reinickendorf"
+    "district_id":"11005005",
+    "district":"Spandau"
   },
   {
     "text":null,
@@ -4808,8 +4808,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -4868,8 +4868,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
@@ -4952,8 +4952,8 @@
     "lines":[
 
     ],
-    "district_id":"11002002",
-    "district":"Friedrichshain-Kreuzberg"
+    "district_id":"11007007",
+    "district":"Tempelhof-Schöneberg"
   },
   {
     "text":null,
