@@ -6,6 +6,8 @@ This directory contains scripts, data, and notebooks for the Berlin layered reco
 - Integrating T5 zero-shot intent classification (Hugging Face transformers)
 - Mapping parsed features to a priority/parameter/value/operator format for recommender logic
 - Exporting results in CSV, JSON, and JSONL formats, including correct priority field formatting
+- Added support for priority-only JSONL outputs for recommender integration
+- Improved notebook code to ensure outputs match recommender requirements (priority lists only, no extra fields)
 - Debugging and fixing DataFrame index errors in output generation
 
 ## Structure
@@ -30,7 +32,7 @@ This directory contains scripts, data, and notebooks for the Berlin layered reco
 4. **Priority Mapping**: Convert parsed features to recommender-ready priority/parameter/value/operator format using `parse_to_json.py`.
 5. **Feature Extraction**: Normalize and join parsed features with original queries for downstream recommendation.
 6. **Scoring & Recommendation**: Use scoring scripts to rank districts based on user preferences.
-7. **Output**: Save parsed and scored results to CSV, JSON, and JSONL formats, ensuring correct priority field structure for recommender integration.
+7. **Output**: Save parsed and scored results to CSV, JSON, and JSONL formats. JSONL outputs now support priority-only lists for direct recommender input, with no extra fields.
 8. **Debugging & Error Fixes**: Addressed DataFrame index mismatches and improved output reliability.
 
 ## Getting Started
