@@ -35,6 +35,20 @@ This directory contains scripts, data, and notebooks for the Berlin layered reco
 7. **Output**: Save parsed and scored results to CSV, JSON, and JSONL formats. JSONL outputs now support priority-only lists for direct recommender input, with no extra fields.
 8. **Debugging & Error Fixes**: Addressed DataFrame index mismatches and improved output reliability.
 
+## Advanced Analysis & Insights
+
+The notebook `clustering_correlation_analysis.ipynb` provides:
+- **Clustering & Dimensionality Reduction:** Groups Berlin districts by similarity using PCA, t-SNE, and UMAP, visualized with scatter plots and cluster maps.
+- **Correlation Analysis:** Computes and visualizes pairwise feature correlations to identify independent and related features.
+- **Feature Importance:** Uses tree-based models to rank features by their predictive power for cluster membership and outcomes like rent.
+- **Visualization:** Includes heatmaps, scatter plots, and bar charts to communicate findings clearly.
+
+### How This Supports the Recommender System
+- Identifies which features (e.g., travel mode, price) most strongly differentiate districts and should be prioritized in recommendations.
+- Reveals meaningful district groupings for more targeted or diverse recommendations.
+- Provides interpretable visualizations and feature rankings to guide model design and stakeholder communication.
+- Ensures recommendations are based on robust, data-driven insights.
+
 ## Getting Started
 
 - Install required Python packages (see project root for environment setup).
