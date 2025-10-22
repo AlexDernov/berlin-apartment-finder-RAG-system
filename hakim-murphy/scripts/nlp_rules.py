@@ -109,12 +109,6 @@ def parse_text(text: str, canon_index: pd.DataFrame):
     m = CURRENCY_RX.search(text); out["budget_eur"] = int(m.group(1)) if m else None
     m = TIME_RX.search(text);     out["travel_time_min"] = int(m.group(1)) if m else None
 
-    # m = EURO_RX.search(text)
-    # if m:
-    #     num = m.group(1).replace(".", "").replace(",", "")
-    #     out["filters"]["price_euro_max"] = int(num)
-
-
     mm = MODE_RX.search(text)
     if mm:
         t = mm.group(1).lower()
