@@ -1,0 +1,1237 @@
+[
+  {
+    "text":"Looking for a semi-furnished apartment in Berlin",
+    "intent":"furnishing",
+    "predicted_intent_t5":"furnishing"
+  },
+  {
+    "text":"Looking for something below 1500 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Family-friendly area with access to children’s hospital",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something below 2000 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a furnished apartment in Berlin",
+    "intent":"furnishing",
+    "predicted_intent_t5":"furnishing"
+  },
+  {
+    "text":"Searching for an apartment with dishwasher",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a safe area near parks",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment in Neukölln",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a quiet area near cafes",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something below 1800 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"A flat with 1 bedroom",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something below 800 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"Searching for an apartment with parking",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"A flat with 2 bedrooms",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Family-friendly area with access to playgrounds",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Family-friendly area with access to kindergarten",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment in Kreuzberg",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for an apartment with balcony",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something below 1000 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"A flat with 4 rooms",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to my office",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to public transport",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for an apartment with elevator",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Family-friendly area with access to schools",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a green area near parks",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to university",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for an apartment with garden",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to Alexanderplatz",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"A flat with 3 rooms",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment in Friedrichshain",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something below 1200 euros",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to S-Bahn",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment in Charlottenburg",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place close to U-Bahn",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a safe area near forest",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a lively area near forest",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment in Prenzlauer Berg",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a green area near forest",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a green area near water",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a quiet area near water",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a green area near cafes",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a safe area near cafes",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a quiet area near forest",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a safe area near water",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a quiet area near parks",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a lively area near water",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I want to live in a lively area near cafes",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a safe and quiet area with rent under 1500 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a 2-bedroom apartment near public transportation.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Any neighborhood that’s close to parks and has a local market?",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want something central but not too noisy — maybe near Kreuzberg?",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for an affordable studio in a lively part of Berlin.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a furnished flat with good internet access.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"furnishing"
+  },
+  {
+    "text":"Need a place close to both work and nature.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want to live in a district that’s walkable and family-friendly.",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need an apartment in a multicultural area with grocery stores nearby.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best area for people who enjoy cafes and reading outside.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a flat with balcony and easy parking.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment needed within 25 minutes of Alexanderplatz.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a 1-bedroom in a quiet street but central location.",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a district that’s not too touristy but still active.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"What’s a good balance between price and accessibility?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Rent must be under 1200 euros, location flexible.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Prefer a ground floor apartment with garden access.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet and green neighborhood with some shops nearby.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best value-for-money area for a single professional.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Seeking a cozy apartment that allows pets.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"furnishing"
+  },
+  {
+    "text":"We’re a family with 2 kids, need good schools and playgrounds nearby.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"family_needs"
+  },
+  {
+    "text":"Looking for a calm area close to a kindergarten and a hospital.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Affordable housing with 3 bedrooms and green spaces.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Which areas are best for raising a child in Berlin?",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a flat near a pediatrician and daycare center.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for a family-friendly district under 2000 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want to live near a zoo or large park for the kids.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a 4-room apartment close to international schools.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Safe neighborhood with community events for children?",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet district with low crime and family amenities.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment near elementary school and grocery stores.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"3-bedroom flat in a neighborhood with low traffic.",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a spacious apartment with elevator and parking.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for a green area with friendly neighbors.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need something near playgrounds and bike paths.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for duplex or maisonette for our family.",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best Berlin area for families with newborn babies?",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Prefer district with mix of nature and good schooling.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Family moving to Berlin — what’s best area for toddlers?",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet place near library and family clinic.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Coming to TU Berlin, need a flat close to campus under 1000 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a room in a shared flat near a U-Bahn station.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"What’s the cheapest area near universities with some nightlife?",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Exchange student looking for a place with fast internet and good transit.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need short-term housing for one semester near Freie Universität.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for student-friendly housing with study cafes nearby.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Prefer something in Kreuzberg or Neukölln under 800 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"Any dorm-style housing with private bathrooms?",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a furnished studio near Humboldt University.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for housing with easy access to libraries and public transport.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Affordable shared flat close to a student hub.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Coming from abroad, need simple housing with English-speaking landlord.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat needed for two students near a large supermarket.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Safe area with some nightlife and coworking spaces.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet housing but within reach of clubs and events.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Shared apartment with washing machine and good kitchen.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Any student discounts or housing cooperatives available?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Low-cost flat with heating and reliable Wi-Fi.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"unknown"
+  },
+  {
+    "text":"Studio near gym and bike-friendly streets.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Temporary room near language school in Berlin.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Relocating for work — prefer a modern apartment near Mitte with coworking spaces.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet area within 30 minutes of my office in Charlottenburg.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Prefer somewhere stylish with cafes and close to S-Bahn.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a flat near tech hubs, ideally under 1800 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"Looking for a 1-bedroom apartment near coworking spaces.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want to live near Spree and office in Friedrichshain.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Good public transport connections and low noise preferred.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Professional couple seeking a modern flat near startup scene.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Furnished apartment near Potsdamer Platz under 2000 euros.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"Flat needed with good home office setup potential.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Seeking residence with gym access or nearby park.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Must be within walking distance to office and good lunch spots.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for something pet-friendly near Mitte.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment near Berlin central station with balcony.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a clean and quiet flat for remote work.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"2-bedroom near restaurants and coworking cafes.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quick U-Bahn access to tech company offices.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat with dishwasher, elevator, and bike storage.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet professional building preferred, no student housing.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Easy commute to Alexanderplatz area preferred.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"What’s a fun district with clubs and bars but not crazy expensive?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for roommates in a lively area like Friedrichshain or Neukölln.",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a studio near good brunch places and indie cinemas.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best areas for creatives and digital nomads in Berlin?",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want to live close to nightlife but also green spaces.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Seeking cool apartment near art galleries and events.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Shared flat with other artists or designers?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for affordable housing in hip districts.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Which neighborhood is best for young professionals and social life?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat near karaoke bars and vegan food places.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for a 1-bedroom close to techno clubs.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need somewhere that hosts flea markets or local events.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want a district that’s bike-friendly and full of cafes.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet street but near a lively square or plaza.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best area to meet other expats and creatives?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat near music venues and record stores.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Studio in an old building with character.",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a flat with rooftop or shared garden for parties.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Which area mixes art, food, and culture best?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Affordable room near coworking spaces and nightlife.",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need a place with balcony and close to green areas or lakes.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for an apartment near Tempelhofer Feld or Tiergarten.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"What’s the quietest area with good hiking and biking access?",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Want to live close to nature but not too far from the city.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment needed near forest or botanical garden.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Quiet area with lots of bird songs and big trees.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need 2-bedroom with view of a park or lake.",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Best green districts with community gardens?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat near lakeside running paths or nature trails.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Place to live that feels more like countryside.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Searching for apartment near urban farming zones.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Flat with backyard or easy dog walking routes.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Need fresh air and no traffic pollution.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Which neighborhood is best for stargazing?",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Eco-friendly apartment with solar or green building features.",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Close to Berlin's water bodies like Müggelsee.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Apartment near quiet canals and walking bridges.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Looking for housing near nature reserves.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Prefer wooden floors and lots of natural light.",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Minimalist design apartment close to hiking trails.",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"can't go above 1200",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"budget is tight, like under 1000",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"max 1500 rent pls",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"not paying more than 900",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"cheaper the better, maybe like 800",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"need something below 1300",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"looking for low-rent area",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"flat under 1100 would be nice",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"money's tight, so 950 tops",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"ideally less than 1000",
+    "intent":"price_constraint",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "text":"close to my uni",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"near the s-bahn or u-bahn",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"I work in Mitte so something close",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"don't want to commute far",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"prefer something near Friedrichshain",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"gotta be near subway",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"want flat close to my office",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"close to public transport",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"metro nearby is a must",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"somewhere central or near Prenzlauer Berg",
+    "intent":"location_proximity",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need 2 beds minimum",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"one bedroom isn't enough",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"studio won't work, 2 rooms?",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"got a kid so 3 rooms maybe",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need at least 2 separate rooms",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"no shared bedroom",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"flat with 2 bedrooms",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"2.5 rooms or more",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need a small office space too",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"living room + 2 beds at least",
+    "intent":"room_requirement",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"don't wanna buy furniture",
+    "intent":"furnishing",
+    "predicted_intent_t5":"furnishing"
+  },
+  {
+    "text":"already furnished pls",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need a place with couch, bed, etc.",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"bring nothing, so furnished flat",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"move-in ready with furniture",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"don't have my own stuff",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"comes with bed, table?",
+    "intent":"furnishing",
+    "predicted_intent_t5":"room_requirement"
+  },
+  {
+    "text":"need a fully furnished apt",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"no time to furnish",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"just want it to be ready to live in",
+    "intent":"furnishing",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"gotta be kid-friendly",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"somewhere with kindergarten close",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"family of 3, quiet place?",
+    "intent":"family_needs",
+    "predicted_intent_t5":"family_needs"
+  },
+  {
+    "text":"safe area for my kid",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"have a toddler so calm area pls",
+    "intent":"family_needs",
+    "predicted_intent_t5":"feature_request"
+  },
+  {
+    "text":"no party areas, family lives here",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need nearby school",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"moving with children",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"must be okay for raising a kid",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"family-focused neighbourhood",
+    "intent":"family_needs",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"near a park or green area",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"quiet place, no street noise",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"hate busy areas",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"somewhere peaceful",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"no loud bars nearby pls",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"calm vibes only",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"want nature or river nearby",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"no noisy street",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"like to hear birds not cars",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"somewhere relaxing and chill",
+    "intent":"environment_preference",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"must have balcony",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"dishwasher please",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"really want a bathtub",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"nice view would be great",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"need elevator in building",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"want wood floors",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"air conditioning needed",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"bike storage important",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"parking would be a plus",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"pet-friendly is a must",
+    "intent":"feature_request",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"only in Berlin",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"searching in Neukölln only",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Berlin only, no suburbs",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"prefer Kreuzberg or Friedrichshain",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"not outside Berlin city",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"gotta be within Ringbahn",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Berlin Mitte area",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Charlottenburg or nearby",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"Berlin only, pls no Potsdam",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "text":"not leaving Berlin, thanks",
+    "intent":"city_filter",
+    "predicted_intent_t5":"location_proximity"
+  }
+]

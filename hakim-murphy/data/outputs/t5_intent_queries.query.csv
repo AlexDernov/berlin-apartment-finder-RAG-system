@@ -1,0 +1,248 @@
+text,intent,predicted_intent_t5
+Looking for a semi-furnished apartment in Berlin,furnishing,furnishing
+Looking for something below 1500 euros,price_constraint,location_proximity
+Family-friendly area with access to children’s hospital,family_needs,location_proximity
+Looking for something below 2000 euros,price_constraint,location_proximity
+Looking for a furnished apartment in Berlin,furnishing,furnishing
+Searching for an apartment with dishwasher,feature_request,location_proximity
+I want to live in a safe area near parks,environment_preference,location_proximity
+Apartment in Neukölln,city_filter,location_proximity
+I want to live in a quiet area near cafes,environment_preference,location_proximity
+Looking for something below 1800 euros,price_constraint,location_proximity
+A flat with 1 bedroom,room_requirement,location_proximity
+Looking for something below 800 euros,price_constraint,price_constraint
+Searching for an apartment with parking,feature_request,location_proximity
+A flat with 2 bedrooms,room_requirement,location_proximity
+Family-friendly area with access to playgrounds,family_needs,location_proximity
+Family-friendly area with access to kindergarten,family_needs,location_proximity
+Apartment in Kreuzberg,city_filter,location_proximity
+Searching for an apartment with balcony,feature_request,location_proximity
+Looking for something below 1000 euros,price_constraint,location_proximity
+A flat with 4 rooms,room_requirement,location_proximity
+Need a place close to my office,location_proximity,location_proximity
+Need a place close to public transport,location_proximity,location_proximity
+Searching for an apartment with elevator,feature_request,location_proximity
+Family-friendly area with access to schools,family_needs,location_proximity
+I want to live in a green area near parks,environment_preference,location_proximity
+Need a place close to university,location_proximity,location_proximity
+Searching for an apartment with garden,feature_request,location_proximity
+Need a place close to Alexanderplatz,location_proximity,location_proximity
+A flat with 3 rooms,room_requirement,location_proximity
+Apartment in Friedrichshain,city_filter,location_proximity
+Looking for something below 1200 euros,price_constraint,location_proximity
+Need a place close to S-Bahn,location_proximity,location_proximity
+Apartment in Charlottenburg,city_filter,location_proximity
+Need a place close to U-Bahn,location_proximity,location_proximity
+I want to live in a safe area near forest,environment_preference,location_proximity
+I want to live in a lively area near forest,environment_preference,location_proximity
+Apartment in Prenzlauer Berg,city_filter,location_proximity
+I want to live in a green area near forest,environment_preference,location_proximity
+I want to live in a green area near water,environment_preference,location_proximity
+I want to live in a quiet area near water,environment_preference,location_proximity
+I want to live in a green area near cafes,environment_preference,location_proximity
+I want to live in a safe area near cafes,environment_preference,location_proximity
+I want to live in a quiet area near forest,environment_preference,location_proximity
+I want to live in a safe area near water,environment_preference,location_proximity
+I want to live in a quiet area near parks,environment_preference,location_proximity
+I want to live in a lively area near water,environment_preference,location_proximity
+I want to live in a lively area near cafes,environment_preference,location_proximity
+Looking for a safe and quiet area with rent under 1500 euros.,price_constraint,location_proximity
+Need a 2-bedroom apartment near public transportation.,location_proximity,location_proximity
+Any neighborhood that’s close to parks and has a local market?,location_proximity,location_proximity
+Want something central but not too noisy — maybe near Kreuzberg?,location_proximity,location_proximity
+Searching for an affordable studio in a lively part of Berlin.,price_constraint,location_proximity
+Looking for a furnished flat with good internet access.,feature_request,furnishing
+Need a place close to both work and nature.,location_proximity,location_proximity
+Want to live in a district that’s walkable and family-friendly.,family_needs,location_proximity
+Need an apartment in a multicultural area with grocery stores nearby.,location_proximity,location_proximity
+Best area for people who enjoy cafes and reading outside.,feature_request,location_proximity
+Looking for a flat with balcony and easy parking.,feature_request,location_proximity
+Apartment needed within 25 minutes of Alexanderplatz.,feature_request,location_proximity
+Need a 1-bedroom in a quiet street but central location.,room_requirement,location_proximity
+Looking for a district that’s not too touristy but still active.,feature_request,location_proximity
+What’s a good balance between price and accessibility?,feature_request,location_proximity
+"Rent must be under 1200 euros, location flexible.",price_constraint,location_proximity
+Prefer a ground floor apartment with garden access.,feature_request,location_proximity
+Quiet and green neighborhood with some shops nearby.,location_proximity,location_proximity
+Best value-for-money area for a single professional.,feature_request,location_proximity
+Seeking a cozy apartment that allows pets.,feature_request,furnishing
+"We’re a family with 2 kids, need good schools and playgrounds nearby.",location_proximity,family_needs
+Looking for a calm area close to a kindergarten and a hospital.,location_proximity,location_proximity
+Affordable housing with 3 bedrooms and green spaces.,price_constraint,location_proximity
+Which areas are best for raising a child in Berlin?,family_needs,location_proximity
+Need a flat near a pediatrician and daycare center.,location_proximity,location_proximity
+Searching for a family-friendly district under 2000 euros.,price_constraint,location_proximity
+Want to live near a zoo or large park for the kids.,location_proximity,location_proximity
+Looking for a 4-room apartment close to international schools.,location_proximity,location_proximity
+Safe neighborhood with community events for children?,environment_preference,location_proximity
+Quiet district with low crime and family amenities.,environment_preference,location_proximity
+Apartment near elementary school and grocery stores.,location_proximity,location_proximity
+3-bedroom flat in a neighborhood with low traffic.,room_requirement,location_proximity
+Need a spacious apartment with elevator and parking.,feature_request,location_proximity
+Searching for a green area with friendly neighbors.,environment_preference,location_proximity
+Need something near playgrounds and bike paths.,location_proximity,location_proximity
+Looking for duplex or maisonette for our family.,family_needs,location_proximity
+Best Berlin area for families with newborn babies?,city_filter,location_proximity
+Prefer district with mix of nature and good schooling.,environment_preference,location_proximity
+Family moving to Berlin — what’s best area for toddlers?,family_needs,location_proximity
+Quiet place near library and family clinic.,location_proximity,location_proximity
+"Coming to TU Berlin, need a flat close to campus under 1000 euros.",price_constraint,location_proximity
+Looking for a room in a shared flat near a U-Bahn station.,location_proximity,location_proximity
+What’s the cheapest area near universities with some nightlife?,price_constraint,location_proximity
+Exchange student looking for a place with fast internet and good transit.,feature_request,location_proximity
+Need short-term housing for one semester near Freie Universität.,location_proximity,location_proximity
+Looking for student-friendly housing with study cafes nearby.,location_proximity,location_proximity
+Prefer something in Kreuzberg or Neukölln under 800 euros.,price_constraint,price_constraint
+Any dorm-style housing with private bathrooms?,room_requirement,location_proximity
+Need a furnished studio near Humboldt University.,location_proximity,location_proximity
+Looking for housing with easy access to libraries and public transport.,feature_request,location_proximity
+Affordable shared flat close to a student hub.,price_constraint,location_proximity
+"Coming from abroad, need simple housing with English-speaking landlord.",feature_request,location_proximity
+Flat needed for two students near a large supermarket.,location_proximity,location_proximity
+Safe area with some nightlife and coworking spaces.,environment_preference,location_proximity
+Quiet housing but within reach of clubs and events.,environment_preference,location_proximity
+Shared apartment with washing machine and good kitchen.,feature_request,location_proximity
+Any student discounts or housing cooperatives available?,feature_request,location_proximity
+Low-cost flat with heating and reliable Wi-Fi.,feature_request,unknown
+Studio near gym and bike-friendly streets.,location_proximity,location_proximity
+Temporary room near language school in Berlin.,location_proximity,location_proximity
+Relocating for work — prefer a modern apartment near Mitte with coworking spaces.,location_proximity,location_proximity
+Quiet area within 30 minutes of my office in Charlottenburg.,environment_preference,location_proximity
+Prefer somewhere stylish with cafes and close to S-Bahn.,location_proximity,location_proximity
+"Need a flat near tech hubs, ideally under 1800 euros.",price_constraint,price_constraint
+Looking for a 1-bedroom apartment near coworking spaces.,location_proximity,location_proximity
+Want to live near Spree and office in Friedrichshain.,location_proximity,location_proximity
+Good public transport connections and low noise preferred.,feature_request,location_proximity
+Professional couple seeking a modern flat near startup scene.,location_proximity,location_proximity
+Furnished apartment near Potsdamer Platz under 2000 euros.,price_constraint,price_constraint
+Flat needed with good home office setup potential.,feature_request,location_proximity
+Seeking residence with gym access or nearby park.,location_proximity,location_proximity
+Must be within walking distance to office and good lunch spots.,location_proximity,location_proximity
+Looking for something pet-friendly near Mitte.,location_proximity,location_proximity
+Apartment near Berlin central station with balcony.,location_proximity,location_proximity
+Need a clean and quiet flat for remote work.,environment_preference,location_proximity
+2-bedroom near restaurants and coworking cafes.,location_proximity,location_proximity
+Quick U-Bahn access to tech company offices.,location_proximity,location_proximity
+"Flat with dishwasher, elevator, and bike storage.",feature_request,location_proximity
+"Quiet professional building preferred, no student housing.",environment_preference,location_proximity
+Easy commute to Alexanderplatz area preferred.,location_proximity,location_proximity
+What’s a fun district with clubs and bars but not crazy expensive?,feature_request,location_proximity
+Looking for roommates in a lively area like Friedrichshain or Neukölln.,room_requirement,location_proximity
+Need a studio near good brunch places and indie cinemas.,location_proximity,location_proximity
+Best areas for creatives and digital nomads in Berlin?,city_filter,location_proximity
+Want to live close to nightlife but also green spaces.,location_proximity,location_proximity
+Seeking cool apartment near art galleries and events.,location_proximity,location_proximity
+Shared flat with other artists or designers?,feature_request,location_proximity
+Looking for affordable housing in hip districts.,price_constraint,location_proximity
+Which neighborhood is best for young professionals and social life?,feature_request,location_proximity
+Flat near karaoke bars and vegan food places.,location_proximity,location_proximity
+Looking for a 1-bedroom close to techno clubs.,location_proximity,location_proximity
+Need somewhere that hosts flea markets or local events.,feature_request,location_proximity
+Want a district that’s bike-friendly and full of cafes.,feature_request,location_proximity
+Quiet street but near a lively square or plaza.,location_proximity,location_proximity
+Best area to meet other expats and creatives?,feature_request,location_proximity
+Flat near music venues and record stores.,location_proximity,location_proximity
+Studio in an old building with character.,room_requirement,location_proximity
+Need a flat with rooftop or shared garden for parties.,feature_request,location_proximity
+"Which area mixes art, food, and culture best?",feature_request,location_proximity
+Affordable room near coworking spaces and nightlife.,price_constraint,location_proximity
+Need a place with balcony and close to green areas or lakes.,location_proximity,location_proximity
+Looking for an apartment near Tempelhofer Feld or Tiergarten.,location_proximity,location_proximity
+What’s the quietest area with good hiking and biking access?,environment_preference,location_proximity
+Want to live close to nature but not too far from the city.,location_proximity,location_proximity
+Apartment needed near forest or botanical garden.,location_proximity,location_proximity
+Quiet area with lots of bird songs and big trees.,environment_preference,location_proximity
+Need 2-bedroom with view of a park or lake.,room_requirement,location_proximity
+Best green districts with community gardens?,feature_request,location_proximity
+Flat near lakeside running paths or nature trails.,location_proximity,location_proximity
+Place to live that feels more like countryside.,feature_request,location_proximity
+Searching for apartment near urban farming zones.,location_proximity,location_proximity
+Flat with backyard or easy dog walking routes.,feature_request,location_proximity
+Need fresh air and no traffic pollution.,feature_request,location_proximity
+Which neighborhood is best for stargazing?,feature_request,location_proximity
+Eco-friendly apartment with solar or green building features.,environment_preference,location_proximity
+Close to Berlin's water bodies like Müggelsee.,location_proximity,location_proximity
+Apartment near quiet canals and walking bridges.,location_proximity,location_proximity
+Looking for housing near nature reserves.,location_proximity,location_proximity
+Prefer wooden floors and lots of natural light.,feature_request,location_proximity
+Minimalist design apartment close to hiking trails.,location_proximity,location_proximity
+can't go above 1200,price_constraint,location_proximity
+"budget is tight, like under 1000",price_constraint,price_constraint
+max 1500 rent pls,price_constraint,price_constraint
+not paying more than 900,price_constraint,location_proximity
+"cheaper the better, maybe like 800",price_constraint,price_constraint
+need something below 1300,price_constraint,location_proximity
+looking for low-rent area,price_constraint,location_proximity
+flat under 1100 would be nice,price_constraint,location_proximity
+"money's tight, so 950 tops",price_constraint,price_constraint
+ideally less than 1000,price_constraint,price_constraint
+close to my uni,location_proximity,location_proximity
+near the s-bahn or u-bahn,location_proximity,location_proximity
+I work in Mitte so something close,location_proximity,location_proximity
+don't want to commute far,location_proximity,location_proximity
+prefer something near Friedrichshain,location_proximity,location_proximity
+gotta be near subway,location_proximity,location_proximity
+want flat close to my office,location_proximity,location_proximity
+close to public transport,location_proximity,location_proximity
+metro nearby is a must,location_proximity,location_proximity
+somewhere central or near Prenzlauer Berg,location_proximity,location_proximity
+need 2 beds minimum,room_requirement,location_proximity
+one bedroom isn't enough,room_requirement,location_proximity
+"studio won't work, 2 rooms?",room_requirement,location_proximity
+got a kid so 3 rooms maybe,room_requirement,location_proximity
+need at least 2 separate rooms,room_requirement,location_proximity
+no shared bedroom,room_requirement,location_proximity
+flat with 2 bedrooms,room_requirement,location_proximity
+2.5 rooms or more,room_requirement,location_proximity
+need a small office space too,room_requirement,location_proximity
+living room + 2 beds at least,room_requirement,location_proximity
+don't wanna buy furniture,furnishing,furnishing
+already furnished pls,furnishing,location_proximity
+"need a place with couch, bed, etc.",furnishing,location_proximity
+"bring nothing, so furnished flat",furnishing,location_proximity
+move-in ready with furniture,furnishing,location_proximity
+don't have my own stuff,furnishing,location_proximity
+"comes with bed, table?",furnishing,room_requirement
+need a fully furnished apt,furnishing,location_proximity
+no time to furnish,furnishing,location_proximity
+just want it to be ready to live in,furnishing,location_proximity
+gotta be kid-friendly,family_needs,location_proximity
+somewhere with kindergarten close,family_needs,location_proximity
+"family of 3, quiet place?",family_needs,family_needs
+safe area for my kid,family_needs,location_proximity
+have a toddler so calm area pls,family_needs,feature_request
+"no party areas, family lives here",family_needs,location_proximity
+need nearby school,family_needs,location_proximity
+moving with children,family_needs,location_proximity
+must be okay for raising a kid,family_needs,location_proximity
+family-focused neighbourhood,family_needs,location_proximity
+near a park or green area,environment_preference,location_proximity
+"quiet place, no street noise",environment_preference,location_proximity
+hate busy areas,environment_preference,location_proximity
+somewhere peaceful,environment_preference,location_proximity
+no loud bars nearby pls,environment_preference,location_proximity
+calm vibes only,environment_preference,location_proximity
+want nature or river nearby,environment_preference,location_proximity
+no noisy street,environment_preference,location_proximity
+like to hear birds not cars,environment_preference,location_proximity
+somewhere relaxing and chill,environment_preference,location_proximity
+must have balcony,feature_request,location_proximity
+dishwasher please,feature_request,location_proximity
+really want a bathtub,feature_request,location_proximity
+nice view would be great,feature_request,location_proximity
+need elevator in building,feature_request,location_proximity
+want wood floors,feature_request,location_proximity
+air conditioning needed,feature_request,location_proximity
+bike storage important,feature_request,location_proximity
+parking would be a plus,feature_request,location_proximity
+pet-friendly is a must,feature_request,location_proximity
+only in Berlin,city_filter,location_proximity
+searching in Neukölln only,city_filter,location_proximity
+"Berlin only, no suburbs",city_filter,location_proximity
+prefer Kreuzberg or Friedrichshain,city_filter,location_proximity
+not outside Berlin city,city_filter,location_proximity
+gotta be within Ringbahn,city_filter,location_proximity
+Berlin Mitte area,city_filter,location_proximity
+Charlottenburg or nearby,city_filter,location_proximity
+"Berlin only, pls no Potsdam",city_filter,location_proximity
+"not leaving Berlin, thanks",city_filter,location_proximity
