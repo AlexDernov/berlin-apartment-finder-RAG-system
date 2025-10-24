@@ -1,0 +1,149 @@
+[
+  {
+    "date":"2025-10-07T15:56:52.948035",
+    "name":"Ruth",
+    "email":"ruthm.lin@gmail.com",
+    "text":"I would like to have 100m2 and price less than 1000 Euro",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-13T15:06:02.499746",
+    "name":"test",
+    "email":"test@gmail.com",
+    "text":"I would like an apartment 100 m2 and nearby transport station and restaurants",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-13T15:22:11.814369",
+    "name":"test1",
+    "email":"test",
+    "text":"I woud like an apartment less than 500 Euro",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-13T18:10:24.176607",
+    "name":"David",
+    "email":"david@webeet.io",
+    "text":"I am looking for a house, bigger than 150mr, with 3 bedrooms (At least), a garden, an officer (or a small room) and a living room. Preferably with a parking. Not city center but in a safe neighbourhood.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-13T18:11:35.790382",
+    "name":"David",
+    "email":"david@webeet.io",
+    "text":"Apartment, in city center, on ground floor (or maximum 1 floor higher). For one person. Preferably one bedrooms at least. not more than 75mr. ",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-13T18:12:26.930114",
+    "name":"David",
+    "email":"david@webeet.io",
+    "text":"I want to buy an apartment for a family, budget: ~850k euros. 4 bedrooms. Big kitchen. more than 100mr.",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "date":"2025-10-14T09:22:18.832261",
+    "name":"Heike",
+    "email":null,
+    "text":"We are an older married couple with a medium-sized dog. We would like to move to Berlin shortly before retirement and are looking for an age-appropriate house or apartment — not in the city center, but with good access to public transportation. A doctor and everyday shops such as a supermarket should be within walking distance. Parks or wooded areas should be easy to reach from the apartment or house.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-14T09:22:52.215146",
+    "name":"Heike",
+    "email":"abc@efg.com",
+    "text":"We are an older married couple with a medium-sized dog. We would like to move to Berlin shortly before retirement and are looking for an age-appropriate house or apartment — not in the city center, but with good access to public transportation. A doctor and everyday shops such as a supermarket should be within walking distance. Parks or wooded areas should be easy to reach from the apartment or house.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-14T11:29:22.877703",
+    "name":"Isabella",
+    "email":null,
+    "text":"Looking for a 3 bedroom, pet friendly apartment, with a built-in kitchen and balcony. Within walking distance to a grocery store, a park and public transport",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-14T11:29:39.975837",
+    "name":"Isabella",
+    "email":".",
+    "text":"Looking for a 3 bedroom, pet friendly apartment, with a built-in kitchen and balcony. Within walking distance to a grocery store, a park and public transport",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-14T12:59:29.930191",
+    "name":"Mindo",
+    "email":"mindo.siagiankern@gmail.com",
+    "text":"I am looking for an apartment near any university and it shouldn't be more than 39 Min to reach  with public transport",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T07:02:16.400635",
+    "name":"Anastasia",
+    "email":null,
+    "text":"Looking for 1 bedroom apt <2000 near parks",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T07:51:25.439116",
+    "name":"Michalina ",
+    "email":"michalinapacholska@gmail.com",
+    "text":"Hi , I am looking for an apartment - studio or 1 bed. Mas budget 850E warm. Ideally in Mitte or a max distance from the city center 15 min by public transport. What is important for me : close distance to a supermarket ( Kaufland or Edeka preferably) , public swimming pool in the area, close to public transort connection, area that has parks in the neigborhood , selection of restaurants in the area is a plust but not a must. ",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T10:34:15.086725",
+    "name":"Jana",
+    "email":"albi222@gmail.com",
+    "text":"I am looking for a 3 room apartment with a family friendly neighborhood. There should be a Kindergarten and an Elementary School nearby.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T10:38:03.709400",
+    "name":"Jana",
+    "email":"albi32484@gmail.com",
+    "text":"Where is the most expensive neighborhood in Berlin? I am looking for an upperclass apartment or house to live in. It should be in the middle of the city.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T10:41:18.615725",
+    "name":"Jana",
+    "email":"rioego@gmail.com",
+    "text":"I am looking for a cheap, small, one-bedroom apartment, not more than 500€ per Month,  near University in Berlin. ",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "date":"2025-10-15T15:35:17.516326",
+    "name":"Test",
+    "email":"test@mail.com",
+    "text":"My boyfriend and I am searching for a quiet apartment near by parks and nature with a fenced garden for our dog",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-15T15:37:24.180438",
+    "name":"Test",
+    "email":"test@mail.com",
+    "text":"I am searching for a tiny house in Berlin with little cafes and bakeries nearby",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-16T08:53:18.301151",
+    "name":"Ann Takamaki",
+    "email":"ann@takamaki.whatever",
+    "text":"I am looking for a cheap apartment close to the University. ",
+    "predicted_intent_t5":"price_constraint"
+  },
+  {
+    "date":"2025-10-17T19:56:27.428490",
+    "name":"Marten Zöllner",
+    "email":"biz.zoellner@gmail.com",
+    "text":"Im looking for a department close to parks, nature and good public transportation infrastructure in a family and pet freindly neighboorhood in Berlin.",
+    "predicted_intent_t5":"location_proximity"
+  },
+  {
+    "date":"2025-10-17T19:56:50.800317",
+    "name":"Marten Zöllner",
+    "email":"biz.zoellner@gmail.com",
+    "text":"Im looking for an Apartment, close to parks, nature and good public transportation infrastructure in a family and pet freindly neighboorhood in Berlin.",
+    "predicted_intent_t5":"location_proximity"
+  }
+]

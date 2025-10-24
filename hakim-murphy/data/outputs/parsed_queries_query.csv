@@ -1,0 +1,452 @@
+text,intent,budget_eur,travel_time_min,mode,lines,district_id,district
+Looking for a semi-furnished apartment in Berlin,furnishing,,,,[],11005005,Spandau
+Looking for something below 1500 euros,price_constraint,,,,[],11009009,Treptow-Köpenick
+Family-friendly area with access to children’s hospital,family_needs,2000.0,,,[],,
+Looking for something below 2000 euros,price_constraint,,,,[],11005005,Spandau
+Looking for a furnished apartment in Berlin,furnishing,,,,[],11005005,Spandau
+Searching for an apartment with dishwasher,feature_request,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a safe area near parks,environment_preference,,,,[],11008008,Neukölln
+Apartment in Neukölln,city_filter,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a quiet area near cafes,environment_preference,1800.0,,,[],,
+Looking for something below 1800 euros,price_constraint,,,,[],11005005,Spandau
+A flat with 1 bedroom,room_requirement,800.0,,,[],,
+Looking for something below 800 euros,price_constraint,,,,[],11005005,Spandau
+Searching for an apartment with parking,feature_request,,,,[],11009009,Treptow-Köpenick
+A flat with 2 bedrooms,room_requirement,,,,[],11002002,Friedrichshain-Kreuzberg
+Family-friendly area with access to playgrounds,family_needs,,,,[],11005005,Spandau
+Family-friendly area with access to kindergarten,family_needs,,,,[],11005005,Spandau
+Apartment in Kreuzberg,city_filter,,,,[],11009009,Treptow-Köpenick
+Searching for an apartment with balcony,feature_request,,,,[],11006006,Steglitz-Zehlendorf
+Looking for something below 1000 euros,price_constraint,,,,[],11005005,Spandau
+A flat with 4 rooms,room_requirement,,,,[],11005005,Spandau
+Need a place close to my office,location_proximity,,,,[],11006006,Steglitz-Zehlendorf
+Need a place close to public transport,location_proximity,,,,[],11006006,Steglitz-Zehlendorf
+Searching for an apartment with elevator,feature_request,,,,[],11006006,Steglitz-Zehlendorf
+Family-friendly area with access to schools,family_needs,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a green area near parks,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
+Need a place close to university,location_proximity,,,,[],11005005,Spandau
+Searching for an apartment with garden,feature_request,,,,[],11005005,Spandau
+Need a place close to Alexanderplatz,location_proximity,,,,[],11005005,Spandau
+A flat with 3 rooms,room_requirement,,,,[],11005005,Spandau
+Apartment in Friedrichshain,city_filter,,,,[],11003003,Pankow
+Looking for something below 1200 euros,price_constraint,,,,[],11002002,Friedrichshain-Kreuzberg
+Need a place close to S-Bahn,location_proximity,,,,[],11001001,Mitte
+Apartment in Charlottenburg,city_filter,2000.0,,,[],11005005,Spandau
+Need a place close to U-Bahn,location_proximity,,,,[],,
+I want to live in a safe area near forest,environment_preference,,,,[],11005005,Spandau
+I want to live in a lively area near forest,environment_preference,,,,[],11005005,Spandau
+Apartment in Prenzlauer Berg,city_filter,,,,[],,
+I want to live in a green area near forest,environment_preference,,,,[],11008008,Neukölln
+I want to live in a green area near water,environment_preference,1800.0,,,[],11005005,Spandau
+I want to live in a quiet area near water,environment_preference,,,bike,[],11005005,Spandau
+I want to live in a green area near cafes,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a safe area near cafes,environment_preference,,,,[],,
+I want to live in a quiet area near forest,environment_preference,,,,[],11006006,Steglitz-Zehlendorf
+I want to live in a safe area near water,environment_preference,,,,,,
+I want to live in a quiet area near parks,environment_preference,,,,,,
+I want to live in a lively area near water,environment_preference,,,,,,
+I want to live in a lively area near cafes,environment_preference,,,,,,
+Looking for a safe and quiet area with rent under 1500 euros.,price_constraint,,,,,,
+Need a 2-bedroom apartment near public transportation.,location_proximity,,,,,,
+Any neighborhood that’s close to parks and has a local market?,location_proximity,,,,,,
+Want something central but not too noisy — maybe near Kreuzberg?,location_proximity,,,,,,
+Searching for an affordable studio in a lively part of Berlin.,price_constraint,,,,,,
+Looking for a furnished flat with good internet access.,feature_request,,,,,,
+Need a place close to both work and nature.,location_proximity,,,,,,
+Want to live in a district that’s walkable and family-friendly.,family_needs,,,,,,
+Need an apartment in a multicultural area with grocery stores nearby.,location_proximity,,,,,,
+Best area for people who enjoy cafes and reading outside.,feature_request,,,,,,
+Looking for a flat with balcony and easy parking.,feature_request,,,,,,
+Apartment needed within 25 minutes of Alexanderplatz.,feature_request,,,,,,
+Need a 1-bedroom in a quiet street but central location.,room_requirement,,,,,,
+Looking for a district that’s not too touristy but still active.,feature_request,,,,,,
+What’s a good balance between price and accessibility?,feature_request,,,,,,
+"Rent must be under 1200 euros, location flexible.",price_constraint,,,,,,
+Prefer a ground floor apartment with garden access.,feature_request,,,,,,
+Quiet and green neighborhood with some shops nearby.,location_proximity,,,,,,
+Best value-for-money area for a single professional.,feature_request,,,,,,
+Seeking a cozy apartment that allows pets.,feature_request,,,,,,
+"We’re a family with 2 kids, need good schools and playgrounds nearby.",location_proximity,,,,,,
+Looking for a calm area close to a kindergarten and a hospital.,location_proximity,,,,,,
+Affordable housing with 3 bedrooms and green spaces.,price_constraint,,,,,,
+Which areas are best for raising a child in Berlin?,family_needs,,,,,,
+Need a flat near a pediatrician and daycare center.,location_proximity,,,,,,
+Searching for a family-friendly district under 2000 euros.,price_constraint,,,,,,
+Want to live near a zoo or large park for the kids.,location_proximity,,,,,,
+Looking for a 4-room apartment close to international schools.,location_proximity,,,,,,
+Safe neighborhood with community events for children?,environment_preference,,,,,,
+Quiet district with low crime and family amenities.,environment_preference,,,,,,
+Apartment near elementary school and grocery stores.,location_proximity,,,,,,
+3-bedroom flat in a neighborhood with low traffic.,room_requirement,,,,,,
+Need a spacious apartment with elevator and parking.,feature_request,,,,,,
+Searching for a green area with friendly neighbors.,environment_preference,,,,,,
+Need something near playgrounds and bike paths.,location_proximity,,,,,,
+Looking for duplex or maisonette for our family.,family_needs,,,,,,
+Best Berlin area for families with newborn babies?,city_filter,,,,,,
+Prefer district with mix of nature and good schooling.,environment_preference,,,,,,
+Family moving to Berlin — what’s best area for toddlers?,family_needs,,,,,,
+Quiet place near library and family clinic.,location_proximity,,,,,,
+"Coming to TU Berlin, need a flat close to campus under 1000 euros.",price_constraint,,,,,,
+Looking for a room in a shared flat near a U-Bahn station.,location_proximity,,,,,,
+What’s the cheapest area near universities with some nightlife?,price_constraint,,,,,,
+Exchange student looking for a place with fast internet and good transit.,feature_request,,,,,,
+Need short-term housing for one semester near Freie Universität.,location_proximity,,,,,,
+Looking for student-friendly housing with study cafes nearby.,location_proximity,,,,,,
+Prefer something in Kreuzberg or Neukölln under 800 euros.,price_constraint,,,,,,
+Any dorm-style housing with private bathrooms?,room_requirement,,,,,,
+Need a furnished studio near Humboldt University.,location_proximity,,,,,,
+Looking for housing with easy access to libraries and public transport.,feature_request,,,,,,
+Affordable shared flat close to a student hub.,price_constraint,,,,,,
+"Coming from abroad, need simple housing with English-speaking landlord.",feature_request,,,,,,
+Flat needed for two students near a large supermarket.,location_proximity,,,,,,
+Safe area with some nightlife and coworking spaces.,environment_preference,,,,,,
+Quiet housing but within reach of clubs and events.,environment_preference,,,,,,
+Shared apartment with washing machine and good kitchen.,feature_request,,,,,,
+Any student discounts or housing cooperatives available?,feature_request,,,,,,
+Low-cost flat with heating and reliable Wi-Fi.,feature_request,,,,,,
+Studio near gym and bike-friendly streets.,location_proximity,,,,,,
+Temporary room near language school in Berlin.,location_proximity,,,,,,
+Relocating for work — prefer a modern apartment near Mitte with coworking spaces.,location_proximity,,,,,,
+Quiet area within 30 minutes of my office in Charlottenburg.,environment_preference,,,,,,
+Prefer somewhere stylish with cafes and close to S-Bahn.,location_proximity,,,,,,
+"Need a flat near tech hubs, ideally under 1800 euros.",price_constraint,,,,,,
+Looking for a 1-bedroom apartment near coworking spaces.,location_proximity,,,,,,
+Want to live near Spree and office in Friedrichshain.,location_proximity,,,,,,
+Good public transport connections and low noise preferred.,feature_request,,,,,,
+Professional couple seeking a modern flat near startup scene.,location_proximity,,,,,,
+Furnished apartment near Potsdamer Platz under 2000 euros.,price_constraint,,,,,,
+Flat needed with good home office setup potential.,feature_request,,,,,,
+Seeking residence with gym access or nearby park.,location_proximity,,,,,,
+Must be within walking distance to office and good lunch spots.,location_proximity,,,,,,
+Looking for something pet-friendly near Mitte.,location_proximity,,,,,,
+Apartment near Berlin central station with balcony.,location_proximity,,,,,,
+Need a clean and quiet flat for remote work.,environment_preference,,,,,,
+2-bedroom near restaurants and coworking cafes.,location_proximity,,,,,,
+Quick U-Bahn access to tech company offices.,location_proximity,,,,,,
+"Flat with dishwasher, elevator, and bike storage.",feature_request,,,,,,
+"Quiet professional building preferred, no student housing.",environment_preference,,,,,,
+Easy commute to Alexanderplatz area preferred.,location_proximity,,,,,,
+What’s a fun district with clubs and bars but not crazy expensive?,feature_request,,,,,,
+Looking for roommates in a lively area like Friedrichshain or Neukölln.,room_requirement,,,,,,
+Need a studio near good brunch places and indie cinemas.,location_proximity,,,,,,
+Best areas for creatives and digital nomads in Berlin?,city_filter,,,,,,
+Want to live close to nightlife but also green spaces.,location_proximity,,,,,,
+Seeking cool apartment near art galleries and events.,location_proximity,,,,,,
+Shared flat with other artists or designers?,feature_request,,,,,,
+Looking for affordable housing in hip districts.,price_constraint,,,,,,
+Which neighborhood is best for young professionals and social life?,feature_request,,,,,,
+Flat near karaoke bars and vegan food places.,location_proximity,,,,,,
+Looking for a 1-bedroom close to techno clubs.,location_proximity,,,,,,
+Need somewhere that hosts flea markets or local events.,feature_request,,,,,,
+Want a district that’s bike-friendly and full of cafes.,feature_request,,,,,,
+Quiet street but near a lively square or plaza.,location_proximity,,,,,,
+Best area to meet other expats and creatives?,feature_request,,,,,,
+Flat near music venues and record stores.,location_proximity,,,,,,
+Studio in an old building with character.,room_requirement,,,,,,
+Need a flat with rooftop or shared garden for parties.,feature_request,,,,,,
+"Which area mixes art, food, and culture best?",feature_request,,,,,,
+Affordable room near coworking spaces and nightlife.,price_constraint,,,,,,
+Need a place with balcony and close to green areas or lakes.,location_proximity,,,,,,
+Looking for an apartment near Tempelhofer Feld or Tiergarten.,location_proximity,,,,,,
+What’s the quietest area with good hiking and biking access?,environment_preference,,,,,,
+Want to live close to nature but not too far from the city.,location_proximity,,,,,,
+Apartment needed near forest or botanical garden.,location_proximity,,,,,,
+Quiet area with lots of bird songs and big trees.,environment_preference,,,,,,
+Need 2-bedroom with view of a park or lake.,room_requirement,,,,,,
+Best green districts with community gardens?,feature_request,,,,,,
+Flat near lakeside running paths or nature trails.,location_proximity,,,,,,
+Place to live that feels more like countryside.,feature_request,,,,,,
+Searching for apartment near urban farming zones.,location_proximity,,,,,,
+Flat with backyard or easy dog walking routes.,feature_request,,,,,,
+Need fresh air and no traffic pollution.,feature_request,,,,,,
+Which neighborhood is best for stargazing?,feature_request,,,,,,
+Eco-friendly apartment with solar or green building features.,environment_preference,,,,,,
+Close to Berlin's water bodies like Müggelsee.,location_proximity,,,,,,
+Apartment near quiet canals and walking bridges.,location_proximity,,,,,,
+Looking for housing near nature reserves.,location_proximity,,,,,,
+Prefer wooden floors and lots of natural light.,feature_request,,,,,,
+Minimalist design apartment close to hiking trails.,location_proximity,,,,,,
+can't go above 1200,price_constraint,,,,,,
+"budget is tight, like under 1000",price_constraint,,,,,,
+max 1500 rent pls,price_constraint,,,,,,
+not paying more than 900,price_constraint,,,,,,
+"cheaper the better, maybe like 800",price_constraint,,,,,,
+need something below 1300,price_constraint,,,,,,
+looking for low-rent area,price_constraint,,,,,,
+flat under 1100 would be nice,price_constraint,,,,,,
+"money's tight, so 950 tops",price_constraint,,,,,,
+ideally less than 1000,price_constraint,,,,,,
+close to my uni,location_proximity,,,,,,
+near the s-bahn or u-bahn,location_proximity,,,,,,
+I work in Mitte so something close,location_proximity,,,,,,
+don't want to commute far,location_proximity,,,,,,
+prefer something near Friedrichshain,location_proximity,,,,,,
+gotta be near subway,location_proximity,,,,,,
+want flat close to my office,location_proximity,,,,,,
+close to public transport,location_proximity,,,,,,
+metro nearby is a must,location_proximity,,,,,,
+somewhere central or near Prenzlauer Berg,location_proximity,,,,,,
+need 2 beds minimum,room_requirement,,,,,,
+one bedroom isn't enough,room_requirement,,,,,,
+"studio won't work, 2 rooms?",room_requirement,,,,,,
+got a kid so 3 rooms maybe,room_requirement,,,,,,
+need at least 2 separate rooms,room_requirement,,,,,,
+no shared bedroom,room_requirement,,,,,,
+flat with 2 bedrooms,room_requirement,,,,,,
+2.5 rooms or more,room_requirement,,,,,,
+need a small office space too,room_requirement,,,,,,
+living room + 2 beds at least,room_requirement,,,,,,
+don't wanna buy furniture,furnishing,,,,,,
+already furnished pls,furnishing,,,,,,
+"need a place with couch, bed, etc.",furnishing,,,,,,
+"bring nothing, so furnished flat",furnishing,,,,,,
+move-in ready with furniture,furnishing,,,,,,
+don't have my own stuff,furnishing,,,,,,
+"comes with bed, table?",furnishing,,,,,,
+need a fully furnished apt,furnishing,,,,,,
+no time to furnish,furnishing,,,,,,
+just want it to be ready to live in,furnishing,,,,,,
+gotta be kid-friendly,family_needs,,,,,,
+somewhere with kindergarten close,family_needs,,,,,,
+"family of 3, quiet place?",family_needs,,,,,,
+safe area for my kid,family_needs,,,,,,
+have a toddler so calm area pls,family_needs,,,,,,
+"no party areas, family lives here",family_needs,,,,,,
+need nearby school,family_needs,,,,,,
+moving with children,family_needs,,,,,,
+must be okay for raising a kid,family_needs,,,,,,
+family-focused neighbourhood,family_needs,,,,,,
+near a park or green area,environment_preference,,,,,,
+"quiet place, no street noise",environment_preference,,,,,,
+hate busy areas,environment_preference,,,,,,
+somewhere peaceful,environment_preference,,,,,,
+no loud bars nearby pls,environment_preference,,,,,,
+calm vibes only,environment_preference,,,,,,
+want nature or river nearby,environment_preference,,,,,,
+no noisy street,environment_preference,,,,,,
+like to hear birds not cars,environment_preference,,,,,,
+somewhere relaxing and chill,environment_preference,,,,,,
+must have balcony,feature_request,,,,,,
+dishwasher please,feature_request,,,,,,
+really want a bathtub,feature_request,,,,,,
+nice view would be great,feature_request,,,,,,
+need elevator in building,feature_request,,,,,,
+want wood floors,feature_request,,,,,,
+air conditioning needed,feature_request,,,,,,
+bike storage important,feature_request,,,,,,
+parking would be a plus,feature_request,,,,,,
+pet-friendly is a must,feature_request,,,,,,
+only in Berlin,city_filter,,,,,,
+searching in Neukölln only,city_filter,,,,,,
+"Berlin only, no suburbs",city_filter,,,,,,
+prefer Kreuzberg or Friedrichshain,city_filter,,,,,,
+not outside Berlin city,city_filter,,,,,,
+gotta be within Ringbahn,city_filter,,,,,,
+Berlin Mitte area,city_filter,,,,,,
+Charlottenburg or nearby,city_filter,,,,,,
+"Berlin only, pls no Potsdam",city_filter,,,,,,
+"not leaving Berlin, thanks",city_filter,,,,,,
+,,1500.0,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,1000.0,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,1200.0,,,[],,
+,,,,transit,[],11005005,Spandau
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,transit,[],11005005,Spandau
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11003003,Pankow
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,1500.0,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,1200.0,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,bike,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11008008,Neukölln
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,1000.0,,,[],11009009,Treptow-Köpenick
+,,,,transit,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,transit,[],11005005,Spandau
+,,,,,[],,
+,,800.0,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,bike,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11001001,Mitte
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,transit,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,2000.0,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11001001,Mitte
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,transit,[],11009009,Treptow-Köpenick
+,,,,bike,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],11001001,Mitte
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11003003,Pankow
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11005005,Spandau
+,,,,,[],11008008,Neukölln
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11008008,Neukölln
+,,,,,[],11008008,Neukölln
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11003003,Pankow
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11003003,Pankow
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,transit,[],11009009,Treptow-Köpenick
+,,,,,[],11001001,Mitte
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11003003,Pankow
+,,,,,[],11003003,Pankow
+,,,,,[],,
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11005005,Spandau
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],,
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11006006,Steglitz-Zehlendorf
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],,
+,,,,,[],11008008,Neukölln
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],,
+,,,,,[],11009009,Treptow-Köpenick
+,,,,,[],11005005,Spandau
+,,,,,[],,
+,,,,,[],,
+,,,,,[],11005005,Spandau
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],,
+,,,,,[],,
+,,,,bike,[],,
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11003003,Pankow
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],11008008,Neukölln
+,,,,,[],,
+,,,,,[],11002002,Friedrichshain-Kreuzberg
+,,,,,[],,
+,,,,,[],11007007,Tempelhof-Schöneberg
+,,,,,[],11001001,Mitte
+,,,,,[],11004004,Charlottenburg-Wilmersdorf
+,,,,,[],,
+,,,,,[],,
