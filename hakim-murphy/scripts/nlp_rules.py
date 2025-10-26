@@ -1,3 +1,4 @@
+from pydoc import text
 import pandas as pd
 import re
 from difflib import get_close_matches
@@ -32,6 +33,7 @@ CURRENCY_RX = re.compile(r'(?:unter|<=|<|≤|max\.?|bis|under|less than)?\s*(\d{
 TIME_RX     = re.compile(r'(\d{1,2})\s*(-|\s*)?(?:min|minute|minuten)\b', re.I)
 MODE_RX     = re.compile(r'\b(bike|fahrrad|rad|walk|zu fu[ßss]|transit|u-bahn|s-bahn|bus)\b', re.I)
 LINE_RX     = re.compile(r'\b(U\d|S\d{1,2})\b', re.I)
+AMENITY_RX = re.compile(r"\b(malls?|pools?|schools?|shopping)\b", re.I)
 
 def _norm(s: str) -> str:
     if not isinstance(s, str): return ""
@@ -48,6 +50,9 @@ def load_canonical(path: str):
         for k in keys:
             idx.append({"key": k, "district": r["district"], "district_id": r["district_id"]})
     return df, pd.DataFrame(idx).drop_duplicates()
+
+def extract_amenities(text):
+    return AMENITY_RX.findall(text) if isinstance(text, str) else []
 
 def match_district(text: str, canon_index: pd.DataFrame, fuzzy_cutoff: float = 0.84):
     if not isinstance(text, str) or not text.strip():
