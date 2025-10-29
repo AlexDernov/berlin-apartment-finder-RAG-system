@@ -1,0 +1,5 @@
+[{"priority": 1, "parameter": "district", "value": "Spandau", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 800, "operator": "<="}]
+[{"priority": 1, "parameter": "district", "value": "Friedrichshain-Kreuzberg", "operator": "=="}]
+[{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]
+[{"priority": 1, "parameter": "district", "value": "Neukölln", "operator": "=="}]
+[{"priority": 1, "parameter": "district", "value": "Pankow", "operator": "=="}]

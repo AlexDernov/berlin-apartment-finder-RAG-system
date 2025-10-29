@@ -1,0 +1,5 @@
+[{"priority": 1, "parameter": "district", "value": "11002002", "operator": "=="}, {"priority": 2, "parameter": "travel_time_min", "value": 10, "operator": "<="}, {"priority": 3, "parameter": "lines", "value": ["U8"], "operator": "in"}]
+[{"priority": 1, "parameter": "district", "value": "11008008", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 1200, "operator": "<="}]
+[{"priority": 1, "parameter": "district", "value": "11001001", "operator": "=="}, {"priority": 2, "parameter": "price", "value": 2000, "operator": "<="}]
+[{"priority": 1, "parameter": "district", "value": "11002002", "operator": "=="}]
+[{"priority": 1, "parameter": "travel_time_min", "value": 8, "operator": "<="}]
