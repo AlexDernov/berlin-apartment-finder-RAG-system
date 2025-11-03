@@ -1,0 +1,219 @@
+[
+  {
+    "filters": {
+      "price_euro_max": null,
+      "rooms_min": null,
+      "surface_m2_min": null,
+      "district_ids": [
+        "11002002"
+      ],
+      "neighborhood_like": [
+        "Friedrichshain-Kreuzberg"
+      ],
+      "max_dist": {
+        "green_space_km": 0.6,
+        "s_u_stop_km": 2.5
+      },
+      "min_counts": {
+        "green_spaces_within_1km": 1,
+        "s_u_stops_within_2km": 1
+      }
+    },
+    "weights": {
+      "transit": 0.25,
+      "green": 0.25,
+      "schools": 0.0,
+      "quiet": 0.3,
+      "nightlife": 0.0,
+      "cafes": 0.0
+    },
+    "meta": {
+      "mode": null,
+      "travel_time_min": 10,
+      "lines": [
+        "U8"
+      ],
+      "priorities": {
+        "budget": 1,
+        "rooms": 1,
+        "size": 1,
+        "transit": 2,
+        "green": 3,
+        "schools": 1,
+        "quiet": 2,
+        "nightlife": 1,
+        "cafes": 1
+      },
+      "confidence": 0.85,
+      "schema_version": "1.0.0"
+    }
+  },
+  {
+    "filters": {
+      "price_euro_max": 1200,
+      "rooms_min": 2,
+      "surface_m2_min": 55,
+      "district_ids": [
+        "11008008"
+      ],
+      "neighborhood_like": [
+        "Neukölln"
+      ],
+      "max_dist": {
+        "school_km": 0.8
+      },
+      "min_counts": {
+        "schools_within_1km": 1
+      }
+    },
+    "weights": {
+      "transit": 0.0,
+      "green": 0.0,
+      "schools": 0.25,
+      "quiet": 0.0,
+      "nightlife": 0.0,
+      "cafes": 0.0
+    },
+    "meta": {
+      "mode": null,
+      "travel_time_min": null,
+      "lines": [],
+      "priorities": {
+        "budget": 3,
+        "rooms": 3,
+        "size": 3,
+        "transit": 1,
+        "green": 1,
+        "schools": 3,
+        "quiet": 1,
+        "nightlife": 1,
+        "cafes": 1
+      },
+      "confidence": 0.99,
+      "schema_version": "1.0.0"
+    }
+  },
+  {
+    "filters": {
+      "price_euro_max": 2000,
+      "rooms_min": null,
+      "surface_m2_min": null,
+      "district_ids": [
+        "11001001"
+      ],
+      "neighborhood_like": [
+        "Mitte"
+      ],
+      "max_dist": {},
+      "min_counts": {}
+    },
+    "weights": {
+      "transit": 0.0,
+      "green": 0.0,
+      "schools": 0.0,
+      "quiet": 0.0,
+      "nightlife": 0.0,
+      "cafes": 0.0
+    },
+    "meta": {
+      "mode": null,
+      "travel_time_min": null,
+      "lines": [],
+      "priorities": {
+        "budget": 3,
+        "rooms": 1,
+        "size": 1,
+        "transit": 1,
+        "green": 1,
+        "schools": 1,
+        "quiet": 1,
+        "nightlife": 1,
+        "cafes": 1
+      },
+      "confidence": 0.35,
+      "schema_version": "1.0.0"
+    }
+  },
+  {
+    "filters": {
+      "price_euro_max": null,
+      "rooms_min": 3,
+      "surface_m2_min": 70,
+      "district_ids": [
+        "11002002"
+      ],
+      "neighborhood_like": [
+        "Friedrichshain-Kreuzberg"
+      ],
+      "max_dist": {
+        "green_space_km": 0.6
+      },
+      "min_counts": {
+        "green_spaces_within_1km": 1
+      }
+    },
+    "weights": {
+      "transit": 0.0,
+      "green": 0.25,
+      "schools": 0.25,
+      "quiet": 0.0,
+      "nightlife": 0.0,
+      "cafes": 0.25
+    },
+    "meta": {
+      "mode": null,
+      "travel_time_min": null,
+      "lines": [],
+      "priorities": {
+        "budget": 1,
+        "rooms": 3,
+        "size": 3,
+        "transit": 1,
+        "green": 3,
+        "schools": 1,
+        "quiet": 1,
+        "nightlife": 1,
+        "cafes": 1
+      },
+      "confidence": 0.9,
+      "schema_version": "1.0.0"
+    }
+  },
+  {
+    "filters": {
+      "price_euro_max": null,
+      "rooms_min": null,
+      "surface_m2_min": null,
+      "district_ids": [],
+      "neighborhood_like": [],
+      "max_dist": {},
+      "min_counts": {}
+    },
+    "weights": {
+      "transit": 0.0,
+      "green": 0.0,
+      "schools": 0.0,
+      "quiet": 0.25,
+      "nightlife": 0.0,
+      "cafes": 0.25
+    },
+    "meta": {
+      "mode": null,
+      "travel_time_min": 8,
+      "lines": [],
+      "priorities": {
+        "budget": 1,
+        "rooms": 1,
+        "size": 1,
+        "transit": 1,
+        "green": 1,
+        "schools": 1,
+        "quiet": 2,
+        "nightlife": 1,
+        "cafes": 1
+      },
+      "confidence": 0.3,
+      "schema_version": "1.0.0"
+    }
+  }
+]
