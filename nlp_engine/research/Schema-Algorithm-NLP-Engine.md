@@ -194,7 +194,7 @@ classical NLP feature engineering.
 
 
 ### Step 5a: Rule-based Entity Extraction
-**Input:** Cleaned text from  step 1
+**Input:** tokenized and fine-tuned T5 from step 2b and step 4
 
 **Output:** Dictionary of clear entities
 
