@@ -252,34 +252,47 @@ T5 (Text-to-Text Transfer Transformer) is selected as the core model because it 
 ✅**Unified text-to-text paradigm**
 We don’t need separate models for:
 classification (intent)
+
 entity extraction
+
 normalization
+
 response formatting
 
 T5 handles them all as a single generative task.
 
 ✅**Perfect for structured output**
 T5 has strong performance in tasks that require:
+
 schema-bounded responses
+
 structured text like JSON
+
 long-form reasoning over inputs
 
 This makes it easier to ensure the output fits our housing search JSON template.
 
 ✅**Context-aware understanding**
 Housing queries often include nuance:
+
 "somewhere near the city center"
+
 "affordable but modern"
+
 "2 beds or maybe 3 if in suburbs"
 
 ✅**Efficient fine-tuning (LoRA-friendly)**
 We can customize T5 on a domain-specific housing dataset using LoRA adapters, which means:
+
 No full retraining
+
 Low compute cost
+
 Fast iteration cycles
 
 ✅**Robust multilingual capability**
-T5-base and multilingual variants help cover housing markets and user populations across languages (e.g., English + German, CN→EN future extension).
+T5-base and multilingual variants help cover housing markets and user populations across languages 
+(e.g., English + German, CN→EN future extension).
 
 # 🎯  **Bottom Line** 
 | Challenge                    | Solution in your design      |
