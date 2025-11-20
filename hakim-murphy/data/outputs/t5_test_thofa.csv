@@ -1,6 +1,0 @@
-text,predicted_intent_t5
-"Looking for a shared apartment in Berlin, rent should be under 800 euros, preferably on the first floor, close to metro, and pets must be allowed.",location_proximity
-I need a furnished 3-room flat with at least 70 m2 in Friedrichshain. Prefer a quiet and green area.,location_proximity
-"We’re a family with two kids looking for an apartment near schools and playgrounds, with a garden and storage room, for long-term rent.",location_proximity
-"Need a temporary flat near public transportation in Neukölln, with balcony, on a higher floor, budget max 1000.",location_proximity
-Is there a dog friendly 2-room apartment available in Berlin with more than 50m2 and a garage?,location_proximity
