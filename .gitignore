@@ -1,0 +1,16 @@
+# Secrets / local env
+.env
+*.env
+
+# Python virtual env
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
