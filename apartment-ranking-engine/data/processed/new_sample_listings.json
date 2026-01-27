@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "STU_330_11_12459",
+    "type": "Studio",
+    "price": 330,
+    "rooms": 1.0,
+    "area_m2": 11.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Ostendstraße",
+      "house_number": null,
+      "neighborhood": "Oberschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12459",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.457292,
+      "lon": 13.535161
+    },
+    "url": "https://www.immowelt.de/expose/ed95cecb-f398-4c58-beed-255362d5e0cb?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D16&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1499_61_13189BM",
+    "type": "Wohnung",
+    "price": 1499,
+    "rooms": 2.0,
+    "area_m2": 61.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Talstraße",
+      "house_number": "3",
+      "neighborhood": "Pankow",
+      "district": "Pankow",
+      "postal_code": "13189",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.554934,
+      "lon": 13.426073
+    },
+    "url": "https://www.immowelt.de/expose/147b2e96-d54f-46cd-80e8-1f27bd389f99?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D3&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1556_60_10551",
+    "type": "Wohnung",
+    "price": 1556,
+    "rooms": 2.0,
+    "area_m2": 60.0,
+    "floor": 3.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Moabit",
+      "district": "Mitte",
+      "postal_code": "10551",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.530914,
+      "lon": 13.336447
+    },
+    "url": "https://www.immowelt.de/expose/4dc25a2b-5fe7-4709-8d0b-e00ee8342de4?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WG_540_14_10365",
+    "type": "WG",
+    "price": 540,
+    "rooms": null,
+    "area_m2": 14.0,
+    "floor": 3.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Friedrichsfelde",
+      "district": "Lichtenberg",
+      "postal_code": "10365",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.501554,
+      "lon": 13.531267
+    },
+    "url": "https://www.immowelt.de/expose/80dc7d2f-5913-4ed0-8696-0877225f546f?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D48&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_1100_70_13359",
+    "type": "Wohnung",
+    "price": 1100,
+    "rooms": 1.5,
+    "area_m2": 70.0,
+    "floor": 5.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Gesundbrunnen",
+      "district": "Mitte",
+      "postal_code": "13359",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.540954,
+      "lon": 13.370356
+    },
+    "url": "https://www.immowelt.de/expose/252yds3cnv22?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D46&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_820_21_12157",
+    "type": "Wohnung",
+    "price": 820,
+    "rooms": 1.0,
+    "area_m2": 21.0,
+    "floor": 4.0,
+    "location": {
+      "street": "Rubens Straße",
+      "house_number": "54",
+      "neighborhood": "Schöneberg",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12157",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.470837,
+      "lon": 13.343455
+    },
+    "url": "https://www.immowelt.de/expose/53d37ad4-c964-43c1-81ca-d78ff81cb435?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D11&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_3050_189_12165",
+    "type": "Wohnung",
+    "price": 3050,
+    "rooms": 5.0,
+    "area_m2": 189.0,
+    "floor": 2.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Lankwitz",
+      "district": "Steglitz-Zehlendorf",
+      "postal_code": "12165",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.438785,
+      "lon": 13.342063
+    },
+    "url": "https://www.immowelt.de/expose/256tcm5a7ewe?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2070_109_13629",
+    "type": "Wohnung",
+    "price": 2070,
+    "rooms": 4.0,
+    "area_m2": 109.0,
+    "floor": 2.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "13629",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.503379,
+      "lon": 13.338652
+    },
+    "url": "https://www.immowelt.de/expose/17a3b035-9fc5-4f7a-82bc-e81d6229eb70?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D42&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "MAI_1600_122_12277CT",
+    "type": "Maisonette",
+    "price": 1600,
+    "rooms": 4.0,
+    "area_m2": 122.0,
+    "floor": -1.0,
+    "location": {
+      "street": "Malteserstraße",
+      "house_number": "148",
+      "neighborhood": "Marienfelde",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12277",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.418974,
+      "lon": 13.360384
+    },
+    "url": "https://www.immowelt.de/expose/5fe09de9-bade-406d-9bae-a5fef7ce6cf0?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D18&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2400_109_10437",
+    "type": "Wohnung",
+    "price": 2400,
+    "rooms": 4.0,
+    "area_m2": 109.8,
+    "floor": 1.0,
+    "location": {
+      "street": "Pappelallee",
+      "house_number": "48",
+      "neighborhood": "Prenzlauer Berg",
+      "district": "Pankow",
+      "postal_code": "10437",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.547338,
+      "lon": 13.418742
+    },
+    "url": "https://www.immowelt.de/expose/372fd69d-547f-4d3d-9bc4-58f8ae3af9c8?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D9&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_1413_62_13055",
+    "type": "Studio",
+    "price": 1413,
+    "rooms": 3.0,
+    "area_m2": 62.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Alt-Hohenschönhausen",
+      "district": "Lichtenberg",
+      "postal_code": "13055",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.541224,
+      "lon": 13.496559
+    },
+    "url": "https://www.immowelt.de/expose/45d8dc22-eb4d-451c-ae61-a3ec437d5ff9?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D35&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_500_40_12459",
+    "type": "Wohnung",
+    "price": 500,
+    "rooms": 2.0,
+    "area_m2": 40.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Oberschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12459",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.468305,
+      "lon": 13.514753
+    },
+    "url": "https://www.immowelt.de/expose/25vvxhj7sspa?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D46&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_1705_55_10179",
+    "type": "Studio",
+    "price": 1705,
+    "rooms": 2.0,
+    "area_m2": 55.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10179",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.513773,
+      "lon": 13.415243
+    },
+    "url": "https://www.immowelt.de/expose/de09bf20-4693-45bb-ac0e-c4c1484658e2?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D37&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1540_73_13629",
+    "type": "Wohnung",
+    "price": 1540,
+    "rooms": 2.0,
+    "area_m2": 73.0,
+    "floor": null,
+    "location": {
+      "street": "Heinrich-Hertz-Straße",
+      "house_number": "4",
+      "neighborhood": "Siemensstadt",
+      "district": "Spandau",
+      "postal_code": "13629",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.547482,
+      "lon": 13.252228
+    },
+    "url": "https://www.immowelt.de/expose/2c33d559-a9eb-4431-beda-5c534ee87a0b?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D32&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_971_22_10179BE",
+    "type": "Studio",
+    "price": 971,
+    "rooms": 1.0,
+    "area_m2": 22.0,
+    "floor": null,
+    "location": {
+      "street": "Köpenicker Straße",
+      "house_number": "43",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10179",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.508987,
+      "lon": 13.42487
+    },
+    "url": "https://www.immowelt.de/expose/d66f1ef2-2f88-4783-86dd-508c6ce7b262?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D40&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1094_48_12619AX",
+    "type": "Wohnung",
+    "price": 1094,
+    "rooms": 2.0,
+    "area_m2": 48.6,
+    "floor": 3.0,
+    "location": {
+      "street": "Teterower Ring",
+      "house_number": "63-65",
+      "neighborhood": "Kaulsdorf-Nord",
+      "district": "Marzahn-Hellersdorf",
+      "postal_code": "12619",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.50806,
+      "lon": 13.58083
+    },
+    "url": "https://www.immowelt.de/expose/6eec2612-b01f-43e5-b4eb-14b6886d58e9?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D8&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_2100_85_10707",
+    "type": "Wohnung",
+    "price": 2100,
+    "rooms": 3.0,
+    "area_m2": 85.0,
+    "floor": 6.0,
+    "location": {
+      "street": "Brandenburgische Straße",
+      "house_number": "20",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10707",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.495518,
+      "lon": 13.308743
+    },
+    "url": "https://www.immowelt.de/expose/25nufwdbpmlp?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1400_46_10625",
+    "type": "Wohnung",
+    "price": 1400,
+    "rooms": 2.0,
+    "area_m2": 46.0,
+    "floor": 0.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10625",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.509799,
+      "lon": 13.31474
+    },
+    "url": "https://www.immowelt.de/expose/25vekdps9ny3?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D46&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_890_24_13088CA",
+    "type": "Wohnung",
+    "price": 890,
+    "rooms": 1.0,
+    "area_m2": 24.2,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13088",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.559548,
+      "lon": 13.477324
+    },
+    "url": "https://www.immowelt.de/expose/f6e0f3e3-8ba0-45bb-91ad-65ecc9700946?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D48&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2435_103_10785",
+    "type": "Wohnung",
+    "price": 2435,
+    "rooms": 4.0,
+    "area_m2": 103.3,
+    "floor": 6.0,
+    "location": {
+      "street": "Dennewitzstraße",
+      "house_number": "41",
+      "neighborhood": "Kreuzberg",
+      "district": "Friedrichshain-Kreuzberg",
+      "postal_code": "10785",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.499406,
+      "lon": 13.370297
+    },
+    "url": "https://www.immowelt.de/expose/1a94e16a-2ce9-4228-a6f4-b8d8816a5a26?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D9&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_1357_75_13055",
+    "type": "Studio",
+    "price": 1357,
+    "rooms": 3.0,
+    "area_m2": 75.4,
+    "floor": 2.0,
+    "location": {
+      "street": "Ferdinand-Schultze-Straße",
+      "house_number": "35",
+      "neighborhood": "Alt-Hohenschönhausen",
+      "district": "Lichtenberg",
+      "postal_code": "13055",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.538242,
+      "lon": 13.511336
+    },
+    "url": "https://www.immowelt.de/expose/dea20b83-3df6-45d4-916d-a1e41c04f15c?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D12&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1149_52_12619AI",
+    "type": "Wohnung",
+    "price": 1149,
+    "rooms": 3.0,
+    "area_m2": 52.2,
+    "floor": 4.0,
+    "location": {
+      "street": "Lion-Feuchtwanger Straße",
+      "house_number": "61",
+      "neighborhood": "Kaulsdorf-Nord",
+      "district": "Marzahn-Hellersdorf",
+      "postal_code": "12619",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.52056,
+      "lon": 13.58283
+    },
+    "url": "https://www.immowelt.de/expose/708324b6-98d5-4a76-8f44-ba9f908850a0?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D4&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_2200_90_12163",
+    "type": "Wohnung",
+    "price": 2200,
+    "rooms": 3.0,
+    "area_m2": 90.0,
+    "floor": null,
+    "location": {
+      "street": "Feuerbachstraße",
+      "house_number": "29",
+      "neighborhood": "Steglitz",
+      "district": "Steglitz-Zehlendorf",
+      "postal_code": "12163",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.463659,
+      "lon": 13.330529
+    },
+    "url": "https://www.immowelt.de/expose/25frt8bajkah?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D34&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_1200_52_13187",
+    "type": "Studio",
+    "price": 1200,
+    "rooms": 2.0,
+    "area_m2": 52.0,
+    "floor": 0.0,
+    "location": {
+      "street": "Mühlenstraße",
+      "house_number": null,
+      "neighborhood": "Pankow",
+      "district": "Pankow",
+      "postal_code": "13187",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.563283,
+      "lon": 13.409017
+    },
+    "url": "https://www.immowelt.de/expose/7947f242-3a70-45c5-96bf-0ab482b9f620?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D18&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2400_116_10117",
+    "type": "Wohnung",
+    "price": 2400,
+    "rooms": 3.0,
+    "area_m2": 116.7,
+    "floor": 6.0,
+    "location": {
+      "street": "Zimmerstraße",
+      "house_number": "93",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10117",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.507894,
+      "lon": 13.387634
+    },
+    "url": "https://www.immowelt.de/expose/1265a769-575a-4cbe-a657-94a23ede6272?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D13&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1095_55_12489",
+    "type": "Wohnung",
+    "price": 1095,
+    "rooms": 2.0,
+    "area_m2": 55.2,
+    "floor": 5.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Adlershof",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12489",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.438071,
+      "lon": 13.543503
+    },
+    "url": "https://www.immowelt.de/expose/42f40998-dc45-4c5f-9c38-0d7c5cca3b44?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D34&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2390_129_13629",
+    "type": "Wohnung",
+    "price": 2390,
+    "rooms": 5.0,
+    "area_m2": 129.0,
+    "floor": null,
+    "location": {
+      "street": "Elsa-Neumann-Straße",
+      "house_number": "57",
+      "neighborhood": "Siemensstadt",
+      "district": "Spandau",
+      "postal_code": "13629",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.544741,
+      "lon": 13.25403
+    },
+    "url": "https://www.immowelt.de/expose/2cf5bfce-203b-4b61-81d5-aae9c092347c?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D31&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "HAU_2300_125_13089",
+    "type": "Haus",
+    "price": 2300,
+    "rooms": 4.0,
+    "area_m2": 125.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Heinersdorf",
+      "district": "Pankow",
+      "postal_code": "13089",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.570201,
+      "lon": 13.443359
+    },
+    "url": "https://www.immowelt.de/expose/25w2j2kpn7m6?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_2500_169_12587",
+    "type": "Studio",
+    "price": 2500,
+    "rooms": 4.0,
+    "area_m2": 169.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Friedrichshagen",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12587",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.45795,
+      "lon": 13.631182
+    },
+    "url": "https://www.immowelt.de/expose/21fc6a2d-d87a-4115-869a-14fd64d7e38d?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_2990_86_10117",
+    "type": "Studio",
+    "price": 2990,
+    "rooms": 3.0,
+    "area_m2": 86.0,
+    "floor": 4.0,
+    "location": {
+      "street": "Kommandanten Straße",
+      "house_number": "75",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10117",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.509044,
+      "lon": 13.401942
+    },
+    "url": "https://www.immowelt.de/expose/600fd707-a67f-4010-9250-c220c4b4faec?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D6&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_749_20_13187",
+    "type": "Wohnung",
+    "price": 749,
+    "rooms": 1.0,
+    "area_m2": 20.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Pankow",
+      "district": "Pankow",
+      "postal_code": "13187",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.569617,
+      "lon": 13.403537
+    },
+    "url": "https://www.immowelt.de/expose/46d4b573-ba78-4bc2-9633-f42bfefb958c?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D7&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WG_730_20_10713",
+    "type": "WG",
+    "price": 730,
+    "rooms": null,
+    "area_m2": 20.0,
+    "floor": null,
+    "location": {
+      "street": "Blissestraße",
+      "house_number": "71",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10713",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.478262,
+      "lon": 13.320586
+    },
+    "url": "https://www.immowelt.de/expose/a79d3ca9-c96a-4c23-b178-22c437aa6d57?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "HAU_2300_145_12249",
+    "type": "Haus",
+    "price": 2300,
+    "rooms": 5.0,
+    "area_m2": 145.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Lankwitz",
+      "district": "Steglitz-Zehlendorf",
+      "postal_code": "12249",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.425496,
+      "lon": 13.350378
+    },
+    "url": "https://www.immowelt.de/expose/755cfbcb-d424-45c2-879d-756fd7df7a63?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D40&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_580_11_12459",
+    "type": "Studio",
+    "price": 580,
+    "rooms": 1.0,
+    "area_m2": 11.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Ostendstraße",
+      "house_number": null,
+      "neighborhood": "Oberschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12459",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.457292,
+      "lon": 13.535161
+    },
+    "url": "https://www.immowelt.de/expose/c03b61f4-d843-4af8-a37e-fc102089c09a?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D16&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_684_80_12309",
+    "type": "Wohnung",
+    "price": 684,
+    "rooms": 3.0,
+    "area_m2": 80.6,
+    "floor": 4.0,
+    "location": {
+      "street": "Groß-Ziethener Straße",
+      "house_number": "68",
+      "neighborhood": "Lichtenrade",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12309",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.394073,
+      "lon": 13.416256
+    },
+    "url": "https://www.immowelt.de/expose/35e259a5-e56e-4694-a686-39c261cfaad3?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D15&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2696_167_10117",
+    "type": "Wohnung",
+    "price": 2696,
+    "rooms": 3.0,
+    "area_m2": 167.0,
+    "floor": null,
+    "location": {
+      "street": "Leipziger Platz",
+      "house_number": "9",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10117",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.509013,
+      "lon": 13.379294
+    },
+    "url": "https://www.immowelt.de/expose/2843e2ca-0717-405f-a416-0e1242acbbab?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D34&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1600_60_10713",
+    "type": "Wohnung",
+    "price": 1600,
+    "rooms": 2.0,
+    "area_m2": 60.0,
+    "floor": 5.0,
+    "location": {
+      "street": "Wilhelmsaue",
+      "house_number": "32",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10713",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.48551,
+      "lon": 13.318918
+    },
+    "url": "https://www.immowelt.de/expose/152746b6-fba7-4295-8ec1-0f0ffa138e39?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D40&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_5930_233_10117",
+    "type": "Wohnung",
+    "price": 5930,
+    "rooms": 4.0,
+    "area_m2": 233.7,
+    "floor": 7.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10117",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.517518,
+      "lon": 13.387769
+    },
+    "url": "https://www.immowelt.de/expose/7c73401b-6d8f-4b83-8ad9-da6db0ecc6d4?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D43&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_1530_54_10707",
+    "type": "Studio",
+    "price": 1530,
+    "rooms": 2.0,
+    "area_m2": 54.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Kurfürstendamm",
+      "house_number": "167-168",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10707",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.499843,
+      "lon": 13.308271
+    },
+    "url": "https://www.immowelt.de/expose/d59af3a2-a9b6-4683-af4f-6d7867c1ee2b?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D37&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_3075_95_10179",
+    "type": "Studio",
+    "price": 3075,
+    "rooms": 3.0,
+    "area_m2": 95.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Michaelkirchstraße",
+      "house_number": "16",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10179",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.510719,
+      "lon": 13.422085
+    },
+    "url": "https://www.immowelt.de/expose/27fe135a-5257-48db-ac91-57818fbaedd8?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D6&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1600_75_12159",
+    "type": "Wohnung",
+    "price": 1600,
+    "rooms": 3.0,
+    "area_m2": 75.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Rubensstraße",
+      "house_number": "9",
+      "neighborhood": "Schöneberg",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12159",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.476569,
+      "lon": 13.343168
+    },
+    "url": "https://www.immowelt.de/expose/db30bc9f-7625-492f-86ce-0de8a6766978?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D15&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_918_42_13349",
+    "type": "Studio",
+    "price": 918,
+    "rooms": 1.0,
+    "area_m2": 42.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Wedding",
+      "district": "Mitte",
+      "postal_code": "13349",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.557294,
+      "lon": 13.349457
+    },
+    "url": "https://www.immowelt.de/expose/184cced8-5fec-44a2-87db-4b9495d56227?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D36&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_1295_67_10999",
+    "type": "Studio",
+    "price": 1295,
+    "rooms": 2.0,
+    "area_m2": 67.2,
+    "floor": 1.0,
+    "location": {
+      "street": "Oranienstraße",
+      "house_number": null,
+      "neighborhood": "Kreuzberg",
+      "district": "Friedrichshain-Kreuzberg",
+      "postal_code": "10999",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.501854,
+      "lon": 13.417212
+    },
+    "url": "https://www.immowelt.de/expose/0dd518de-e2a7-4488-828f-db837c95141c?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D16&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1690_78_10117",
+    "type": "Wohnung",
+    "price": 1690,
+    "rooms": 2.0,
+    "area_m2": 78.4,
+    "floor": 0.0,
+    "location": {
+      "street": "Zimmerstraße",
+      "house_number": "96a",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10117",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.508374,
+      "lon": 13.387941
+    },
+    "url": "https://www.immowelt.de/expose/6e1e5d4e-f756-4be0-a9ed-83aff82dbc8b?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D11&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1230_86_12524",
+    "type": "Wohnung",
+    "price": 1230,
+    "rooms": 3.0,
+    "area_m2": 86.0,
+    "floor": 0.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Altglienicke",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12524",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.411811,
+      "lon": 13.548168
+    },
+    "url": "https://www.immowelt.de/expose/25keksxcpt5w?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D44&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1555_74_13407",
+    "type": "Wohnung",
+    "price": 1555,
+    "rooms": 3.0,
+    "area_m2": 74.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Teichstraße",
+      "house_number": "47",
+      "neighborhood": "Reinickendorf",
+      "district": "Reinickendorf",
+      "postal_code": "13407",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.569159,
+      "lon": 13.348488
+    },
+    "url": "https://www.immowelt.de/expose/253r5amzdqiu?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D45&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2489_131_13587",
+    "type": "Wohnung",
+    "price": 2489,
+    "rooms": 4.0,
+    "area_m2": 131.0,
+    "floor": 2.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Hakenfelde",
+      "district": "Spandau",
+      "postal_code": "13587",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.575157,
+      "lon": 13.187625
+    },
+    "url": "https://www.immowelt.de/expose/38a0c695-a249-46a5-99a0-d6d43a8674f1?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D48&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WG_800_17_10707",
+    "type": "WG",
+    "price": 800,
+    "rooms": null,
+    "area_m2": 17.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Pariser Straße",
+      "house_number": "39-40",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10707",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.49824,
+      "lon": 13.317819
+    },
+    "url": "https://www.immowelt.de/expose/e8f40f8d-aa53-4c95-aaeb-c5d1b150edd6?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2950_118_13088",
+    "type": "Wohnung",
+    "price": 2950,
+    "rooms": 4.0,
+    "area_m2": 118.8,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13088",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.559548,
+      "lon": 13.477324
+    },
+    "url": "https://www.immowelt.de/expose/46b2734d-154a-46b9-8526-8a8e09930ecb?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1198_64_12527",
+    "type": "Wohnung",
+    "price": 1198,
+    "rooms": 2.0,
+    "area_m2": 64.2,
+    "floor": 3.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Schmöckwitz",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12527",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.38329,
+      "lon": 13.627307
+    },
+    "url": "https://www.immowelt.de/expose/f9b7ff97-162c-4036-984f-f3e26c31b49e?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D39&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_1959_68_10707",
+    "type": "Studio",
+    "price": 1959,
+    "rooms": 3.0,
+    "area_m2": 68.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10707",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.495965,
+      "lon": 13.313913
+    },
+    "url": "https://www.immowelt.de/expose/15d5bf16-0809-4373-bd6e-369c24255c24?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D36&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_1347_59_13055",
+    "type": "Studio",
+    "price": 1347,
+    "rooms": 3.0,
+    "area_m2": 59.6,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Alt-Hohenschönhausen",
+      "district": "Lichtenberg",
+      "postal_code": "13055",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.541224,
+      "lon": 13.496559
+    },
+    "url": "https://www.immowelt.de/expose/6e984574-5118-4662-a089-716d6c1f9165?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D36&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1780_94_13629",
+    "type": "Wohnung",
+    "price": 1780,
+    "rooms": 4.0,
+    "area_m2": 94.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Heinrich-Hertz-Straße",
+      "house_number": "16",
+      "neighborhood": "Siemensstadt",
+      "district": "Spandau",
+      "postal_code": "13629",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.547093,
+      "lon": 13.252632
+    },
+    "url": "https://www.immowelt.de/expose/6bdb2995-b29d-40ae-8c09-c196f098d60e?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D19&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2050_88_10557",
+    "type": "Wohnung",
+    "price": 2050,
+    "rooms": 3.0,
+    "area_m2": 88.8,
+    "floor": 4.0,
+    "location": {
+      "street": "Clara-Mleineck-Straße",
+      "house_number": "4",
+      "neighborhood": "Moabit",
+      "district": "Mitte",
+      "postal_code": "10557",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.53396,
+      "lon": 13.36316
+    },
+    "url": "https://www.immowelt.de/projekte/expose/k25f932?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D8&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_2400_132_14050",
+    "type": "Wohnung",
+    "price": 2400,
+    "rooms": 3.0,
+    "area_m2": 132.0,
+    "floor": 2.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Westend",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "14050",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.520175,
+      "lon": 13.269123
+    },
+    "url": "https://www.immowelt.de/expose/8d048a9f-4bf4-46d7-a087-610d93053732?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D2&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2518_93_10317",
+    "type": "Wohnung",
+    "price": 2518,
+    "rooms": 3.0,
+    "area_m2": 93.8,
+    "floor": 1.0,
+    "location": {
+      "street": "Ingrid-Reschke-Straße",
+      "house_number": "5",
+      "neighborhood": "Rummelsburg",
+      "district": "Lichtenberg",
+      "postal_code": "10317",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.50086,
+      "lon": 13.473584
+    },
+    "url": "https://www.immowelt.de/expose/fbff63bf-ef04-4ba5-9eec-670e2f976afa?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WG_860_27_12055",
+    "type": "WG",
+    "price": 860,
+    "rooms": null,
+    "area_m2": 27.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Lahnstraße",
+      "house_number": "80",
+      "neighborhood": "Neukölln",
+      "district": "Neukölln",
+      "postal_code": "12055",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.468127,
+      "lon": 13.444921
+    },
+    "url": "https://www.immowelt.de/expose/30737c3a-ea35-41a8-a902-53b2acd3a838?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D45&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_945_43_12439",
+    "type": "Wohnung",
+    "price": 945,
+    "rooms": 2.0,
+    "area_m2": 43.2,
+    "floor": 0.0,
+    "location": {
+      "street": "Hartriegelstraße",
+      "house_number": "130C",
+      "neighborhood": "Niederschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12439",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.448528,
+      "lon": 13.535332
+    },
+    "url": "https://www.immowelt.de/expose/de17df84-bb25-4aa3-96c8-344d020e442a?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D11&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_1949_88_12099",
+    "type": "Wohnung",
+    "price": 1949,
+    "rooms": 3.0,
+    "area_m2": 88.8,
+    "floor": 11.0,
+    "location": {
+      "street": "Eschersheimer Straße",
+      "house_number": "41",
+      "neighborhood": "Neukölln",
+      "district": "Neukölln",
+      "postal_code": "12099",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.464398,
+      "lon": 13.421899
+    },
+    "url": "https://www.immowelt.de/expose/4e6dcb2a-6eae-4659-940f-da4663ec9d54?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D13&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_595_41_12103",
+    "type": "Wohnung",
+    "price": 595,
+    "rooms": 1.0,
+    "area_m2": 41.9,
+    "floor": null,
+    "location": {
+      "street": "Albrecht Straße",
+      "house_number": "112-116",
+      "neighborhood": "Tempelhof",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12103",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.461341,
+      "lon": 13.379111
+    },
+    "url": "https://www.immowelt.de/expose/201a79da-13e0-4741-bfef-2e8a798d6d74?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D38&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_1755_81_13088",
+    "type": "Studio",
+    "price": 1755,
+    "rooms": 3.0,
+    "area_m2": 81.1,
+    "floor": 1.0,
+    "location": {
+      "street": "Falkenberger Straße",
+      "house_number": "145b",
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13088",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.554772,
+      "lon": 13.47169
+    },
+    "url": "https://www.immowelt.de/expose/05c25f0c-8ec6-43c3-8f9a-bdc008ffce8f?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D17&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_711_25_10315",
+    "type": "Studio",
+    "price": 711,
+    "rooms": 1.0,
+    "area_m2": 25.2,
+    "floor": 2.0,
+    "location": {
+      "street": "Löwenberger Straße",
+      "house_number": null,
+      "neighborhood": "Friedrichsfelde",
+      "district": "Lichtenberg",
+      "postal_code": "10315",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.511116,
+      "lon": 13.507818
+    },
+    "url": "https://www.immowelt.de/expose/b774d63f-be33-4188-bc8d-170ffc3b470b?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D17&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2159_121_12555",
+    "type": "Wohnung",
+    "price": 2159,
+    "rooms": 4.0,
+    "area_m2": 121.5,
+    "floor": 1.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Köpenick",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12555",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.460634,
+      "lon": 13.577771
+    },
+    "url": "https://www.immowelt.de/expose/101e1cd5-2ab3-44c4-8f96-f3e9a20d66b1?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D40&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_800_52_13591",
+    "type": "Wohnung",
+    "price": 800,
+    "rooms": 2.0,
+    "area_m2": 52.3,
+    "floor": 0.0,
+    "location": {
+      "street": "Metropolitan Park",
+      "house_number": "16",
+      "neighborhood": "Staaken",
+      "district": "Spandau",
+      "postal_code": "13591",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.534657,
+      "lon": 13.132435
+    },
+    "url": "https://www.immowelt.de/expose/ed0c8c2d-8080-4ff5-be43-608c24f85a31?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D18&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_519_64_14050",
+    "type": "Wohnung",
+    "price": 519,
+    "rooms": 2.0,
+    "area_m2": 64.0,
+    "floor": 0.0,
+    "location": {
+      "street": "Bolivarallee",
+      "house_number": null,
+      "neighborhood": "Westend",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "14050",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.518031,
+      "lon": 13.261109
+    },
+    "url": "https://www.immowelt.de/expose/6cfa2d6c-bfb2-474f-938e-e06c08a809c0?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D37&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_924_19_10179BF",
+    "type": "Studio",
+    "price": 924,
+    "rooms": 1.0,
+    "area_m2": 19.0,
+    "floor": null,
+    "location": {
+      "street": "Köpenicker Straße",
+      "house_number": "43",
+      "neighborhood": "Mitte",
+      "district": "Mitte",
+      "postal_code": "10179",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.508987,
+      "lon": 13.42487
+    },
+    "url": "https://www.immowelt.de/expose/b99589f3-5ab5-4b94-b944-c04f8725d139?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D41&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1174_66_12557",
+    "type": "Wohnung",
+    "price": 1174,
+    "rooms": 2.0,
+    "area_m2": 66.8,
+    "floor": 2.0,
+    "location": {
+      "street": "An der Villa Bolle",
+      "house_number": "6B",
+      "neighborhood": "Köpenick",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12557",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.431983,
+      "lon": 13.582217
+    },
+    "url": "https://www.immowelt.de/expose/038a0d14-e69c-426c-834f-b371b97efbf7?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D17&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2007_97_12619",
+    "type": "Wohnung",
+    "price": 2007,
+    "rooms": 3.5,
+    "area_m2": 97.9,
+    "floor": 1.0,
+    "location": {
+      "street": "Lion-Feuchtwanger Straße",
+      "house_number": "61",
+      "neighborhood": "Kaulsdorf-Nord",
+      "district": "Marzahn-Hellersdorf",
+      "postal_code": "12619",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.52056,
+      "lon": 13.58283
+    },
+    "url": "https://www.immowelt.de/expose/8d8cdca9-fc0d-4a22-9148-2b7f8ed8451d?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D5&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_950_36_10247",
+    "type": "Wohnung",
+    "price": 950,
+    "rooms": 1.0,
+    "area_m2": 36.0,
+    "floor": 0.0,
+    "location": {
+      "street": "Glatzer Straße",
+      "house_number": "3",
+      "neighborhood": "Friedrichshain",
+      "district": "Friedrichshain-Kreuzberg",
+      "postal_code": "10247",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.509683,
+      "lon": 13.466251
+    },
+    "url": "https://www.immowelt.de/expose/3d729dbd-d2e2-410f-a625-32c7523f1816?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D32&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_700_27_12439",
+    "type": "Wohnung",
+    "price": 700,
+    "rooms": 1.0,
+    "area_m2": 27.0,
+    "floor": 3.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Niederschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12439",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.455536,
+      "lon": 13.514103
+    },
+    "url": "https://www.immowelt.de/expose/9bf6e0cc-028e-4c36-adcd-c911c45f26be?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_740_24_12459",
+    "type": "Wohnung",
+    "price": 740,
+    "rooms": 1.0,
+    "area_m2": 24.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Oberschöneweide",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12459",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.468305,
+      "lon": 13.514753
+    },
+    "url": "https://www.immowelt.de/expose/51ebff93-79ea-49fc-81f5-f7037ae8d64d?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D3&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1850_82_13467",
+    "type": "Wohnung",
+    "price": 1850,
+    "rooms": 3.5,
+    "area_m2": 82.0,
+    "floor": 1.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Hermsdorf",
+      "district": "Reinickendorf",
+      "postal_code": "13467",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.614525,
+      "lon": 13.312913
+    },
+    "url": "https://www.immowelt.de/expose/3c1474fa-53ed-4e51-b35f-849b2b1166eb?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_1603_67_13347",
+    "type": "Studio",
+    "price": 1603,
+    "rooms": 3.0,
+    "area_m2": 67.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Gesundbrunnen",
+      "district": "Mitte",
+      "postal_code": "13347",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.549175,
+      "lon": 13.390076
+    },
+    "url": "https://www.immowelt.de/expose/ccee2184-2efd-458f-abf1-05ddbbac7a23?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D37&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1840_96_13629",
+    "type": "Wohnung",
+    "price": 1840,
+    "rooms": 3.0,
+    "area_m2": 96.0,
+    "floor": null,
+    "location": {
+      "street": "Heinrich-Hertz-Straße",
+      "house_number": "28",
+      "neighborhood": "Siemensstadt",
+      "district": "Spandau",
+      "postal_code": "13629",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.546668,
+      "lon": 13.2521
+    },
+    "url": "https://www.immowelt.de/expose/13c59d2a-8dde-43c2-8978-ebb4a5a7eb26?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D31&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1150_37_13357",
+    "type": "Wohnung",
+    "price": 1150,
+    "rooms": 1.0,
+    "area_m2": 37.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Pankstraße",
+      "house_number": "91",
+      "neighborhood": "Gesundbrunnen",
+      "district": "Mitte",
+      "postal_code": "13357",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.5466,
+      "lon": 13.374
+    },
+    "url": "https://www.immowelt.de/expose/2ee14e9f-9eb3-4073-a861-8e555d5bdebc?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D12&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1800_71_10785",
+    "type": "Wohnung",
+    "price": 1800,
+    "rooms": 2.0,
+    "area_m2": 71.4,
+    "floor": 2.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10785",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.503379,
+      "lon": 13.338652
+    },
+    "url": "https://www.immowelt.de/expose/89c4a2ec-984a-4648-b89a-92e2e2ae2adb?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D47&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2500_124_13086",
+    "type": "Wohnung",
+    "price": 2500,
+    "rooms": 5.0,
+    "area_m2": 124.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Lehderstraße",
+      "house_number": "30",
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13086",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.550176,
+      "lon": 13.439982
+    },
+    "url": "https://www.immowelt.de/expose/57a205ad-4256-4a66-9f57-7b08ed8562c6?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D9&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WG_650_65_12355",
+    "type": "WG",
+    "price": 650,
+    "rooms": 4.0,
+    "area_m2": 65.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Neudecker Weg",
+      "house_number": "140",
+      "neighborhood": "Rudow",
+      "district": "Neukölln",
+      "postal_code": "12355",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.417024,
+      "lon": 13.498598
+    },
+    "url": "https://www.immowelt.de/expose/ec8c1b3c-63eb-4480-92c5-752004518d03?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D19&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1150_31_13088",
+    "type": "Wohnung",
+    "price": 1150,
+    "rooms": 1.5,
+    "area_m2": 31.5,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13088",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.559548,
+      "lon": 13.477324
+    },
+    "url": "https://www.immowelt.de/expose/d6fd6831-fb3d-4428-943f-a02b62154c05?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_2095_50_10997",
+    "type": "Wohnung",
+    "price": 2095,
+    "rooms": 2.0,
+    "area_m2": 50.0,
+    "floor": 1.0,
+    "location": {
+      "street": "Köpenicker Straße",
+      "house_number": "194",
+      "neighborhood": "Kreuzberg",
+      "district": "Friedrichshain-Kreuzberg",
+      "postal_code": "10997",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.501443,
+      "lon": 13.440962
+    },
+    "url": "https://www.immowelt.de/expose/f7887124-b8b3-42d4-bda3-908204915146?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D5&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_983_58_13086",
+    "type": "Wohnung",
+    "price": 983,
+    "rooms": 2.0,
+    "area_m2": 58.2,
+    "floor": 4.0,
+    "location": {
+      "street": "Bühringstraße",
+      "house_number": "3",
+      "neighborhood": "Weißensee",
+      "district": "Pankow",
+      "postal_code": "13086",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.556564,
+      "lon": 13.440412
+    },
+    "url": "https://www.immowelt.de/expose/9362770c-2d65-4933-b4e3-7e3848469f8a?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D12&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1500_55_14059",
+    "type": "Wohnung",
+    "price": 1500,
+    "rooms": 2.0,
+    "area_m2": 55.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "14059",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.520974,
+      "lon": 13.288506
+    },
+    "url": "https://www.immowelt.de/expose/25twfeeass44?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D45&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_1000_25_10243",
+    "type": "Studio",
+    "price": 1000,
+    "rooms": 1.0,
+    "area_m2": 25.0,
+    "floor": 3.0,
+    "location": {
+      "street": "Warschauer Straße",
+      "house_number": "5",
+      "neighborhood": "Friedrichshain",
+      "district": "Friedrichshain-Kreuzberg",
+      "postal_code": "10243",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.514961,
+      "lon": 13.453162
+    },
+    "url": "https://www.immowelt.de/expose/2572pbbq9x57?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D46&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "HAU_2200_150_13467",
+    "type": "Haus",
+    "price": 2200,
+    "rooms": 6.0,
+    "area_m2": 150.0,
+    "floor": null,
+    "location": {
+      "street": "Klaushager Weg",
+      "house_number": "43",
+      "neighborhood": "Hermsdorf",
+      "district": "Reinickendorf",
+      "postal_code": "13467",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.620401,
+      "lon": 13.293713
+    },
+    "url": "https://www.immowelt.de/expose/9e2ce623-c18e-4149-a99a-d80f5b30057d?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D8&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_1840_76_14059",
+    "type": "Wohnung",
+    "price": 1840,
+    "rooms": 2.0,
+    "area_m2": 76.6,
+    "floor": 6.0,
+    "location": {
+      "street": "Nehringstraße",
+      "house_number": "13",
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "14059",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.517613,
+      "lon": 13.582386
+    },
+    "url": "https://www.immowelt.de/expose/60a4680b-c666-42f8-bb1d-f5fafed454a2?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1390_61_12489",
+    "type": "Wohnung",
+    "price": 1390,
+    "rooms": 2.0,
+    "area_m2": 61.0,
+    "floor": 2.0,
+    "location": {
+      "street": "Dörpfeldstraße",
+      "house_number": "5",
+      "neighborhood": "Adlershof",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12489",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.435813,
+      "lon": 13.542704
+    },
+    "url": "https://www.immowelt.de/expose/e74f454a-c2bb-42b9-8164-7afe6f3af9e6?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D18&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2832_132_12207",
+    "type": "Wohnung",
+    "price": 2832,
+    "rooms": 4.0,
+    "area_m2": 132.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Lichterfelde",
+      "district": "Steglitz-Zehlendorf",
+      "postal_code": "12207",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.420763,
+      "lon": 13.305656
+    },
+    "url": "https://www.immowelt.de/expose/49ba1362-2b81-45aa-8745-619214a9c0d0?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D48&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_2575_128_14089",
+    "type": "Wohnung",
+    "price": 2575,
+    "rooms": 4.0,
+    "area_m2": 128.7,
+    "floor": 4.0,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "14089",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.503379,
+      "lon": 13.338652
+    },
+    "url": "https://www.immowelt.de/expose/9b056c3c-a90e-4e41-8681-3ca32741ef85?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D42&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_1049_20_10625",
+    "type": "Studio",
+    "price": 1049,
+    "rooms": 1.0,
+    "area_m2": 20.0,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10625",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.509799,
+      "lon": 13.31474
+    },
+    "url": "https://www.immowelt.de/expose/eaf48b83-40e0-4490-884d-6c34ed9d3f93?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D49&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "STU_1531_62_12524",
+    "type": "Studio",
+    "price": 1531,
+    "rooms": 2.0,
+    "area_m2": 62.7,
+    "floor": null,
+    "location": {
+      "street": null,
+      "house_number": null,
+      "neighborhood": "Altglienicke",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12524",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.411811,
+      "lon": 13.548168
+    },
+    "url": "https://www.immowelt.de/expose/0d6b7a68-de1c-43d5-a195-cb031f309ee9?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D36&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "STU_1117_36_10439",
+    "type": "Studio",
+    "price": 1117,
+    "rooms": 1.0,
+    "area_m2": 36.7,
+    "floor": 3.0,
+    "location": {
+      "street": "Bornholmer Straße",
+      "house_number": null,
+      "neighborhood": "Prenzlauer Berg",
+      "district": "Pankow",
+      "postal_code": "10439",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.554771,
+      "lon": 13.397845
+    },
+    "url": "https://www.immowelt.de/expose/316cbb2c-b7b0-4dc9-9720-55efcdc7b952?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D17&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1236_53_12619",
+    "type": "Wohnung",
+    "price": 1236,
+    "rooms": 2.0,
+    "area_m2": 53.7,
+    "floor": 2.0,
+    "location": {
+      "street": "Teterower Ring",
+      "house_number": "63-65",
+      "neighborhood": "Kaulsdorf-Nord",
+      "district": "Marzahn-Hellersdorf",
+      "postal_code": "12619",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.50806,
+      "lon": 13.58083
+    },
+    "url": "https://www.immowelt.de/expose/e5d23958-c21e-4f66-9d64-dfa3c98aaa7e?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D4&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "STU_1625_44_10717",
+    "type": "Studio",
+    "price": 1625,
+    "rooms": 2.0,
+    "area_m2": 44.0,
+    "floor": 0.0,
+    "location": {
+      "street": "Güntzelstr",
+      "house_number": "32",
+      "neighborhood": "Wilmersdorf",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10717",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.492051,
+      "lon": 13.320604
+    },
+    "url": "https://www.immowelt.de/expose/2144d17c-ae55-444c-a935-f90fa39409f6?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D2&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1399_66_12159",
+    "type": "Wohnung",
+    "price": 1399,
+    "rooms": 2.0,
+    "area_m2": 66.2,
+    "floor": 0.0,
+    "location": {
+      "street": "Friedenauer Höhe",
+      "house_number": "10",
+      "neighborhood": "Friedenau",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "12159",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.477778,
+      "lon": 13.33931
+    },
+    "url": "https://www.immowelt.de/expose/f0d6115b-2f23-4979-9d91-dba13431b643?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D30&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_797_49_14165",
+    "type": "Wohnung",
+    "price": 797,
+    "rooms": 2.0,
+    "area_m2": 49.8,
+    "floor": null,
+    "location": {
+      "street": "Teltower Damm",
+      "house_number": "266A",
+      "neighborhood": "Lichterfelde",
+      "district": "Steglitz-Zehlendorf",
+      "postal_code": "14165",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.407343,
+      "lon": 13.268796
+    },
+    "url": "https://www.immowelt.de/expose/cc8f165e-f851-47a0-a038-d90c31b1a1ef?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D37&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1220_50_10585",
+    "type": "Wohnung",
+    "price": 1220,
+    "rooms": 2.0,
+    "area_m2": 50.0,
+    "floor": 0.0,
+    "location": {
+      "street": "Zillestraße",
+      "house_number": "67",
+      "neighborhood": "Charlottenburg",
+      "district": "Charlottenburg-Wilmersdorf",
+      "postal_code": "10585",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.513396,
+      "lon": 13.30638
+    },
+    "url": "https://www.immowelt.de/expose/25i5b8yu8c4a?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D43&m=classified_search_results_classified_classified_detail_M"
+  },
+  {
+    "id": "WOH_1115_48_12619AS",
+    "type": "Wohnung",
+    "price": 1115,
+    "rooms": 2.0,
+    "area_m2": 48.5,
+    "floor": 3.0,
+    "location": {
+      "street": "Lion-Feuchtwanger Straße",
+      "house_number": "61",
+      "neighborhood": "Kaulsdorf-Nord",
+      "district": "Marzahn-Hellersdorf",
+      "postal_code": "12619",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.52056,
+      "lon": 13.58283
+    },
+    "url": "https://www.immowelt.de/expose/f224ac0e-5739-4ab6-9ea5-8c9f4fde7bf5?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D5&m=classified_search_results_classified_classified_detail_L"
+  },
+  {
+    "id": "WOH_1348_80_12557",
+    "type": "Wohnung",
+    "price": 1348,
+    "rooms": 4.0,
+    "area_m2": 80.1,
+    "floor": null,
+    "location": {
+      "street": "An der Villa Bolle",
+      "house_number": "6B",
+      "neighborhood": "Köpenick",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12557",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.431983,
+      "lon": 13.582217
+    },
+    "url": "https://www.immowelt.de/expose/9a222dfe-a97c-47b9-9a7b-51c70651da81?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D34&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1542_93_12557",
+    "type": "Wohnung",
+    "price": 1542,
+    "rooms": 4.0,
+    "area_m2": 93.0,
+    "floor": 3.0,
+    "location": {
+      "street": "An der Villa Bolle",
+      "house_number": "9A",
+      "neighborhood": "Köpenick",
+      "district": "Treptow-Köpenick",
+      "postal_code": "12557",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.431983,
+      "lon": 13.582217
+    },
+    "url": "https://www.immowelt.de/expose/cd0e1d9b-6864-4317-8f18-11ccb56c6524?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D10&m=classified_search_results_classified_classified_detail_XL"
+  },
+  {
+    "id": "WOH_1995_93_10779",
+    "type": "Wohnung",
+    "price": 1995,
+    "rooms": 4.0,
+    "area_m2": 93.5,
+    "floor": 1.0,
+    "location": {
+      "street": "Martin-Luther Straße",
+      "house_number": "50",
+      "neighborhood": "Schöneberg",
+      "district": "Tempelhof-Schöneberg",
+      "postal_code": "10779",
+      "city": "Berlin"
+    },
+    "coordinates": {
+      "lat": 52.49253,
+      "lon": 13.344852
+    },
+    "url": "https://www.immowelt.de/expose/2f8a3825-3eb6-4687-bcc6-c93535346b0e?ln=classified_search_results&serp_view=list&search=distributionTypes%3DRent%26estateTypes%3DHouse%2CApartment%26locations%3DAD08DE8634%26projectTypes%3DNew_Build%2CFlatsharing%2CStock%26page%3D17&m=classified_search_results_classified_classified_detail_L"
+  }
+]
