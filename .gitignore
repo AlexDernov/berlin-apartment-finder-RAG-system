@@ -14,3 +14,6 @@ venv/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Local agent instructions (do not commit)
+AGENTS.md
