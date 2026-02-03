@@ -1,0 +1,86 @@
+# Research Report: Machine Learning-Based Approaches for Apartment Ranking
+
+This report covers Machine Learning-Based Approaches as specified in the project task (Section 2: Learn-to-Rank variants, GBDT with ranking objectives, Neural ranking models). It focuses on algorithm overview, real-world applications (companies/domains with specific examples and sources), feature handling (different scales like price vs. bedrooms), pros/cons, and implementation complexity/maintenance. Information is drawn from established literature and industry applications.
+
+### 1. Learn-to-Rank (LTR) – Pointwise, Pairwise, Listwise
+**Overview**: Learning-to-Rank (LTR) uses supervised ML to learn a ranking function from query-item relevance data (e.g., user clicks, bookings). It optimizes ranking metrics (NDCG, MAP) rather than just accuracy.  
+- **Pointwise**: Treats ranking as independent regression/classification per item (predict relevance score).  
+- **Pairwise**: Compares pairs of items (e.g., RankNet, LambdaRank) – learns relative preference (A better than B).  
+- **Listwise**: Optimizes the entire ranked list (e.g., ListNet, SoftRank) – directly targets list-wise metrics.
+
+**Real-World Examples/Domains**:  
+- Search engines: Google (BERT/RankBrain and transformer-based rankers), Bing (Microsoft – LambdaMART as core component), Yahoo (Yahoo! Learning to Rank Challenge, where LambdaMART variants won) [Yahoo! Learning to Rank Challenge Overview](https://proceedings.mlr.press/v14/chapelle11a/chapelle11a.pdf).  
+- E-commerce: Amazon (product search ranking and recommendation systems) [Amazon Science: From structured search to learning-to-rank-and-retrieve](https://www.amazon.science/blog/from-structured-search-to-learning-to-rank-and-retrieve).  
+- Recommendations: Netflix (personalized content ranking), Spotify (playlist and discovery ranking), YouTube (video recommendation).  
+- Travel/Housing: Airbnb (search ranking for listings and experiences) [Airbnb Engineering: Machine Learning-Powered Search Ranking of Airbnb Experiences](https://medium.com/airbnb-engineering/machine-learning-powered-search-ranking-of-airbnb-experiences-110b4b1a0789).  
+- Advertising: Google Ads, Facebook/Meta Ads.  
+- Other: Wayfair (keyword search ranking), Zalando (catalog ranking).
+
+**Feature Handling (different scales)**:  
+Normalization (min-max, z-score, or target-based) is essential for price (thousands) vs. bedrooms/area (single digits). Embeddings or feature transformations handle mixed numeric/text/geo data. All approaches benefit from scaling.
+
+**Pros & Cons**:  
+- **Pros (overall)**: Directly optimizes ranking metrics; handles user feedback (clicks/bookings). Pointwise is simplest. Pairwise/listwise better capture relative order.  
+- **Cons**: Pointwise ignores pairwise/listwise relationships (suboptimal NDCG). Pairwise scales poorly (O(n²) pairs). Listwise computationally expensive. Needs labeled ranking data.
+
+**Implementation Complexity**:  
+- Pointwise: Very low (standard regression/classification – e.g., XGBoost/LightGBM regressor).  
+- Pairwise: Medium (pair sampling; LambdaRank variants).  
+- Listwise: High (full list optimization; harder training).  
+Maintenance: Low-medium (libraries like RankLib, LightGBM handle most). Scalable inference but data labeling is ongoing cost.
+
+### 2. Gradient Boosted Decision Trees (GBDT) with Ranking Objectives
+**Overview**: GBDT (e.g., LightGBM, XGBoost) trained with ranking losses/objectives. Most prominent is **LambdaMART** (MART trees + LambdaRank pairwise gradients) – approximates listwise objectives while optimizing NDCG/MAP directly via surrogate gradients (λ-gradients).
+
+**Real-World Examples/Domains**:  
+- Web search: Microsoft Bing (core ranking component using LambdaMART) [Microsoft Research on LambdaMART](http://www.cs.toronto.edu/~mvolkovs/www2011_lambdarank.pdf) (references Yahoo Challenge win).  
+- E-commerce: Alibaba Taobao (product ranking), Wayfair (search ranking).  
+- Recommendations: Netflix (interleaving experiments with ranking models), Zalando (catalog ranking).  
+- Other: Manufacturing/supply chain (supplier evaluation), logistics (provider ranking balancing speed vs. risk).  
+- Historical benchmark: Yahoo! Learning to Rank Challenge (LambdaMART ensemble as winner) [Yahoo! Learning to Rank Challenge Overview](https://proceedings.mlr.press/v14/chapelle11a/chapelle11a.pdf).
+
+**Feature Handling (different scales)**:  
+GBDT is highly robust to mixed scales/raw features (no strict normalization needed). Handles tabular data (price, rooms, area, geo) + engineered features (distance, recency) exceptionally well. LambdaMART gradients focus on hard pairs regardless of scale.
+
+**Pros & Cons**:  
+- **Pros**: Excellent performance on tabular/structured data; fast inference; interpretable (feature importance); strong baseline that often beats neural models on benchmarks; handles cost/benefit via loss design.  
+- **Cons**: Training pair computation intensive for large lists; less effective on unstructured text/images without feature engineering.
+
+**Implementation Complexity**:  
+Medium – Excellent libraries (LightGBM `LGBMRanker`, XGBoost `rank:ndcg` / LambdaMART). Training on GPU possible. Maintenance: Low (robust, few hyperparameters beyond `v` in VIKOR-like setups or pair sampling). Scalable for production (millions of candidates via multi-stage).
+
+### 3. Neural Ranking Models
+**Overview**: Deep neural networks for ranking (feed-forward, Two-Tower, cross-encoders, transformers/BERT-based like RankT5/ColBERT). Often used in multi-stage pipelines (retrieval → reranking). Can incorporate text (queries/descriptions), images, user history.
+
+**Real-World Examples/Domains**:  
+- Search: Google Search (BERT/RankBrain and transformer rankers).  
+- Recommendations: Instagram Explore (Two-Tower NN), Netflix (multistage reranking), Spotify (recommendation ranking).  
+- E-commerce: Amazon (product search and news recommendation), Zalando (catalog ranking).  
+- Travel/Housing: Airbnb (deep learning for search ranking of listings/experiences) [Airbnb turns to Deep Learning to Supercharge Their Search Rankings](https://developer.nvidia.com/blog/airbnb-turns-to-deep-learning-to-supercharge-their-search-rankings); [Airbnb Engineering: Learning To Rank Diversely](https://medium.com/airbnb-engineering/learning-to-rank-diversely-add6b1929621).  
+- Advertising: Meta/Facebook.  
+- Modern IR: ColBERT for efficient dense retrieval + ranking.
+
+**Feature Handling (different scales)**:  
+Embeddings or learned representations naturally handle mixed scales (price normalized or binned, rooms/area embedded). Strong with unstructured data (listing text, photos). Requires careful preprocessing (scaling numeric features) or joint embedding.
+
+**Pros & Cons**:  
+- **Pros**: Capture complex interactions (text, images, user behavior); end-to-end with LLMs; high accuracy on rich data; scalable reranking in multistage systems.  
+- **Cons**: Data-hungry (needs large labeled datasets); high compute (GPU/TPU); slower inference than GBDT; risk of overfitting.
+
+**Implementation Complexity**:  
+High – Frameworks: TensorFlow/PyTorch (Two-Tower, BERT fine-tuning), libraries like ColBERT, Hugging Face Transformers. Training expensive (data labeling, large models). Maintenance: High (model drift, retraining, serving costs). Best in multi-stage (use GBDT/hybrid first-stage + neural rerank).
+
+### Key Insights Across ML-Based Approaches
+- **Hybrid Trend**: Industry often combines (e.g., GBDT/LambdaMART for first-stage + neural/LLM reranking; classical MCDM weights + LTR).  
+- **Scalability**: Pointwise/GBDT easiest for tabular apartment data (price/rooms/area/location). Neural excels when adding text/photos/user history.  
+- **For Apartment Ranking**: Start with LambdaMART/GBDT (robust, interpretable, handles weights/scales well). Add neural for advanced personalization later. Needs user interaction data (clicks/views/bookings) for training.
+
+### References
+- Yahoo! Learning to Rank Challenge Overview (Chapelle et al., 2011): https://proceedings.mlr.press/v14/chapelle11a/chapelle11a.pdf  
+- LambdaMART paper and extensions (Wu et al., Microsoft Research): http://www.cs.toronto.edu/~mvolkovs/www2011_lambdarank.pdf  
+- Airbnb Deep Learning for Search Ranking (2018): https://developer.nvidia.com/blog/airbnb-turns-to-deep-learning-to-supercharge-their-search-rankings  
+- Airbnb Engineering: Learning To Rank Diversely (2023): https://medium.com/airbnb-engineering/learning-to-rank-diversely-add6b1929621  
+- Airbnb Machine Learning-Powered Search Ranking of Experiences (2019): https://medium.com/airbnb-engineering/machine-learning-powered-search-ranking-of-airbnb-experiences-110b4b1a0789  
+- Amazon Science: From structured search to learning-to-rank-and-retrieve: https://www.amazon.science/blog/from-structured-search-to-learning-to-rank-and-retrieve  
+- Netflix Research: Lessons learnt from consolidating ML models in large-scale recommendation: https://research.netflix.com/publication/lessons-learnt-from-consolidating-ml-models-in-a-large-scale-recommendation  
+- General LTR surveys and applications: Various sources from Microsoft Research, Yahoo Challenges, and industry engineering blogs (e.g., Wayfair, Zalando, Spotify).
