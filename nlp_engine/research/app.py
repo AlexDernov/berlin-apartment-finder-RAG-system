@@ -1,11 +1,11 @@
 
+
 import streamlit as st
 import csv
 from pathlib import Path
 from datetime import datetime
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
-from google.oauth2.service_account import Credentials
 
 
 st.title("Rental Request Form")
@@ -31,33 +31,16 @@ if st.button("Submit"):
             if not file_exists:
                 writer.writerow(["timestamp", "name", "email", "request"])  # header
             writer.writerow([datetime.now().isoformat(), name, email, request])
-    
         # Save  to Google Sheets
-            
-    try:
-            # Read credentials from Streamlit Secrets
-            google_creds= st.secrets["google"]
-            
-
-            # Define the scope
-            scope = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
-             
-
-            # create a Credentials object from the dictionary
-            creds= Credentials.from_service_account_info(google_creds, scopes=scope)
-
-            # Authorize the client
+        try:
+            scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+            creds = ServiceAccountCredentials.from_json_keyfile_name("credentials.json", scope)
             client = gspread.authorize(creds)
-
-            # Open the target sheet
-            sheet = client.open("House Requests").sheet1
-            sheet.append_row([datetime.now().isoformat(), name, email, request])
-
-            st.success("📊 Data also saved to Google Sheets.")
-    except Exception as e:
-            st.error(f"❌ Failed to save to Google Sheets: {e}")
-    
-    
+            sheet = client.open("House Requests").sheet1  # Open the Google Sheet
+            sheet.append_row([datetime.now().isoformat(), name, email, request])  #
+            st.info("Data saved to Google Sheets.")
+        except Exception as e:
+            st.error(f"Failed to save to Google Sheets: {e}")
         
 
 
