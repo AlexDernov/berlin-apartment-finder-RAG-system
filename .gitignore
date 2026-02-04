@@ -20,3 +20,6 @@ credentials.json
 
 # Local agent instructions
 AGENTS.md
+
+# Do not track aligned output notebook
+districts_for_personas/scoring_logic/experimental_metric_calculation_output2_aligned.ipynb
