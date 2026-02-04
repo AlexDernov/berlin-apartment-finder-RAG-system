@@ -17,3 +17,6 @@ venv/
 
 # Service credentials
 credentials.json
+
+# Local agent instructions
+AGENTS.md
