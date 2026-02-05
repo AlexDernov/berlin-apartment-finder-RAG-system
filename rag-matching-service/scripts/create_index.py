@@ -35,7 +35,7 @@ def create_apartment_index(es: Elasticsearch):
                 "first_tenant": {"type": "keyword"},
                 "neighborhood": {"type": "keyword"},
                 "district": {"type": "keyword"},
-                "district_features": {"type": "text", "analyzer": "english"},
+                "district_features": {"type": "keyword"},
 
                 # Geo
                 "geo": {"type": "geo_point"}

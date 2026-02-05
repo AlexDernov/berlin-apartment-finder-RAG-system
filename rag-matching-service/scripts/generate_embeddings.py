@@ -21,6 +21,13 @@ def generate_and_store_embeddings(
         chunks = json.load(f)
     # Initialize embedding service
     embedder = EmbeddingService()
+
+    # --- Feature Embeddings ---
+    all_features = set(
+        f for c in chunks for f in c.get("district_features", []))
+    feature_to_embedding = {f: emb for f, emb in zip(
+        all_features, embedder.embed_batch(list(all_features)))}
+
     # Process in batches
     actions = []
 
@@ -51,10 +58,10 @@ def generate_and_store_embeddings(
                     "floor": chunk.get("floor", "unknown"),
                     "apt_type": chunk.get("apt_type", "unknown"),
                     "first_tenant": chunk.get("first_tenant", "no"),
-                    "neighborhood": chunk.get("neighborhood", "unknown"),
-                    "district": chunk.get("district", "unknown"),
+                    "neighborhood": chunk.get("neighborhood"),
+                    "district": chunk.get("district"),
                     "district_id": int(chunk["district_id"]),
-                    "district_features": chunk.get("district_features", ""),
+                    "district_features": chunk.get("district_features", []),
 
                     # Geo
                     "geo": {
@@ -72,16 +79,10 @@ def generate_and_store_embeddings(
     if actions:
         bulk(es, actions)
 
+    return feature_to_embedding
+
 
 if __name__ == "__main__":
     es = Elasticsearch("http://localhost:9200")
     generate_and_store_embeddings("data/apartment_chunks.json", es)
     print("✅ Embeddings indexed")
-
-# Alle Indizes auflisten
-print(es.indices.get_alias("*"))
-
-# Dokumente aus deinem Index abrufen
-res = es.search(index="chunks", query={"match_all": {}})
-for doc in res['hits']['hits']:
-    print(doc['_source'])  # hier steht auch der embedding Vektor
