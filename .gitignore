@@ -1,1 +1,28 @@
+# Secrets / local env
+.env
+*.env
+
+# Python virtual env
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Service credentials
 credentials.json
+
+# Local agent instructions
+AGENTS.md
+
+# Do not track aligned output notebook
+districts_for_personas/scoring_logic/experimental_metric_calculation_output2_aligned.ipynb
+
+# Local dummy data
+districts_for_personas/metrics_definitions/with Dummy Data/
