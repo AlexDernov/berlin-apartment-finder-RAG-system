@@ -14,7 +14,7 @@ A semantic search and recommendation system for Berlin apartments that combines 
 ---
 
 ## Architecture
-
+```bash
 User Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur und Fahrrad"
     ↓
 [Query Parser] → Extract filters (rooms: 3, price ≤ 3000)
@@ -28,8 +28,9 @@ User Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur und Fahrrad"
 [Elasticsearch KNN] → Vector similarity + filter constraints
     ↓
 [Results] → Top-k apartments with scores and features
-
+```
 ## Project Structure
+```bash
 rag-matching-service/
 ├── data/
 │   ├── apartment_chunks.json          # Input: Apartment descriptions (from Step 1)
@@ -49,6 +50,7 @@ rag-matching-service/
 ├── .gitignore                         # Git ignore rules
 ├── requirements.txt                   # Python dependencies
 └── README.md                          # This file
+```
 
 ## Installation
 ### Prerequisites
@@ -59,17 +61,21 @@ rag-matching-service/
 ### Setup
 ```bash
 # 1. Clone repository
+
 git clone <your-repo-url>
 cd rag-matching-service
 
 # 2. Create virtual environment
+
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # 3. Install dependencies
+
 pip install -r requirements.txt
 
 # 4. Start Elasticsearch (Docker)
+
 docker run -d \
   --name elasticsearch \
   -p 9200:9200 \
@@ -78,16 +84,19 @@ docker run -d \
   docker.elastic.co/elasticsearch/elasticsearch:8.11.0
 
 # Verify Elasticsearch is running
+
 curl http://localhost:9200
 ```
 ### Dependencies
 ```txt
 # requirements.txt
+
 elasticsearch==8.11.0
 sentence-transformers==2.2.2
 numpy==1.24.3
 
 # Optional (for notebooks)
+
 jupyter==1.0.0
 pandas==2.0.3
 ```
@@ -379,10 +388,12 @@ docker logs elasticsearch
 2. Import errors in Jupyter
 ```python
 # Add autoreload at top of notebook
+
 %load_ext autoreload
 %autoreload 2
 
 # Verify imports
+
 import sys
 print(sys.path)
 ```
@@ -390,6 +401,7 @@ print(sys.path)
 ```python
 # This is a known issue - see Issue #1 and #4 above
 # Workaround: Post-filter results in application layer
+
 results = retriever.retrieve(query, k=10)
 filtered = [r for r in results 
             if 'low bike infrastructure' not in r['district_features']]
@@ -402,20 +414,24 @@ filtered = [r for r in results
   - Status: Investigating Elasticsearch query structure
   - Workaround: Post-filter in application layer
   - ETA: Next sprint
+
 - [] **Semantic feature matching too broad** (Issue 2)
   - Problem: "Kultur" not matching "culture hub"
   - Possible cause: Embedding similarity threshold too high
   - Fix: Lower threshold or improve feature embeddings
+
 ### Important Improvements 🟡
 - [] **Apartment type exact matching** (Issue 3)
   - Current: Fuzzy matching returns wrong types
   - Fix: Use term query instead of semantic matching
+
 - [] **Location filtering** (Prenzlauer Berg not working)
   - Add neighborhood/district exact matching
   - Currently only semantic, should be term query
 
 ## Next Steps (Step 3: LLM Ranking)
 The current retriever outputs raw search results. **Step 3** will add intelligent re-ranking:
+
 ### Planned Features
 1. **Group by apartment_id**: Merge chunks from same apartment
 2. **LLM Re-ranking**: Use GPT-4/Claude to rank top 3-5 apartments based on:
@@ -423,6 +439,7 @@ The current retriever outputs raw search results. **Step 3** will add intelligen
    - Feature alignment
    - Price-value ratio
 3. **Generate explanations**: 
+
    "This apartment matches because it has excellent bike infrastructure 
    and is within your budget of 2000 EUR. The 3 rooms provide ample space."
 ```
@@ -430,4 +447,4 @@ The current retriever outputs raw search results. **Step 3** will add intelligen
 6. Handle negative features: Filter out apartments with blocked features
 
 
-Built with: Elasticsearch 8.11, Sentence Transformers, Python 3.10
+**Built with:** *Elasticsearch 8.11, Sentence Transformers, Python 3.10*
