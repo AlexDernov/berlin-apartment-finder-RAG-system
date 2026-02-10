@@ -32,24 +32,25 @@ User Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur und Fahrrad"
 ## Project Structure
 ```bash
 rag-matching-service/
-├── data/
-│   ├── apartment_chunks.json          # Input: Apartment descriptions (from Step 1)
-│   ├── apartment_chunks_2.json        # Processed chunks with cleaned features
-│   └── feature_embeddings.json        # Pre-computed district feature vectors
+├── tests/
+│   └── test_retriver.py                                        # Integration tests
 │
 ├── src/
-│   ├── my_embedding_service.py        # SentenceTransformer wrapper
-│   ├── retriever.py                   # Main retrieval logic
-│   ├── create_index.py                # Elasticsearch index setup
-│   ├── generate_embeddings.py         # Batch embedding generation
-│   └── test.py                        # Integration tests
+│   ├── embedding_service.py                                    # SentenceTransformer wrapper
+│   ├── retriever.py                                            # Main retrieval logic
+│
+│── scripts/   
+│   ├── create_index.py                                         # Elasticsearch index setup
+│   ├── generate_embeddings.py                                  # Batch embedding generation
+│
+│── docs/                      
+│   └──readme_Part1.md.txt                                      # Readme to Part 1
+│   └──readme_Part2.md.txt                                      # This file
 │
 ├── notebooks/
-│   └── exploration.ipynb              # Interactive testing & analysis
+│   └── 02_data_prepro_and_retriever_usage.ipynb                # Interactive testing & analysis
 │
-├── .gitignore                         # Git ignore rules
-├── requirements.txt                   # Python dependencies
-└── README.md                          # This file
+├── .gitignore                                                  # Git ignore rules
 ```
 
 ## Installation
