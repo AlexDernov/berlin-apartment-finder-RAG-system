@@ -1,1 +1,5 @@
 .env
+__pycache__/*
+elasticsearch/
+.DS_Store
+data/*.json
