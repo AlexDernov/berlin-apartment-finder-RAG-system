@@ -3,54 +3,84 @@ from elasticsearch import Elasticsearch
 
 def create_apartment_index(es: Elasticsearch):
     """
-     Create Elasticsearch index for apartment chunks
-    with vector and structured fields matching generate_chunks output.
+    Create an Elasticsearch index for apartment chunks used in the RAG pipeline.
+
+    The index schema is designed to support:
+    - Semantic vector search using dense embeddings (KNN, cosine similarity)
+    - Structured filtering (price, rooms, size, district, etc.)
+    - Exact matching on categorical and district-level features
+    - Geo-based queries using latitude/longitude points
+
+    The mapping aligns with the output format produced by `generate_chunks()`.
     """
 
     index_body = {
         "mappings": {
             "properties": {
-                # IDs
+                # ------------------------------------------------------------------
+                # Identifiers
+                # ------------------------------------------------------------------
+                # Stable apartment identifier
                 "apartment_id": {"type": "keyword"},
+                # Numeric district reference
                 "district_id": {"type": "integer"},
-                "chunk_id": {"type": "keyword"},
-                "chunk_type": {"type": "keyword"},
+                "chunk_id": {"type": "keyword"},      # Unique chunk identifier
+                "chunk_type": {"type": "keyword"},    # e.g. "full", "summary"
 
-                # RAG text + embeddings
-                "text": {"type": "text", "analyzer": "english"},
+                # ------------------------------------------------------------------
+                # RAG text and vector embeddings
+                # ------------------------------------------------------------------
+                "text": {
+                    "type": "text",
+                    "analyzer": "english"  # Optimized for semantic text search
+                },
                 "embedding": {
                     "type": "dense_vector",
-                    "dims": 384,
-                    "index": True,
-                    "similarity": "cosine"
+                    "dims": 384,            # Must match SentenceTransformer output
+                    "index": True,          # Enables KNN vector search
+                    "similarity": "cosine"  # Cosine similarity for semantic matching
                 },
 
-                # Strukturierte Felder
+                # ------------------------------------------------------------------
+                # Structured fields for filtering and ranking
+                # ------------------------------------------------------------------
                 "price": {"type": "float"},
-                "rooms": {"type": "float"},  # cast in generate_chunks
+                # Normalized in generate_chunks
+                "rooms": {"type": "float"},
                 "size": {"type": "float"},
                 "address": {"type": "keyword"},
                 "floor": {"type": "keyword"},
-                "apt_type": {"type": "keyword"},
-                "first_tenant": {"type": "keyword"},
+                "apt_type": {"type": "keyword"},     # Wohnung, Studio, etc.
+                "first_tenant": {"type": "keyword"},  # yes / no
                 "neighborhood": {"type": "keyword"},
                 "district": {"type": "keyword"},
+                # Exact feature matching
                 "district_features": {"type": "keyword"},
 
-                # Geo
-                "geo": {"type": "geo_point"}
+                # ------------------------------------------------------------------
+                # Geospatial data
+                # ------------------------------------------------------------------
+                "geo": {
+                    "type": "geo_point"  # Enables distance and bounding box queries
+                }
             }
         }
     }
 
+    # Create index if it does not already exist.
+    # ignore=400 prevents errors when the index is already present.
     es.indices.create(
-        index="apartments",
+        index="apartments_v2",
         body=index_body,
-        ignore=400  # index already exists
+        ignore=400
     )
 
 
 if __name__ == "__main__":
+    # Local Elasticsearch client (no authentication, dev setup)
     es = Elasticsearch("http://localhost:9200")
+
+    # Create or validate index
     create_apartment_index(es)
-    print("✅ Elasticsearch index created")
+
+    print("✅ Elasticsearch index 'apartments_v2' created")
