@@ -104,7 +104,7 @@ pandas==2.0.3
 ## Usage
 ### Step 1: Create Elasticsearch Index
 ```bash
-python src/create_index.py
+python scripts/create_index.py
 ```
 *Output:*
 ✅ Elasticsearch index 'apartments_v2' created
@@ -118,10 +118,10 @@ python src/create_index.py
 
 ### Step 2: Generate and Store Embeddings
 ```bash
-# src/generate_embeddings.py
+# scripts/generate_embeddings.py
 
 - What it does:
-1. Loads apartment chunks from `data/apartment_chunks.json`
+1. Loads apartment chunks from `data/apartment_chunks_v2.json`
 2. Generates embeddings for 35+ district features
 3. Saves feature embeddings to `data/feature_embeddings.json`
 4. Processes and indexes all apartment chunks to Elasticsearch

@@ -156,7 +156,7 @@ def generate_and_store_embeddings(
 
     if save_processed_chunks:
         processed_chunks_path = os.path.join(
-            DATA_DIR, "apartment_chunks_2.json")
+            DATA_DIR, "apartment_chunks_v2.json")
         with open(processed_chunks_path, "w", encoding="utf-8") as f:
             json.dump(processed_chunks, f, indent=2, ensure_ascii=False)
         print(f"✅ Verarbeitete Chunks gespeichert in: {processed_chunks_path}")
@@ -236,7 +236,7 @@ if __name__ == "__main__":
     # Initialize Elasticsearch client (local dev setup)
     es = Elasticsearch("http://localhost:9200")
 
-    original_chunks_path = "data/apartment_chunks.json"
+    original_chunks_path = "data/apartment_chunks_v2.json"
 
     if not os.path.exists(original_chunks_path):
         print(
@@ -257,4 +257,4 @@ if __name__ == "__main__":
     )
 
     print("✅ Apartment embeddings indexed")
-    print("✅ Verarbeitete Chunks gespeichert als: data/apartment_chunks_2.json")
+    print("✅ Verarbeitete Chunks gespeichert als: data/apartment_chunks_v2.json")
