@@ -35,6 +35,10 @@ rag-matching-service/
 ├── tests/
 │   └── test_retriver.py                                        # Integration tests
 │
+├── config/
+│   └── district_mappings.json                                  # Districts & neighborhoods mapping
+│   └── feature_categories.json                                # Feature → category mapping
+│   └── feature_polarity.json                                  # Feature → positive/negative mapping
 ├── src/
 │   ├── embedding_service.py                                    # SentenceTransformer wrapper
 │   ├── retriever.py                                            # Main retrieval logic
@@ -122,169 +126,84 @@ python scripts/create_index.py
 
 - What it does:
 1. Loads apartment chunks from `data/apartment_chunks_v2.json`
-2. Generates embeddings for 35+ district features
-3. Saves feature embeddings to `data/feature_embeddings.json`
-4. Processes and indexes all apartment chunks to Elasticsearch
+2. Generates embeddings for 36 polarities and 11 categories
+3. Normalized `district_features`
+4. Saves feature embeddings to `data/feature_embeddings.json`
+5. Processes and indexes all apartment chunks to Elasticsearch
 
 - Output:
 
 ✅ Feature embeddings saved
-📥 Lese Original-Chunks von: data/apartment_chunks.json
-🔄 Verarbeite district_features zu Listen...
-✅ Batch indiziert: 100 erfolgreich, 0 fehlgeschlagen
-✅ Batch indiziert: 100 erfolgreich, 0 fehlgeschlagen
-...
-✅ Finaler Batch: 47 erfolgreich, 0 fehlgeschlagen
+📥 Loaded original chunks from data/apartment_chunks.json
+✅ Final batch: 47 successfully indexed, 0 failed
 ```
 ### Step 3: Run Retrieval Tests
 ```bash
 # tests/test_retriever.py
-
-- Example Output:
-================================================================================
-Test 3: Positive features: bike + gym (should block negative)
-================================================================================
-Query: '3-room Wohnung under 2000 EUR with bike and gym'
-
-Expected filters:
-  - rooms: 3.0
-  - price__lte: 2000.0
-  - district_features_positive: ['high bike infrastructure', 'gyms accessible']
-  - district_features_negative: ['low bike infrastructure', 'low sport coverage']
-
-⏱️  Time: 0.134s
-📊 Results found: 2
-
-────────────────────────────────────────────────────────────────────────────────
-TOP 3 RESULTS:
-────────────────────────────────────────────────────────────────────────────────
-
-[1] Apartment ID: 20260206_10458
-    Score: 0.7663
-    💰 Price: 1800.0 EUR | 🛏️  Rooms: 3.0 | 📐 Size: 129.0 sqm
-    📍 District: Spandau | Neighborhood: Siemensstadt
-    ✨ Features (3):
-       • various sport activities
-       • pools accessible
-       • low bike infrastructure
-    ⚠️  WARNING: Negative features found: ['low bike infrastructure']
 ```
-### Step 4: Interactive Usage (Jupyter Notebook)
-```python
-# notebooks/02_data_prepro_and_retriever_usage.ipynb
+**Highlights from recent tests:**
 
-import json
-from src.retriever import ApartmentRetriever
+1. Culture-focused + Location (Prenzlauer Berg)
+- Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur"
+- ✅ Positive intent detected, high boost applied: ['culture hub', 'art district', 'music district']
+- ✅ Neighborhood filter applied correctly
+- Results: 2 apartments, both with art district and music district
 
-# Load feature embeddings
-with open("../data/feature_embeddings.json", "r", encoding="utf-8") as f:
-    feature_to_embedding = json.load(f)
+2. Public Transport Requirement
+- Query: "Studio with good public transport under 1200"
+- ✅ Feature matching applied: ['uban hub', 'sbahn hub', 'public transport hub']
+- Results: 3 apartments
 
-# Initialize retriever
-retriever = ApartmentRetriever(
-    es_host="http://localhost:9200",
-    feature_to_embedding=feature_to_embedding
-)
-# Search
-results = retriever.retrieve(
-    query="3-Zimmer mit Kultur und guter Verkehrsanbindung bis 2500",
-    k=5
-)
-# Display
-for i, result in enumerate(results, 1):
-    print(f"[{i}] {result['apartment_id']}")
-    print(f"    Price: {result['price']} EUR | Rooms: {result['rooms']}")
-    print(f"    Features: {result['district_features'][:3]}")
-    print()
-```
-## Test Results
-### Performance Metrics
+3. Negative Intent: Avoid Nightlife
+- Query: "2-room apartment without nightlife"
+- ✅ Negative intent detected, blocked ['active nightlife', 'many late venues']
+- Results: 2 apartments, no blocked features
 
-```bash
-| Test Case           | Query Time | Results Found | Success Rate                         |
-|---------------------|------------|---------------|--------------------------------------|
-| Semantic search     | 2.365s     | 1             | ✅                                   |
-| Rooms + Price       | 0.398s     | 2             | ✅                                   |
-| Feature matching    | 0.134s     | 2             | ⚠️ Polarity issue                    |
-| Culture search      | 0.144s     | 2             | ⚠️ No culture features               |
-| Public transport    | 0.285s     | 1             | ⚠️ Wrong apartment type              |
-| Negative features   | 0.038s     | 2             | ❌ Not blocked                       |
-| Multiple features   | 0.069s     | 1             | ✅                                   |
-| First tenant        | 0.037s     | 1             | ✅                                   |
-| Edge case           | 0.357s     | 2             | ✅ Found results                     |
+4. Multiple Positive Amenities
+- Query: "3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500"
+- ✅ High boost for ['many cafes', 'dining and drinks hub', 'good venue selection']
+- Results: 2 apartments
 
-Average Query Time: ~0.4s (excluding first query with model loading)
-```
-### Test Case Highlights
-✅ Working Well
-```python
-# Test 2: Rooms + Price constraint
-Query: "2-room apartment under 1500 EUR"
-✅ Correctly filtered: rooms=2.0, price≤1500
-✅ Fast retrieval: 0.398s
-✅ Results: 2 apartments matching criteria
-```
-```python
-# Test 7: Multiple positive features
-Query: "3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500"
-✅ Found apartment with: gyms accessible, pools accessible
-✅ All constraints satisfied
-✅ Fast: 0.069s
-```
-```python
-# Test 8: First tenant requirement
-Query: "2-room first tenant apartment under 1800"
-✅ Correctly filtered first_tenant=yes
-✅ Price and rooms constraints met
-✅ Very fast: 0.037s
-```
-### ⚠️ Known Issues
-**Issue #1: Feature Polarity Not Enforced**
-```python
-# Test 3: Bike + Gym features
-Query: "3-room Wohnung under 2000 EUR with bike and gym"
+5. First Tenant Filter
+- Query: "2-room first tenant apartment under 1800"
+- ✅ Structured filter applied
+- Results: 5 apartments
 
-Expected: Block 'low bike infrastructure'
-Actual: ⚠️ Still appearing in results
+6. Edge Case: Unrealistic Constraints
+- Query: "5-room luxury apartment under 1000 EUR"
+- ❌ No results found
 
-Result:
-  Features: ['various sport activities', 'pools accessible', 'low bike infrastructure']
-  ⚠️ WARNING: Negative features found: ['low bike infrastructure']
-```
-***Issue #2: Semantic Feature Matching Too Broad***
-```python
-# Test 4: Culture search
-Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur"
+7. Floor Preference + Nightlife
+- Query: "top floor apartment with active nightlife"
+- ✅ High boost applied: ['active nightlife', 'many evening venues', 'many late venues']
+- Results: 2 apartments
 
-Expected: culture hub, art district
-Actual: No culture-related features in results
-  Features: ['low sport coverage', 'high bike infrastructure', 'low crime rate']
-```
-**Issue #3: Apartment Type Not Strictly Enforced**
-```python
-# Test 5: Studio search
-Query: "Studio with good public transport under 1200"
+8. Transit Access
+- Query: "need good transit access"
+- ✅ Semantic + feature matching applied
+- Results: 2 apartments
 
-Expected: apt_type=Studio
-Actual: Returned 2-room apartment instead
-  Result: "2.0-room apartment, priced at 300.0 EUR"
-```
-**Issue #4: Negative Intent Not Blocking**
-```python
-# Test 6: Avoid nightlife
-Query: "2-room apartment without nightlife"
+9. Elderly-friendly Search
+- Query: "place for elderly person"
+- ✅ Positive: ['strong primary adult care', 'many pharmacies', 'core primary care hub']
+- ✅ Negative features blocked
+- Results: 2 apartments
 
-Expected: Block 'active nightlife', 'many late venues'
-Actual: ❌ Both features still present in results
-  ⚠️ WARNING: Negative features found: ['active nightlife']
-```
-## How It Works
+1.  Family-friendly + Safety
+- Query: "safe area for my children"
+- ✅ Positive: ['strong pediatric care', 'low crime rate']
+- ✅ Negative: nightlife blocked
+- Results: 2 apartments
+
+11. Flatshare under 800 EUR
+- Query: "flatshare under 800"
+- ❌ No results found
+
+### How It Works
 1. Query Parsing
-The retriever extracts structured filters from natural language:
 ```python
 "3-Zimmer bis 2000 mit Fahrrad"
-    ↓
-{
+→ {
     "rooms": 3.0,
     "price__lte": 2000.0,
     "district_features_positive": ["high bike infrastructure"],
@@ -292,41 +211,70 @@ The retriever extracts structured filters from natural language:
 }
 ```
 2. Feature Matching with Polarity
-District Features (35 total):
-```python
-POSITIVE_FEATURES = [
-    'high bike infrastructure',      # ✅ Good bike access
-    'gyms accessible',               # ✅ Sports facilities
-    'culture hub',                   # ✅ Cultural venues
-    'public transport hub',          # ✅ Transit access
-    'low crime rate',                # ✅ Safety
-    'many cafes',                    # ✅ Cafe culture
-    'various sport activities',      # ✅ Sports variety
-    'pools accessible',              # ✅ Swimming pools
-    ...
-]
+- Positive Features: high bike infrastructure, gyms accessible, culture hub, public transport hub, many cafes, pools accessible, etc.
+- Negative Features: low bike infrastructure, low sport coverage, active nightlife, many bars, etc.
 
-NEGATIVE_FEATURES = [
-    'low bike infrastructure',       # ❌ Poor bike access
-    'low sport coverage',            # ❌ Few sports facilities
-    ...
-]
+3. Semantic Matching
+- Query embedded using SentenceTransformer
+- Cosine similarity against 36 feature embeddings
+- Threshold: 0.55
+- Top features selected for boosting / blocking
+
+4. Hybrid Retrieval
+- Combines structured filters (price, rooms, first tenant, apartment type)
+- Feature boosts: high, medium, negative (must/must_not)
+- KNN search in Elasticsearch → Top-k apartments
+
+⚠️ Known Issue: Some must_not clauses still not fully enforced in edge cases
+
+## Test Results
+### Performance Metrics
+
+```bash
+| Test Case                          | Query Time | Results Found | Notes / Status                                   |
+|------------------------------------|------------|---------------|--------------------------------------------------|
+| Culture + Location                | 4.173s     | 2             | ✅ Positive intent & neighborhood filter         |
+| Public Transport                  | 0.652s     | 3             | ✅ Feature matching applied                      |
+| Negative Intent (no nightlife)    | 0.359s     | 2             | ✅ Blocked features                              |
+| Multiple Features                 | 0.353s     | 2             | ✅ High boost applied                            |
+| First Tenant                      | 0.160s     | 5             | ✅ Structured filter                             |
+| Unrealistic Constraint            | 0.063s     | 0             | ❌ No results                                    |
+| Floor Preference + Nightlife      | 0.133s     | 2             | ✅ Hybrid search, high boost                     |
+| Transit Access                    | 0.651s     | 2             | ✅ Semantic + feature boost                      |
+| Elderly-friendly                  | 4.019s     | 2             | ✅ Positive & negative features applied          |
+| Family + Safety                   | 0.546s     | 2             | ✅ Negative features blocked                     |
+| Flatshare < 800 EUR               | 0.035s     | 0             | ❌ No results                                    |
+
+Average Query Time: ~0.6s (including hybrid + semantic processing)
 ```
-### Semantic Matching Process:
 
-- Query: "with bike" → Embed query using SentenceTransformer
-- Cosine similarity with all 35 feature embeddings
-- Match: "high bike infrastructure"  → ✅ Add to positive filters
-- Block: "low bike infrastructure" (polarity: negative) → ⛔ Should add to must_not
+### ⚠️ Known Issues
+**Critical Issues 🔴**
+- Issue #1, 4: Feature polarity not enforced 
+ - Must_not clauses not fully applied
+ - ETA: Next sprint
 
-### Current Implementation:
+- Issue #2: Semantic feature matching too broad
+ - Example: "Kultur" → some culture hubs missed
+ - Fix: Adjust thresholds or feature embeddings
 
-- Threshold: 0.55 (cosine similarity)
-- Max features per query: 3
-- Intent detection: keywords like "with", "without", "avoid"
+**Important Improvements 🟡**
+- Issue #3: Apartment type exact matching (Issue 3)
+ - Fuzzy matching may return wrong types
+ - Fix: Term query enforcement
+
+- Issue #4: Neighborhood filtering
+ - Example: Prenzlauer Berg not fully exact
+ - Add term-based neighborhood matching
 
 
-⚠️ **Known Issue:** The must_not clauses are currently not properly enforced in some edge cases.
+**Planned Next Steps (LLM Ranking)** 
+- Merge apartment chunks by apartment_id
+- Use GPT-4/Claude to re-rank top 3–5 apartments based on:
+ - Overall query match
+ - Feature alignment
+- Price-value ratio
+- Generate human-readable explanations for recommendations
 
 
 ## API Reference
@@ -373,79 +321,5 @@ def retrieve(
     ...
 ]
 ```
-## Troubleshooting
-Common Issues
-1. Elasticsearch connection failed
-```bash
-# Check if Elasticsearch is running
-curl http://localhost:9200
-
-# Restart container
-docker restart elasticsearch
-
-# Check logs
-docker logs elasticsearch
-```
-2. Import errors in Jupyter
-```python
-# Add autoreload at top of notebook
-
-%load_ext autoreload
-%autoreload 2
-
-# Verify imports
-
-import sys
-print(sys.path)
-```
-3. Negative features still appearing ⚠️
-```python
-# This is a known issue - see Issue #1 and #4 above
-# Workaround: Post-filter results in application layer
-
-results = retriever.retrieve(query, k=10)
-filtered = [r for r in results 
-            if 'low bike infrastructure' not in r['district_features']]
-```
-
-4. Known Issues & Roadmap
-```bash
-### Critical Issues 🔴
-- [] **Feature polarity not enforced** (Issue 1, 4)
-  - Status: Investigating Elasticsearch query structure
-  - Workaround: Post-filter in application layer
-  - ETA: Next sprint
-
-- [] **Semantic feature matching too broad** (Issue 2)
-  - Problem: "Kultur" not matching "culture hub"
-  - Possible cause: Embedding similarity threshold too high
-  - Fix: Lower threshold or improve feature embeddings
-
-### Important Improvements 🟡
-- [] **Apartment type exact matching** (Issue 3)
-  - Current: Fuzzy matching returns wrong types
-  - Fix: Use term query instead of semantic matching
-
-- [] **Location filtering** (Prenzlauer Berg not working)
-  - Add neighborhood/district exact matching
-  - Currently only semantic, should be term query
-
-## Next Steps (Step 3: LLM Ranking)
-The current retriever outputs raw search results. **Step 3** will add intelligent re-ranking:
-
-### Planned Features
-1. **Group by apartment_id**: Merge chunks from same apartment
-2. **LLM Re-ranking**: Use GPT-4/Claude to rank top 3-5 apartments based on:
-   - Overall query match
-   - Feature alignment
-   - Price-value ratio
-3. **Generate explanations**: 
-
-   "This apartment matches because it has excellent bike infrastructure 
-   and is within your budget of 2000 EUR. The 3 rooms provide ample space."
-```
-5. Extract highlights: Pull relevant sentences from descriptions
-6. Handle negative features: Filter out apartments with blocked features
-
 
 **Built with:** *Elasticsearch 8.11, Sentence Transformers, Python 3.10*

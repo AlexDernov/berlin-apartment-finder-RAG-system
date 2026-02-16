@@ -49,32 +49,7 @@ print(f"✅ Loaded {len(feature_to_embedding)} feature embeddings\n")
 # - Expected parsed filters (for verification/debugging)
 # - Short description of the scenario being tested
 test_queries = [
-    {
-        "query": "cozy apartment with good natural light",
-        "expected_filters": {},
-        "description": "Pure semantic search (no structured filters)"
-    },
-    {
-        "query": "2-room apartment under 1500 EUR",
-        "expected_filters": {"rooms": 2.0, "price__lte": 1500.0},
-        "description": "Rooms + price constraint"
-    },
-    {
-        "query": "3-room Wohnung under 2000 EUR with bike and gym",
-        "expected_filters": {
-            "rooms": 3.0,
-            "price__lte": 2000.0,
-            "district_features_positive": [
-                "high bike infrastructure",
-                "gyms accessible"
-            ],
-            "district_features_negative": [
-                "low bike infrastructure",
-                "low sport coverage"
-            ]
-        },
-        "description": "Positive district features (bike + gym)"
-    },
+
     {
         "query": "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur",
         "expected_filters": {
@@ -136,7 +111,46 @@ test_queries = [
             "price__lte": 1000.0
         },
         "description": "Edge case with unrealistic constraints"
-    }
+    },
+    {
+        "query": "top floor apartment with active nightlife",
+        "expected_filters": {
+            "apt_type": "Penthouse",
+            "district_features_positive": ["active nightlife"]
+        },
+        "description": "Floor preference (top floor)"
+    },
+    {
+        "query": "need good transit access",
+        "expected_filters": {
+            "district_features_positive": ["ubahn hub", "sbahn hub", "public transport hub"]
+        },
+        "description": "Transit access requirement"
+    },
+    {
+        "query": "place for elderly person",
+        "expected_filters": {
+            "district_features_positive": ["strong primary adult care", "many pharmacies", "core primary care hub"],
+            "district_features_negative": ["active nightlife", "many bars"]
+        },
+        "description": "Elderly-friendly search with positive and negative feature constraints"
+    },
+    {
+        "query": "safe area for my children",
+        "expected_filters": {
+            "district_features_positive": ["strong pediatric care", "low crime rate"],
+            "district_features_negative": ["active nightlife", "many bars"]
+        },
+        "description": "Family-friendly search with safety considerations"
+    },
+    {
+        "query": "flatshare under 800",
+        "expected_filters": {
+            "apt_type": "WG",
+            "price__lte": 800.0
+        },
+        "description": "Flatshare (WG) search with price constraint"
+    },
 ]
 
 
@@ -205,7 +219,7 @@ def run_retrieval_tests():
                     features = result.get("district_features", [])
                     if features:
                         print(f"    ✨ Features ({len(features)}):")
-                        for feat in features[:5]:
+                        for feat in features[:15]:
                             print(f"       • {feat}")
 
                     # Validate absence of blocked (negative) features

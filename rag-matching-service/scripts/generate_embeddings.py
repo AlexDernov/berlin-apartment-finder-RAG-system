@@ -4,39 +4,81 @@ from elasticsearch import Elasticsearch
 import json
 import os
 import math
+import numpy as np
+from pathlib import Path
+from typing import Any, Dict, List
+"""
+Embedding & Indexing Pipeline
+=============================
 
-# ---------------------------------------------------------------------
-# Path configuration
-# ---------------------------------------------------------------------
-# Resolve project base directory and data directory dynamically
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+This module performs the following tasks:
 
-# Ensure the data directory exists
-os.makedirs(DATA_DIR, exist_ok=True)
+1. Load preprocessed apartment chunks
+2. Generate semantic embeddings for:
+   - Apartment descriptions
+   - District-level features
+3. Normalize structured fields
+4. Persist feature embeddings
+5. Bulk index enriched documents into Elasticsearch
 
-# Path where pre-computed district feature embeddings will be stored
-FEATURE_EMBEDDINGS_PATH = os.path.join(DATA_DIR, "feature_embeddings.json")
+Designed for:
+- Offline preprocessing
+- Elasticsearch 8.x
+- Hybrid semantic + structured retrieval systems
+"""
+
+# =============================================================================
+# PATH CONFIGURATION
+# =============================================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+CONFIG_DIR = BASE_DIR / "config"
+
+DATA_DIR.mkdir(exist_ok=True)
+
+FEATURE_EMBEDDINGS_PATH = DATA_DIR / "feature_embeddings.json"
 
 
-def safe_float(value, default=0.0):
+# =============================================================================
+# CONFIG LOADING
+# =============================================================================
+
+def load_district_features_from_polarity(
+    config_path: Path = CONFIG_DIR
+) -> List[str]:
+    """
+    Load canonical district features from feature_polarity.json.
+
+    Returns
+    -------
+    List[str]
+        List of district-level feature names.
+    """
+    polarity_path = config_path / "feature_polarity.json"
+
+    with open(polarity_path, encoding="utf-8") as f:
+        polarity_data = json.load(f)
+
+    return list(polarity_data.keys())
+
+
+# =============================================================================
+# UTILITY FUNCTIONS
+# =============================================================================
+
+def safe_float(value: Any, default: float = 0.0) -> float:
     """
     Safely convert a value to float.
 
     Handles:
-    - None values
-    - NaN values
-    - Invalid types (strings, objects)
-
-    Args:
-        value: Input value to convert
-        default: Fallback value if conversion fails
-
-    Returns:
-        float
+    - None
+    - NaN
+    - Invalid string/object types
     """
     if value is None:
         return default
+
     try:
         result = float(value)
         return default if math.isnan(result) else result
@@ -44,64 +86,89 @@ def safe_float(value, default=0.0):
         return default
 
 
+def normalize_district_features(features_input: Any) -> List[str]:
+    """
+    Normalize district_features field into a clean list of strings.
+
+    Supported input formats:
+    - List[str]
+    - Multiline bullet string
+    - None / empty values
+    """
+    if not features_input:
+        return []
+
+    if isinstance(features_input, list):
+        return [str(f).strip() for f in features_input if f]
+
+    if isinstance(features_input, str):
+        lines = features_input.strip().split("\n")
+        features = []
+
+        for line in lines:
+            line = line.strip()
+            if line.startswith("-"):
+                line = line[1:].strip()
+            if line:
+                features.append(line)
+
+        return features
+
+    return []
+
+
+# =============================================================================
+# MAIN PIPELINE
+# =============================================================================
+
 def generate_and_store_embeddings(
     chunks_path: str,
     es: Elasticsearch,
     batch_size: int = 32,
     save_processed_chunks: bool = True
-):
+) -> Dict[str, List[float]]:
     """
-    Generate embeddings for apartment chunks and index them into Elasticsearch.
+    Generate embeddings and index apartment data into Elasticsearch.
 
-    This function performs the following steps:
-    1. Load RAG-ready apartment chunks from JSON
-    2. Generate embeddings for predefined district features
-    3. Persist feature embeddings for later semantic matching
-    4. Normalize and clean district feature formats
-    5. Generate embeddings for apartment text chunks
-    6. Index all data into Elasticsearch using bulk indexing
+    Pipeline
+    --------
+    1. Load apartment chunks
+    2. Generate district feature embeddings
+    3. Persist feature embeddings
+    4. Normalize chunks
+    5. Generate text embeddings in batches
+    6. Bulk index into Elasticsearch
 
-    Args:
-        chunks_path: Path to apartment_chunks.json
-        es: Initialized Elasticsearch client
-        batch_size: Number of chunks processed per embedding batch
-        save_processed_chunks: Whether to persist cleaned chunks to disk
+    Parameters
+    ----------
+    chunks_path : str
+        Path to apartment_chunks JSON file.
+    es : Elasticsearch
+        Initialized Elasticsearch client.
+    batch_size : int
+        Number of text chunks embedded per batch.
+    save_processed_chunks : bool
+        Whether to persist cleaned chunks to disk.
 
-    Returns:
-        Dict mapping district feature → embedding vector
+    Returns
+    -------
+    Dict[str, List[float]]
+        Mapping of district feature → embedding vector.
     """
 
-    # -----------------------------------------------------------------
-    # Load apartment chunks
-    # -----------------------------------------------------------------
-    with open(chunks_path, "r", encoding="utf-8") as f:
+    # -------------------------------------------------------------------------
+    # Load chunks
+    # -------------------------------------------------------------------------
+    with open(chunks_path, encoding="utf-8") as f:
         chunks = json.load(f)
 
-    # Initialize sentence embedding service
     embedder = EmbeddingService()
 
-    # -----------------------------------------------------------------
-    # Define canonical district feature vocabulary
-    # -----------------------------------------------------------------
-    district_features = [
-        'high sport coverage', 'various sport activities', 'gyms accessible',
-        'pools accessible', 'low sport coverage', 'highly convenient',
-        'daily convenience', 'commercial hotspot', 'shopping destination',
-        'high bike infrastructure', 'low bike infrastructure',
-        'medium bike infrastructure', 'very high bike infrastructure',
-        'sbahn hub', 'public transport hub', 'bus tram hub', 'uban hub',
-        'low crime rate', 'active nightlife', 'many evening venues',
-        'many late venues', 'dining and drinks hub', 'good venue selection',
-        'many cafes', 'culture hub', 'art district', 'music district',
-        'core primary care hub', 'full spectrum healthcare',
-        'high hospital density', 'many dental clinics', 'many pharmacies',
-        'specialist hub', 'strong pediatric care',
-        'strong primary adult care', 'sunday pharmacy access'
-    ]
+    # -------------------------------------------------------------------------
+    # Generate district feature embeddings
+    # -------------------------------------------------------------------------
+    district_features = load_district_features_from_polarity()
 
-    # -----------------------------------------------------------------
-    # Generate and persist embeddings for district-level features
-    # -----------------------------------------------------------------
     feature_to_embedding = {
         feature: embedder.embed_text(feature)
         for feature in district_features
@@ -110,70 +177,52 @@ def generate_and_store_embeddings(
     with open(FEATURE_EMBEDDINGS_PATH, "w", encoding="utf-8") as f:
         json.dump(feature_to_embedding, f, ensure_ascii=False)
 
-    print("✅ Feature embeddings saved")
+    print("Feature embeddings saved.")
 
-    # -----------------------------------------------------------------
-    # Helper: normalize district_features field
-    # -----------------------------------------------------------------
-    def parse_district_features(features_input):
-        """
-        Normalize district_features into a clean list of strings.
-
-        Supports:
-        - Lists
-        - Multiline strings with bullet points
-        - Empty / missing values
-        """
-        if not features_input:
-            return []
-
-        if isinstance(features_input, list):
-            return [str(f).strip() for f in features_input if f]
-
-        if isinstance(features_input, str):
-            lines = features_input.strip().split("\n")
-            features = []
-            for line in lines:
-                line = line.strip()
-                if line.startswith("-"):
-                    line = line[1:].strip()
-                if line:
-                    features.append(line)
-            return features
-
-        return []
-
-    # -----------------------------------------------------------------
-    # Normalize chunks and optionally persist cleaned version
-    # -----------------------------------------------------------------
+    # -------------------------------------------------------------------------
+    # Normalize chunks
+    # -------------------------------------------------------------------------
     processed_chunks = []
+
     for chunk in chunks:
         processed = chunk.copy()
-        processed["district_features"] = parse_district_features(
+        processed["district_features"] = normalize_district_features(
             chunk.get("district_features")
         )
         processed_chunks.append(processed)
 
     if save_processed_chunks:
-        processed_chunks_path = os.path.join(
-            DATA_DIR, "apartment_chunks_v2.json")
+        processed_chunks_path = DATA_DIR / "apartment_chunks_v2.json"
+
         with open(processed_chunks_path, "w", encoding="utf-8") as f:
             json.dump(processed_chunks, f, indent=2, ensure_ascii=False)
-        print(f"✅ Verarbeitete Chunks gespeichert in: {processed_chunks_path}")
 
-    # -----------------------------------------------------------------
-    # Batch embedding + bulk indexing into Elasticsearch
-    # -----------------------------------------------------------------
+        print(f"Processed chunks stored at: {processed_chunks_path}")
+
+    # -------------------------------------------------------------------------
+    # Batch embedding + bulk indexing
+    # -------------------------------------------------------------------------
     actions = []
 
-    for i in range(0, len(chunks), batch_size):
-        batch = chunks[i:i + batch_size]
+    for i in range(0, len(processed_chunks), batch_size):
 
-        # Generate embeddings for apartment text
+        batch = processed_chunks[i:i + batch_size]
         texts = [c["text"] for c in batch]
         embeddings = embedder.embed_batch(texts)
 
         for chunk, emb in zip(batch, embeddings):
+
+            feature_embs = [
+                feature_to_embedding[f]
+                for f in chunk.get("district_features", [])
+                if f in feature_to_embedding
+            ]
+
+            district_feature_emb = (
+                np.mean(feature_embs, axis=0).tolist()
+                if feature_embs else None
+            )
+
             action = {
                 "_index": "apartments_v2",
                 "_source": {
@@ -183,7 +232,7 @@ def generate_and_store_embeddings(
                     "text": chunk["text"],
                     "embedding": emb,
 
-                    # Structured filters
+                    # Structured attributes
                     "price": safe_float(chunk.get("price")),
                     "rooms": safe_float(chunk.get("rooms")),
                     "size": safe_float(chunk.get("size")),
@@ -193,68 +242,71 @@ def generate_and_store_embeddings(
                     "first_tenant": chunk.get("first_tenant", "no"),
                     "neighborhood": chunk.get("neighborhood"),
                     "district": chunk.get("district"),
-                    "district_id": int(chunk["district_id"])
-                    if chunk.get("district_id") else 0,
-
-                    # District-level semantics
-                    "district_features": parse_district_features(
-                        chunk.get("district_features")
+                    "district_id": (
+                        int(chunk["district_id"])
+                        if chunk.get("district_id") else 0
                     ),
 
-                    # Geo information (optional)
-                    "geo": {
-                        "lat": float(chunk["geo"]["lat"]),
-                        "lon": float(chunk["geo"]["lon"])
-                    } if "geo" in chunk else None
-                }
+                    # District semantics
+                    "district_features": chunk.get("district_features", []),
+                    "district_feature_embeddings": district_feature_emb,
+
+                    # Optional geo
+                    "geo": (
+                        {
+                            "lat": float(chunk["geo"]["lat"]),
+                            "lon": float(chunk["geo"]["lon"]),
+                        }
+                        if "geo" in chunk else None
+                    ),
+                },
             }
+
             actions.append(action)
 
-        # Flush bulk actions periodically
+        # Flush periodically
         if len(actions) >= 100:
             try:
                 success, failed = bulk(es, actions, stats_only=True)
-                print(
-                    f"✅ Batch indiziert: {success} erfolgreich, {failed} fehlgeschlagen")
+                print(f"Batch indexed: {success} success | {failed} failed")
                 actions = []
             except BulkIndexError as e:
-                print(f"❌ BulkIndexError: {len(e.errors)} Fehler im Batch")
-                for error in e.errors[:2]:
-                    print(f"  Fehler: {error}")
+                print(f"Bulk indexing error: {len(e.errors)} failures")
                 raise
 
     # Final flush
     if actions:
         success, failed = bulk(es, actions, stats_only=True)
-        print(
-            f"✅ Finaler Batch: {success} erfolgreich, {failed} fehlgeschlagen")
+        print(f"Final batch indexed: {success} success | {failed} failed")
 
     return feature_to_embedding
 
 
+# =============================================================================
+# SCRIPT ENTRY POINT
+# =============================================================================
+
 if __name__ == "__main__":
-    # Initialize Elasticsearch client (local dev setup)
+
     es = Elasticsearch("http://localhost:9200")
 
-    original_chunks_path = "data/apartment_chunks_v2.json"
+    original_chunks_path = DATA_DIR / "apartment_chunks_v2.json"
 
-    if not os.path.exists(original_chunks_path):
-        print(
-            f"❌ Original chunks Datei nicht gefunden: {original_chunks_path}")
-        print("Verfügbare Dateien in data/:")
-        for f in os.listdir("data"):
-            print(f"  - {f}")
+    if not original_chunks_path.exists():
+        print(f"Chunks file not found: {original_chunks_path}")
+        print("Available files in data/:")
+        for f in DATA_DIR.iterdir():
+            print(f" - {f.name}")
         exit(1)
 
-    print(f"📥 Lese Original-Chunks von: {original_chunks_path}")
-    print("🔄 Verarbeite district_features zu Listen...")
+    print(f"Reading chunks from: {original_chunks_path}")
+    print("Processing and indexing...")
 
     generate_and_store_embeddings(
-        chunks_path=original_chunks_path,
+        chunks_path=str(original_chunks_path),
         es=es,
         batch_size=32,
-        save_processed_chunks=True
+        save_processed_chunks=True,
     )
 
-    print("✅ Apartment embeddings indexed")
-    print("✅ Verarbeitete Chunks gespeichert als: data/apartment_chunks_v2.json")
+    print("Apartment embeddings successfully indexed.")
