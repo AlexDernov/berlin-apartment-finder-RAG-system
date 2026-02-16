@@ -1394,6 +1394,7 @@ class ApartmentRetriever:
         # -----------------------------------------------------------------------
         # KNN BASE CONFIGURATION (for semantic and hybrid)
         # -----------------------------------------------------------------------
+
         knn_query = {
             "field": "embedding",
             "query_vector": query_embedding,  # Using original query embedding
@@ -1402,19 +1403,33 @@ class ApartmentRetriever:
             "num_candidates": KNN_NUM_CANDIDATES,
         }
 
-        # Add filters to KNN query if any exist
-        knn_filter = {}
-        if structured_filters:
-            knn_filter["must"] = structured_filters
-            print(f"✅ KNN MUST filters: {len(structured_filters)}")
+        # Build filters for KNN query
+        if structured_filters or must_not_clauses:
+            bool_filter = {}
 
-        if must_not_clauses:
-            knn_filter["must_not"] = must_not_clauses
-            print(f"✅ KNN MUST NOT filters: {len(must_not_clauses)}")
+            # MUST filters (structured filters like price, rooms, location)
+            if structured_filters:
+                bool_filter["must"] = structured_filters
+                print(f"✅ KNN MUST filters: {len(structured_filters)}")
 
-        if knn_filter:
-            knn_query["filter"] = {"bool": knn_filter}
-            print(f"🔍 KNN filter active: {list(knn_filter.keys())}")
+            # MUST NOT filters (negative features to exclude) - THIS IS CRITICAL!
+            if must_not_clauses:
+                bool_filter["must_not"] = must_not_clauses
+                print(f"✅ KNN MUST NOT filters: {len(must_not_clauses)}")
+                for clause in must_not_clauses:
+                    feature = clause['term']['district_features.keyword']['value']
+                    print(f"   ⛔ Active MUST NOT: '{feature}'")
+
+            # ALWAYS set the bool filter, even if only must_not is present
+            knn_query["filter"] = {"bool": bool_filter}
+            print(f"🔍 KNN filter active with: {list(bool_filter.keys())}")
+
+            # Extra debug for pure MUST_NOT cases (no structured filters)
+            if not structured_filters and must_not_clauses:
+                print(
+                    f"   📌 Pure MUST_NOT filter with {len(must_not_clauses)} clauses")
+        else:
+            print("🔍 KNN without filters")
 
         # -----------------------------------------------------------------------
         # CASE 2: SEMANTIC ONLY - Pure vector search with optional boosts
