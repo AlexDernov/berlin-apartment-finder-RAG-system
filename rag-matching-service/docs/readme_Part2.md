@@ -186,14 +186,16 @@ python scripts/create_index.py
 9. Elderly-friendly Search
 - Query: "place for elderly person"
 - ✅ Positive: ['strong primary adult care', 'many pharmacies', 'core primary care hub']
-- ✅ Negative features blocked
-- Results: 2 apartments
+- ✅ Blocked Negatives: ['active nightlife', 'many evening venues', 'many late venues', 'dining and drinks hub', 'good venue selection']
+- ⚠️ Issue: Apartments with active nightlife still appear in results
+- Results: 2 apartments (but both contain blocked features)
 
 1.  Family-friendly + Safety
 - Query: "safe area for my children"
 - ✅ Positive: ['strong pediatric care', 'low crime rate']
-- ✅ Negative: nightlife blocked
-- Results: 2 apartments
+- ✅ Blocked Negatives: 'active nightlife', 'many evening venues', 'many late venues', 'dining and drinks hub', 'good venue selection'
+- ⚠️ Issue: Apartments with active nightlife still appear in results
+- Results: 2 apartments (but both contain blocked features)
 
 11. Flatshare under 800 EUR
 - Query: "flatshare under 800"
