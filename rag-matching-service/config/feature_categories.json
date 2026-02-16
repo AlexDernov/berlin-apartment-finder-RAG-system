@@ -1,0 +1,223 @@
+{
+  "public_transport": {
+    "features": [
+      "uban hub",
+      "sbahn hub",
+      "public transport hub",
+      "bus tram hub"
+    ],
+    "descriptions": [
+      "near subway",
+      "near metro",
+      "near train",
+      "near u-bahn",
+      "near s-bahn",
+      "good public transport",
+      "transit access",
+      "public transportation",
+      "near station",
+      "train station",
+      "öffentliche verkehrsmittel",
+      "verkehrsanbindung",
+      "nahverkehr"
+    ]
+  },
+  "bike_infrastructure": {
+    "features": [
+      "high bike infrastructure",
+      "very high bike infrastructure",
+      "medium bike infrastructure"
+    ],
+    "descriptions": [
+      "bike friendly",
+      "cycling",
+      "bicycle",
+      "bike lanes",
+      "bike paths",
+      "fahrradfreundlich",
+      "fahrrad",
+      "radwege"
+    ]
+  },
+  "sports_recreation": {
+    "features": [
+      "high sport coverage",
+      "various sport activities",
+      "gyms accessible",
+      "pools accessible"
+    ],
+    "descriptions": [
+      "gym nearby",
+      "fitness center",
+      "swimming pool",
+      "sports facilities",
+      "workout",
+      "exercise",
+      "recreation",
+      "sport",
+      "fitnessstudio",
+      "schwimmbad",
+      "sportanlagen"
+    ]
+  },
+  "culture": {
+    "features": [
+      "culture hub",
+      "art district",
+      "music district"
+    ],
+    "descriptions": [
+      "cultural activities",
+      "art scene",
+      "museums",
+      "galleries",
+      "music venues",
+      "theater",
+      "culture",
+      "kunst",
+      "kultur",
+      "kulturangebot",
+      "künstlerisch",
+      "museen"
+    ]
+  },
+  "family_friendly": {
+    "features": [
+      "strong pediatric care",
+      "low crime rate"
+    ],
+    "descriptions": [
+      "family friendly",
+      "kids",
+      "children",
+      "kindergarten",
+      "schools",
+      "playground",
+      "safe for kids",
+      "kinderfreundlich",
+      "kinder",
+      "familie",
+      "schule",
+      "spielplatz"
+    ]
+  },
+  "elderly_friendly": {
+    "features": [
+      "strong primary adult care",
+      "many pharmacies",
+      "core primary care hub",
+      "low crime rate"
+    ],
+    "descriptions": [
+      "elderly friendly",
+      "senior",
+      "retirement",
+      "old people",
+      "pharmacy nearby",
+      "doctor nearby",
+      "medical care",
+      "seniorenfreundlich",
+      "senioren",
+      "apotheke",
+      "arzt"
+    ]
+  },
+  "nightlife": {
+    "features": [
+      "active nightlife",
+      "many evening venues",
+      "many late venues",
+      "dining and drinks hub",
+      "good venue selection"
+    ],
+    "descriptions": [
+      "nightlife",
+      "bars",
+      "clubs",
+      "restaurants",
+      "going out",
+      "evening entertainment",
+      "nachtleben",
+      "ausgehen",
+      "bars",
+      "restaurants",
+      "unterhaltung"
+    ]
+  },
+  "cafes_dining": {
+    "features": [
+      "many cafes",
+      "dining and drinks hub",
+      "good venue selection"
+    ],
+    "descriptions": [
+      "coffee shops",
+      "cafes",
+      "coffee",
+      "brunch",
+      "dining",
+      "restaurants",
+      "food scene",
+      "cafés",
+      "kaffee",
+      "gastronomie"
+    ]
+  },
+  "healthcare": {
+    "features": [
+      "high hospital density",
+      "full spectrum healthcare",
+      "many pharmacies",
+      "specialist hub",
+      "sunday pharmacy access"
+    ],
+    "descriptions": [
+      "hospital nearby",
+      "medical facilities",
+      "healthcare",
+      "pharmacy",
+      "doctor",
+      "medical center",
+      "krankenhaus",
+      "gesundheitsversorgung",
+      "ärzte",
+      "medizinisch"
+    ]
+  },
+  "shopping_convenience": {
+    "features": [
+      "shopping destination",
+      "commercial hotspot",
+      "daily convenience",
+      "highly convenient"
+    ],
+    "descriptions": [
+      "shopping",
+      "supermarket",
+      "grocery store",
+      "shops",
+      "mall",
+      "convenient",
+      "einkaufen",
+      "supermärkte",
+      "geschäfte",
+      "einkaufsmöglichkeiten"
+    ]
+  },
+  "safety": {
+    "features": [
+      "low crime rate"
+    ],
+    "descriptions": [
+      "safe",
+      "low crime",
+      "secure",
+      "quiet",
+      "peaceful",
+      "sicher",
+      "ruhig",
+      "friedlich",
+      "wenig kriminalität"
+    ]
+  }
+}

@@ -30,10 +30,7 @@ def create_apartment_index(es: Elasticsearch):
                 # ------------------------------------------------------------------
                 # RAG text and vector embeddings
                 # ------------------------------------------------------------------
-                "text": {
-                    "type": "text",
-                    "analyzer": "english"  # Optimized for semantic text search
-                },
+                "text": {"type": "text"},
                 "embedding": {
                     "type": "dense_vector",
                     "dims": 384,            # Must match SentenceTransformer output
@@ -56,6 +53,12 @@ def create_apartment_index(es: Elasticsearch):
                 "district": {"type": "keyword"},
                 # Exact feature matching
                 "district_features": {"type": "keyword"},
+                "district_feature_embeddings": {
+                    "type": "dense_vector",
+                    "dims": 384,
+                    "index": True,
+                    "similarity": "cosine"
+                },
 
                 # ------------------------------------------------------------------
                 # Geospatial data
@@ -66,7 +69,7 @@ def create_apartment_index(es: Elasticsearch):
             }
         }
     }
-
+    es.indices.delete(index="apartments_v2", ignore=[400, 404])
     # Create index if it does not already exist.
     # ignore=400 prevents errors when the index is already present.
     es.indices.create(
