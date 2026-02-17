@@ -2,7 +2,7 @@ import time
 import json
 import sys
 import os
-from src.retriever import ApartmentRetriever
+from src.retrievers import ApartmentRetriever
 
 # ---------------------------------------------------------------------
 # Dynamic project path resolution
