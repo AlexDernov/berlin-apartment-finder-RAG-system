@@ -1,5 +1,7 @@
 """
 Result formatting and deduplication for Elasticsearch responses.
+Handles the transformation of raw Elasticsearch hits into clean, structured API responses
+with proper deduplication of apartment listings.
 """
 from typing import Dict, Any, List, Set
 
@@ -20,24 +22,33 @@ class ResultFormatter:
         Returns:
             List[Dict[str, Any]]: List of formatted apartment results
         """
-        hits = res["hits"]["hits"]
+
+        # Safely extract hits from response (handle potential missing keys)
+        hits = res.get("hits", {}).get("hits", [])
         results: List[Dict[str, Any]] = []
         seen_apartment_ids: Set[str] = set()
 
         for hit in hits:
-            src = hit["_source"]
-            apartment_id = src["apartment_id"]
+            # Safely get source document
+            src = hit.get("_source", {})
+            apartment_id = src.get("apartment_id")
+
+            # Skip if no apartment_id (shouldn't happen, but safety check)
+            if not apartment_id:
+                continue
 
             # Prevent duplicate apartments from multiple chunks
             if apartment_id in seen_apartment_ids:
                 continue
 
             seen_apartment_ids.add(apartment_id)
+
+            # Build formatted result with safe field access
             results.append({
                 "apartment_id": apartment_id,
                 "chunk_id": src.get("chunk_id"),
                 "text": src.get("text"),
-                "score": hit["_score"],
+                "score": hit.get("_score", 0.0),
                 "price": src.get("price"),
                 "rooms": src.get("rooms"),
                 "floor": src.get("floor"),
@@ -48,5 +59,5 @@ class ResultFormatter:
                 "district_features": src.get("district_features", []),
                 "geo": src.get("geo"),
             })
-
+        # Limit results to requested number
         return results[:k]

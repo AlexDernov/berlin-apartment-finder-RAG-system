@@ -1,11 +1,10 @@
 """
 Apartment type detection from natural language queries.
+Detects specific apartment types (e.g., penthouse, loft, studio) using a multi-strategy approach.
 """
 import re
 from typing import Dict, Any, Optional
-
 import numpy as np
-
 from ..embedding_service import EmbeddingService
 
 

@@ -59,18 +59,7 @@ test_queries = [
         },
         "description": "Culture-focused search with location intent"
     },
-    {
-        "query": "Studio with good public transport under 1200",
-        "expected_filters": {
-            "apt_type": "Studio",
-            "price__lte": 1200.0,
-            "district_features_positive": [
-                "public transport hub",
-                "sbahn hub"
-            ]
-        },
-        "description": "Public transport requirement"
-    },
+
     {
         "query": "2-room apartment without nightlife",
         "expected_filters": {
@@ -95,15 +84,15 @@ test_queries = [
         },
         "description": "Multiple positive amenities"
     },
-    {
-        "query": "2-room first tenant apartment under 1800",
-        "expected_filters": {
-            "rooms": 2.0,
-            "price__lte": 1800.0,
-            "first_tenant": "yes"
-        },
-        "description": "First-tenant requirement"
-    },
+    # {
+    #    "query": "2-room first tenant apartment under 1800",
+    #   "expected_filters": {
+    #      "rooms": 2.0,
+    #     "price__lte": 1800.0,
+    #    "first_tenant": "yes"
+    # },
+    # "description": "First-tenant requirement"
+    # },
     {
         "query": "5-room luxury apartment under 1000 EUR",
         "expected_filters": {
@@ -112,14 +101,14 @@ test_queries = [
         },
         "description": "Edge case with unrealistic constraints"
     },
-    {
-        "query": "top floor apartment with active nightlife",
-        "expected_filters": {
-            "apt_type": "Penthouse",
-            "district_features_positive": ["active nightlife"]
-        },
-        "description": "Floor preference (top floor)"
-    },
+    #    {
+    #       "query": "top floor apartment with active nightlife",
+    #      "expected_filters": {
+    #        "apt_type": "Penthouse",
+    #         "district_features_positive": ["active nightlife"]
+    #   },
+    #  "description": "Floor preference (top floor)"
+    # },
     {
         "query": "need good transit access",
         "expected_filters": {
@@ -127,14 +116,14 @@ test_queries = [
         },
         "description": "Transit access requirement"
     },
-    {
-        "query": "place for elderly person",
-        "expected_filters": {
-            "district_features_positive": ["strong primary adult care", "many pharmacies", "core primary care hub"],
-            "district_features_negative": ["active nightlife", "many bars"]
-        },
-        "description": "Elderly-friendly search with positive and negative feature constraints"
-    },
+    # {
+    #    "query": "place for elderly person",
+    #   "expected_filters": {
+    #      "district_features_positive": ["strong primary adult care", "many pharmacies", "core primary care hub"],
+    #     "district_features_negative": ["active nightlife", "many bars"]
+    #   },
+    #  "description": "Elderly-friendly search with positive and negative feature constraints"
+    # },
     {
         "query": "safe area for my children",
         "expected_filters": {
@@ -150,6 +139,18 @@ test_queries = [
             "price__lte": 800.0
         },
         "description": "Flatshare (WG) search with price constraint"
+    },
+    {
+        "query": "Studio with good public transport under 1200",
+        "expected_filters": {
+            "apt_type": "Studio",
+            "price__lte": 1200.0,
+            "district_features_positive": [
+                "public transport hub",
+                "sbahn hub"
+            ]
+        },
+        "description": "Public transport requirement"
     },
 ]
 

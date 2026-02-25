@@ -1,10 +1,13 @@
 {
   "public_transport": {
     "features": [
+      "high public transport hub",
+      "public transport hub",
       "uban hub",
       "sbahn hub",
-      "public transport hub",
-      "bus tram hub"
+      "bus tram hub",
+      "low public transport hub"
+      
     ],
     "descriptions": [
       "near subway",
@@ -20,13 +23,16 @@
       "öffentliche verkehrsmittel",
       "verkehrsanbindung",
       "nahverkehr"
-    ]
+    ],
+    "conflicts_with": ["bike_infrastructure", "quiet_neighborhood"],
+    "weight_boost": 1.0
   },
   "bike_infrastructure": {
     "features": [
       "high bike infrastructure",
       "very high bike infrastructure",
-      "medium bike infrastructure"
+      "medium bike infrastructure",
+      "low bike infrastructure"
     ],
     "descriptions": [
       "bike friendly",
@@ -37,14 +43,17 @@
       "fahrradfreundlich",
       "fahrrad",
       "radwege"
-    ]
+    ],
+    "conflicts_with": ["public_transport"],
+    "weight_boost": 1.0
   },
   "sports_recreation": {
     "features": [
       "high sport coverage",
       "various sport activities",
       "gyms accessible",
-      "pools accessible"
+      "pools accessible",
+      "low sport coverage"
     ],
     "descriptions": [
       "gym nearby",
@@ -58,7 +67,9 @@
       "fitnessstudio",
       "schwimmbad",
       "sportanlagen"
-    ]
+    ],
+    "conflicts_with": [],
+    "weight_boost": 1.0
   },
   "culture": {
     "features": [
@@ -79,12 +90,16 @@
       "kulturangebot",
       "künstlerisch",
       "museen"
-    ]
+    ],
+    "conflicts_with": ["quiet_neighborhood"],
+    "weight_boost": 1.0
   },
   "family_friendly": {
     "features": [
       "strong pediatric care",
-      "low crime rate"
+      "low crime rate",
+      "kindergartens",
+      "schools nearby"
     ],
     "descriptions": [
       "family friendly",
@@ -99,14 +114,17 @@
       "familie",
       "schule",
       "spielplatz"
-    ]
+    ],
+    "conflicts_with": ["nightlife", "party_scene", "student_area"],
+    "weight_boost": 1.2
   },
   "elderly_friendly": {
     "features": [
       "strong primary adult care",
       "many pharmacies",
       "core primary care hub",
-      "low crime rate"
+      "low crime rate",
+      "sunday pharmacy access"
     ],
     "descriptions": [
       "elderly friendly",
@@ -120,7 +138,9 @@
       "senioren",
       "apotheke",
       "arzt"
-    ]
+    ],
+    "conflicts_with": ["nightlife", "party_scene", "student_area"],
+    "weight_boost": 1.2
   },
   "nightlife": {
     "features": [
@@ -142,7 +162,9 @@
       "bars",
       "restaurants",
       "unterhaltung"
-    ]
+    ],
+    "conflicts_with": ["family_friendly", "elderly_friendly", "safety", "quiet_neighborhood"],
+    "weight_boost": 1.0
   },
   "cafes_dining": {
     "features": [
@@ -161,7 +183,9 @@
       "cafés",
       "kaffee",
       "gastronomie"
-    ]
+    ],
+    "conflicts_with": ["quiet_neighborhood"],
+    "weight_boost": 1.0
   },
   "healthcare": {
     "features": [
@@ -169,7 +193,8 @@
       "full spectrum healthcare",
       "many pharmacies",
       "specialist hub",
-      "sunday pharmacy access"
+      "sunday pharmacy access",
+      "core primary care hub"
     ],
     "descriptions": [
       "hospital nearby",
@@ -182,7 +207,9 @@
       "gesundheitsversorgung",
       "ärzte",
       "medizinisch"
-    ]
+    ],
+    "conflicts_with": [],
+    "weight_boost": 1.1
   },
   "shopping_convenience": {
     "features": [
@@ -202,11 +229,15 @@
       "supermärkte",
       "geschäfte",
       "einkaufsmöglichkeiten"
-    ]
+    ],
+    "conflicts_with": [],
+    "weight_boost": 1.0
   },
   "safety": {
     "features": [
-      "low crime rate"
+      "low crime rate",
+      "safe streets",
+      "security"
     ],
     "descriptions": [
       "safe",
@@ -218,6 +249,64 @@
       "ruhig",
       "friedlich",
       "wenig kriminalität"
-    ]
+    ],
+    "conflicts_with": ["nightlife", "party_scene"],
+    "weight_boost": 1.3
+  },
+  "quiet_neighborhood": {
+    "features": [
+      "low crime rate",
+      "peaceful",
+      "quiet streets"
+    ],
+    "descriptions": [
+      "quiet",
+      "peaceful",
+      "calm",
+      "relaxed",
+      "no noise",
+      "ruhig",
+      "friedlich",
+      "ruhige gegend"
+    ],
+    "conflicts_with": ["nightlife", "cafes_dining", "public_transport", "culture"],
+    "weight_boost": 1.0
+  },
+  "party_scene": {
+    "features": [
+      "active nightlife",
+      "many bars",
+      "many clubs",
+      "many late venues"
+    ],
+    "descriptions": [
+      "party",
+      "clubbing",
+      "bars",
+      "night clubs",
+      "party scene",
+      "partyszene",
+      "clubs",
+      "bars"
+    ],
+    "conflicts_with": ["family_friendly", "elderly_friendly", "safety", "quiet_neighborhood"],
+    "weight_boost": 1.0
+  },
+  "student_area": {
+    "features": [
+      "active nightlife",
+      "many cafes",
+      "good venue selection",
+      "cheap housing"
+    ],
+    "descriptions": [
+      "student area",
+      "studentenviertel",
+      "studenten",
+      "university nearby",
+      "student life"
+    ],
+    "conflicts_with": ["family_friendly", "elderly_friendly", "quiet_neighborhood"],
+    "weight_boost": 1.0
   }
 }

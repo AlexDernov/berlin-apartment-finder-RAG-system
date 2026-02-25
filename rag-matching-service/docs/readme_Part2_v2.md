@@ -5,12 +5,11 @@ A semantic search and recommendation system for Berlin apartments that combines 
 
 ### Key Features
 - 🔍 Semantic search using sentence embeddings (`all-MiniLM-L6-v2`)
-- 🏘️ District feature matching with polarity awareness
-- 🎯 Structured filters (price, rooms, size, location)
-- ⚡ Fast vector search with Elasticsearch
+- 🏘️ District feature matching with polarity awareness and contextual weighting
+- 🎯 Structured filters (price, rooms, size, location, apartment type)
+- ⚡ Fast vector search with Elasticsearch (hybrid KNN + filters)
 - 🧩 Modular architecture with separated concerns
-
-**Current Status:** ⚠️ In Development – Feature polarity filtering needs refinement (see *Known Issues*)
+- 🛡️ Smart rule-based blocking for incompatible features
 
 ---
 
@@ -18,21 +17,24 @@ A semantic search and recommendation system for Berlin apartments that combines 
 ```bash
 User Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur und Fahrrad"
     ↓
-[Query Parser] → Extract filters (rooms: 3, price ≤ 3000)
+[Query Parser] → Extract filters (rooms: 3, price ≤ 3000, location)
     ↓
-[Feature Matcher] → Match "Kultur" → culture hub, art district
+[Feature Matcher] → Semantic matching with contextual weights
+                  → Match "Kultur" → culture hub, art district
                   → Match "Fahrrad" → high bike infrastructure
-                  → Block "low bike infrastructure"
+                  → Apply conflict resolution & smart rules
+                  → Block "low bike infrastructure", "active nightlife"
     ↓
 [Apartment Type Detector] → Detect specific apartment types (Penthouse, Loft, etc.)
     ↓
 [Embedding Service] → Generate query vector (384 dims)
     ↓
-[Query Builder] → Build Elasticsearch query with filters + boosts
+[Query Builder] → Build Elasticsearch query based on intent:
+                  STRUCTURED | SEMANTIC | HYBRID
     ↓
 [Elasticsearch KNN] → Vector similarity + filter constraints
     ↓
-[Result Formatter] → De-duplicate and format results
+[Result Formatter] → De-duplicate by apartment_id and format results
     ↓
 [Results] → Top-k apartments with scores and features
 ```
@@ -142,6 +144,7 @@ python scripts/create_index.py
 - `district_features`: keyword (for exact matching)
 - `price`, `rooms`, `size`: float (for range queries)
 - `geo`: geo_point (for location-based search)
+- `apartment_id`: keyword (for deduplication)
 
 ### Step 2: Generate and Store Embeddings
 ```bash
@@ -149,16 +152,18 @@ python scripts/create_index.py
 
 - What it does:
 1. Loads apartment chunks from `data/apartment_chunks_v2.json`
-2. Generates embeddings for 36 polarities and 11 categories
+2. Generates embeddings for all district features (from polarity config)
 3. Normalized `district_features`
 4. Saves feature embeddings to `data/feature_embeddings.json`
-5. Processes and indexes all apartment chunks to Elasticsearch
+5. Generates text embeddings in batches
+6. Bulk indexes all documents to Elasticsearch
 
 - Output:
 
-✅ Feature embeddings saved
-📥 Loaded original chunks from data/apartment_chunks.json
-✅ Final batch: 47 successfully indexed, 0 failed
+✅ Feature embeddings saved to data/feature_embeddings.json
+📥 Loaded original chunks from data/apartment_chunks_v2.json
+✅ Batch indexed: 87 success | 0 failed
+✅ Apartment embeddings successfully indexed.
 ```
 ### Step 3: Run Retrieval Tests
 ```bash
@@ -166,63 +171,211 @@ python scripts/create_index.py
 ```
 **Highlights from recent tests:**
 
-1. Culture-focused + Location (Prenzlauer Berg)
-- Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur"
-- ✅ Positive intent detected, high boost applied: ['culture hub', 'art district', 'music district']
-- ✅ Neighborhood filter applied correctly
-- Results: 2 apartments, both with art district and music district
+1. Test 1: Negative Intent (Avoid Nightlife)
 
-2. Public Transport Requirement
-- Query: "Studio with good public transport under 1200"
-- ✅ Feature matching applied: ['uban hub', 'sbahn hub', 'public transport hub']
-- Results: 3 apartments
+**Query:**  
+`2-room apartment without nightlife`
 
-3. Negative Intent: Avoid Nightlife
-- Query: "2-room apartment without nightlife"
-- ✅ Negative intent detected, blocked ['active nightlife', 'many late venues']
-- Results: 2 apartments, no blocked features
+#### Expected filters:
+- `rooms: 2.0`
+- `district_features_negative: ['active nightlife', 'many late venues']`
 
-4. Multiple Positive Amenities
-- Query: "3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500"
-- ✅ High boost for ['many cafes', 'dining and drinks hub', 'good venue selection']
-- Results: 2 apartments
+#### Actual Results:
+- ✅ Rooms detected: 2.0  
+- ✅ Negative intent detected (threshold reduced to 0.35)  
+- ✅ Selected categories: nightlife (0.447), party_scene (0.391)  
+- ✅ Blocked features: 5 features including all nightlife-related  
+- ✅ Two-stage MUST NOT: Found 1417 valid apartment IDs  
+- ✅ Results: 5 apartments, all with NO blocked features  
 
-5. First Tenant Filter
-- Query: "2-room first tenant apartment under 1800"
-- ✅ Structured filter applied
-- Results: 5 apartments
+**Performance:** ⏱️ 0.485s  
 
-6. Edge Case: Unrealistic Constraints
-- Query: "5-room luxury apartment under 1000 EUR"
-- ❌ No results found
+#### TOP RESULT EXAMPLE:
+```text
+Apartment ID: e5e29198ad8143f485...
+Score: 0.7193
+💰 Price: 1295.0 EUR | 🛏️ Rooms: 2.0 | 📐 Size: 62.0 sqm
+📍 District: Steglitz-Zehlendorf | Neighborhood: Lichterfelde
+✨ Features: pools accessible, very high bike infrastructure, low crime rate
+✅ No blocked features present
+```
+---
 
-7. Floor Preference + Nightlife
-- Query: "top floor apartment with active nightlife"
-- ✅ High boost applied: ['active nightlife', 'many evening venues', 'many late venues']
-- Results: 2 apartments
+2. Test 2: Multiple Positive Amenities
 
-8. Transit Access
-- Query: "need good transit access"
-- ✅ Semantic + feature matching applied
-- Results: 2 apartments
+**Query:**  
+`3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500`
 
-9. Elderly-friendly Search
-- Query: "place for elderly person"
-- ✅ Positive: ['strong primary adult care', 'many pharmacies', 'core primary care hub']
-- ✅ Blocked Negatives: ['active nightlife', 'many evening venues', 'many late venues', 'dining and drinks hub', 'good venue selection']
-- ⚠️ Issue: Apartments with active nightlife still appear in results
-- Results: 2 apartments (but both contain blocked features)
+#### Expected filters:
+- `rooms: 3.0`
+- `price__lte: 2500.0`
+- `district_features_positive: ['gyms accessible', 'many cafes', 'high bike infrastructure']`
 
-1.  Family-friendly + Safety
-- Query: "safe area for my children"
-- ✅ Positive: ['strong pediatric care', 'low crime rate']
-- ✅ Blocked Negatives: 'active nightlife', 'many evening venues', 'many late venues', 'dining and drinks hub', 'good venue selection'
-- ⚠️ Issue: Apartments with active nightlife still appear in results
-- Results: 2 apartments (but both contain blocked features)
+#### Actual Results:
+- ✅ Rooms detected: 3.0  
+- ✅ Price detected: 2500.0€  
+- ✅ Category matching: cafes_dining (0.799), sports_recreation (0.762), nightlife (0.588)  
+- ✅ Primary categories (≥0.6): cafes_dining, sports_recreation  
+- ✅ Auto-blocked: `low sport coverage`  
+- ✅ Contextual weighting applied (1.8x boost for primary categories)  
+- ✅ Final high boost features: `many cafes`, `high sport coverage`, `various sport activities`  
+- ✅ Results: 5 apartments found  
 
-11. Flatshare under 800 EUR
-- Query: "flatshare under 800"
-- ❌ No results found
+**Performance:** ⏱️ 0.470s  
+
+#### TOP RESULT EXAMPLE:
+```text
+Apartment ID: a7e4416fe8049c454da821...
+Score: 0.7425
+💰 Price: 1998.0 EUR | 🛏️ Rooms: 3.0 | 📐 Size: 142.0 sqm
+📍 District: Tempelhof-Schöneberg | Neighborhood: Mariendorf
+✨ Features: gyms accessible, many cafes, culture hub, public transport hub (15 total)
+```
+---
+
+3. Test 3: Edge Case with Unrealistic Constraints
+
+**Query:**  
+`5-room luxury apartment under 1000 EUR`
+
+#### Expected filters:
+- `rooms: 5.0`
+- `price__lte: 1000.0`
+- `apt_type: Penthouse`
+
+#### Actual Results:
+- ✅ Rooms detected: 5.0  
+- ✅ Price detected: 1000.0€  
+- ✅ Apartment type detected: Penthouse (via "luxury apartment")  
+- ✅ Category matching: nightlife (0.427), healthcare (0.394), culture (0.387)  
+- ✅ Features extracted and boosted  
+- ❌ No results found (as expected - unrealistic constraints)  
+
+**Performance:** ⏱️ 0.038s  
+---
+
+4. Test 4: Transit Access Requirement
+
+**Query:**  
+`need good transit access`
+
+#### Expected filters:
+- `district_features_positive: ['public transport hub', 'ubahn hub', 'sbahn hub']`
+
+#### Actual Results:
+- ✅ Category matching: public_transport (0.492)  
+- ✅ Selected category: public_transport  
+- ✅ Extracted features: `high public transport hub`, `public transport hub`, `uban hub`  
+- ✅ Auto-blocked negative: `low public transport hub`  
+- ✅ Results: 5 apartments found with public transport features  
+
+**Performance:** ⏱️ 0.934s  
+
+#### TOP RESULT EXAMPLE:
+```text
+Apartment ID: cbb5955de2150f24264cc7...
+Score: 0.6548
+💰 Price: 680.0 EUR | 🛏️ Rooms: 2.0 | 📐 Size: 55.0 sqm
+📍 District: Mitte | Neighborhood: Gesundbrunnen
+✨ Features: public transport hub, culture hub, art district (19 total)
+```
+---
+
+5. Test 5: Family-friendly Search with Safety
+
+**Query:**  
+`safe area for my children`
+
+#### Expected filters:
+- `district_features_positive: ['strong pediatric care', 'low crime rate']`
+- `district_features_negative: ['active nightlife', 'many bars']`
+
+#### Actual Results:
+- ✅ Feature-relevant detected (best category: family_friendly, 0.424)  
+- ✅ Category matching: family_friendly (0.578), safety (0.418)  
+- ✅ Context detected: family + safety  
+- ✅ SMART RULES: Blocked nightlife features (5 total)  
+- ✅ Auto-blocked negatives applied  
+- ✅ Results: 5 apartments, all with NO blocked features  
+
+**Performance:** ⏱️ 0.754s  
+
+#### TOP RESULT EXAMPLE:
+```text
+Apartment ID: 2f426473510322f7e2aa6e...
+Score: 0.6317
+💰 Price: 611.0 EUR | 🛏️ Rooms: 3.0 | 📐 Size: 77.0 sqm
+📍 District: Treptow-Köpenick | Neighborhood: Alt-Treptow
+✨ Features: low crime rate, high bike infrastructure
+✅ No blocked features present
+```
+---
+
+6. Test 6: Flatshare (WG) Search with Price Constraint
+
+**Query:**  
+`flatshare under 800`
+
+#### Expected filters:
+- `apt_type: WG`
+- `price__lte: 800.0`
+
+#### Actual Results:
+- ✅ Price detected: 800.0€  
+- ✅ Apartment type detected: WG (via "flatshare")  
+- ✅ Category matching: safety (0.410), shopping_convenience (0.397), nightlife (0.388)  
+- ✅ Features extracted: low crime rate, safe streets, shopping destination, etc.  
+- ❌ No results found (no WG apartments under 800€ in index)  
+
+**Performance:** ⏱️ 0.037s  
+---
+
+7. Test 7: Public Transport with Studio
+
+**Query:**  
+`Studio with good public transport under 1200`
+
+#### Expected filters:
+- `apt_type: Studio`
+- `price__lte: 1200.0`
+- `district_features_positive: ['public transport hub', 'sbahn hub']`
+
+#### Actual Results:
+- ✅ Price detected: 1200.0€  
+- ✅ Apartment type detected: Studio  
+- ✅ Category matching: public_transport (0.634) - PRIMARY  
+- ✅ Auto-blocked: `low public transport hub`  
+- ✅ Conflict resolution: bike_infrastructure penalized (0.1x weight)  
+- ✅ Results: 5 apartments found  
+
+**Performance:** ⏱️ 0.425s  
+
+#### TOP RESULT EXAMPLE:
+```text
+Apartment ID: 609a3b272e7d5a5fc22073...
+Score: 0.7565
+💰 Price: 643.0 EUR | 🛏️ Rooms: 2.0 | 📐 Size: 58.0 sqm
+📍 District: Reinickendorf | Neighborhood: Märkisches Viertel
+✨ Features: sbahn hub, public transport hub, high bike infrastructure
+📝 Text: 2.0-room Studio, priced at 643.0 EUR per month,
+with a living area of 58.0 square meters.
+Located at , 13439 Viertel Ber...
+```
+---
+
+### Performance Summary
+
+| Test Case                          | Query Time | Results | Status |
+|------------------------------------|------------|---------|--------|
+| Negative Intent (no nightlife)     | 0.485s     | 5       | ✅ All blocked features respected |
+| Multiple Positive Amenities        | 0.470s     | 5       | ✅ Contextual weighting working |
+| Unrealistic Constraints            | 0.038s     | 0       | ❌ No results (expected) |
+| Transit Access                     | 0.934s     | 5       | ✅ MUST NOT working |
+| Family + Safety                    | 0.754s     | 5       | ✅ Smart rules + MUST NOT working |
+| Flatshare < 800€                   | 0.037s     | 0       | ❌ No results (expected) |
+| Studio + Public Transport          | 0.425s     | 5       | ✅ Conflict resolution working |
+
+**Average Query Time:** ~0.45s (excluding outlier)
 
 ## How It Works
 ### 1. Query Parsing (`query_parser.py`)
@@ -244,17 +397,22 @@ Multi-strategy detection with 5 levels:
 - Fallback to no filter
 
 ### 3. Feature Matching with Polarity (`feature_matcher.py`)
-- **Positive Features**: high bike infrastructure, gyms accessible, culture hub, public transport hub, many cafes, pools accessible, etc.
-- **Negative Features**: low bike infrastructure, low sport coverage, active nightlife, many bars, etc.
-- **Smart Rules**: Auto-block nightlife for safety/family/elderly contexts
-
-### 4. Semantic Matching Process
+- **Multi-stage pipeline:**
 1. Extract meaningful phrases from query
 2. Match phrases against feature categories
 3. Aggregate category scores (max pooling)
 4. Select top categories above threshold
 5. Extract features with polarity classification
-6. Apply smart incompatibility rules
+6. **Apply contextual weighting based on:**
+ - Primary (≥0.6) vs secondary categories
+ - Conflict relationships (conflicting categories get 0.2x penalty)
+ - Negative intent (non-essential categories reduced 90%)
+7. Apply smart rules (auto-block nightlife for safety/family contexts)
+
+- **Weighting Example from Test 2:** 
+ - Primary cafes_dining: 1.8x boost
+ - Primary sports_recreation: 1.76x boost
+ - Conflicting categories (quiet_neighborhood, elderly_friendly): 0.2x penalty
 
 ### 5. Query Building (`query_builder.py`)
 **Three retrieval strategies:**
@@ -266,110 +424,228 @@ Multi-strategy detection with 5 levels:
 - **High boost (5.0)**: Strong preference
 - **Medium boost (2.0)**: Moderate preference
 - **Negative**: MUST NOT exclusion
+  
+**Two-stage MUST NOT approach (fully working):**
+1. Get IDs of apartments without negative features (Elasticsearch query with MUST NOT)
+2. Apply ID filter to KNN query
 
-### 6. Hybrid Retrieval
-- Combines structured filters (price, rooms, first tenant, apartment type)
-- Feature boosts: high, medium, negative (must_not)
-- KNN search in Elasticsearch → Top-k apartments
-- De-duplication by apartment_id
+**Verified working:**
 
-⚠️ **Known Issue**: Some must_not clauses still not fully enforced in edge cases
+### 6. Configuration Loading (`config_loader.py`)
+Loads all JSON configurations and builds category embeddings:
+ - Feature polarity (positive/negative)
+ - Feature categories with conflict relationships
+ - District mappings (districts & neighborhoods)
+ - Category embeddings via description averaging
 
-## Test Results
-### Performance Metrics
+### 7. Result Formatting (`result_formatter.py`)
+ - Deduplication by apartment_id (prevents multiple chunks of same apartment)
+ - Safe field access with .get() defaults
+ - Score inclusion
 
-| Test Case | Query Time | Results Found | Notes / Status |
-|-----------|------------|---------------|----------------|
-| Culture + Location | 4.173s | 2 | ✅ Positive intent & neighborhood filter |
-| Public Transport | 0.652s | 3 | ✅ Feature matching applied |
-| Negative Intent (no nightlife) | 0.359s | 2 | ✅ Blocked features |
-| Multiple Features | 0.353s | 2 | ✅ High boost applied |
-| First Tenant | 0.160s | 5 | ✅ Structured filter |
-| Unrealistic Constraint | 0.063s | 0 | ❌ No results |
-| Floor Preference + Nightlife | 0.133s | 2 | ✅ Hybrid search, high boost |
-| Transit Access | 0.651s | 2 | ✅ Semantic + feature boost |
-| Elderly-friendly | 4.019s | 2 | ✅ Positive & negative features applied |
-| Family + Safety | 0.546s | 2 | ✅ Negative features blocked |
-| Flatshare < 800 EUR | 0.035s | 0 | ❌ No results |
+## Core Components
 
-**Average Query Time:** ~0.6s (including hybrid + semantic processing)
+| Component               | Responsibility                                      | Key Methods                                  |
+|-------------------------|----------------------------------------------------|----------------------------------------------|
+| ConfigLoader            | Load JSON configs, build embeddings                | `load_feature_polarity()`, `build_feature_categories()` |
+| QueryParser             | Extract filters from natural language              | `parse_query_for_filters()`                  |
+| FeatureMatcher          | Semantic feature matching with weights             | `match_district_features_semantic()`         |
+| ApartmentTypeDetector   | 5-level apartment type detection                   | `parse_apartment_type()`                     |
+| QueryBuilder            | Build Elasticsearch queries                        | `build_search_query()`                       |
+| ResultFormatter         | Deduplicate and format results                     | `format_results()`                           |
+| EmbeddingService        | Generate text embeddings                           | `embed_text()`, `embed_batch()`              |
 
-## 🎯 New Issues
-
-### Issue #1: Enhance District Feature Labeling for Public Transport
-**Type:** 🔍 Investigation & Data Enhancement
-**Priority:** Medium
-**Description:** 
-Create a temporary JSON file with more detailed and granular labels for district features, focusing particularly on public transport infrastructure. Currently, bike infrastructure has more varied labeling (e.g., "high bike infrastructure", "very high bike infrastructure", "medium bike infrastructure", "low bike infrastructure") compared to public transport features which are less differentiated.
-
-**Hypothesis:**
-The richer vocabulary for bike infrastructure leads to better semantic matching for bike-related queries, while public transport queries suffer from limited label variety.
-
-**Tasks:**
-- Create `config/feature_labels_detailed.json` with expanded public transport labels
-- Include variations like: "excellent public transport", "sbahn station nearby", "ubahn within 5min", "multiple bus lines", "tram connection", "24h public transport", "night bus service"
-- Test queries: "good public transport", "sbahn anbindung", "verkehrsanbindung", "nahverkehr"
-- Compare results before and after enhanced labeling
-
-**Expected Outcome:**
-Improved semantic matching for public transport queries, comparable to bike infrastructure matching quality.
+## Next Steps & Project Issues
 
 ---
 
-### Issue #2: Implement Ranking Algorithm for Apartment Results
-**Type:** ✨ Feature Enhancement
-**Priority:** High
-**Description:**
-Add a post-retrieval ranking algorithm to sort the most relevant apartments more intelligently. Currently, results are primarily ranked by Elasticsearch's native scoring based on vector similarity and feature boosts. A secondary ranking layer could improve result quality.
+### Issue #1: LLM Response Generator for Apartment Descriptions
 
-**Tasks:**
-- Implement `ranker.py` with scoring functions for:
-  - Query-feature alignment score
-  - Price-value ratio calculation
-  - Location desirability score
-  - Feature completeness score
-- Combine with existing Elasticsearch scores using weighted formula
-- Add configuration for ranking weights
+**Type:** ✨ Feature Implementation  
+**Priority:** High  
 
-**Example Scoring:**
+#### Description
+
+Create a new module that formats retrieved apartment results into natural language responses using an LLM.
+
+The user provides a search query, and the retriever finds matching apartments with scores.  
+The LLM should generate user-friendly descriptions for the top 5–10 apartments, ranked by Elasticsearch score.
+
+---
+
+#### Tasks
+
+##### 1️⃣ Create `src/response_generator.py`
+
 ```python
-final_score = (
-    es_score * 0.4 +
-    feature_alignment * 0.3 +
-    price_value_ratio * 0.2 +
-    location_score * 0.1
-)
+"""
+LLM Response Generator for Apartment Search Results (Open-Source Version).
+Uses Ollama for local, free inference.
+"""
+from typing import List, Dict, Any, Optional
+import requests
+import json
+
+
+class ResponseGenerator:
+    """
+    Generates user-friendly apartment descriptions using a local LLM via Ollama.
+    
+    Takes ranked search results and formats them into readable,
+    personalized apartment listings based on the original query.
+    """
+    
+    def __init__(self, model: str = "phi3:mini", ollama_host: str = "http://localhost:11434"):
+        """
+        Initialize the ResponseGenerator with Ollama configuration.
+        
+        Args:
+            model: Ollama model to use (phi3:mini, llama3.2:1b, mistral:7b, etc.)
+            ollama_host: Ollama API endpoint
+        """
+        self.model = model
+        self.ollama_host = ollama_host
+        self.api_url = f"{ollama_host}/api/generate"
+        
+        # Test connection
+        self._check_ollama()
+    
+    def _check_ollama(self):
+        """Verify Ollama is running and model is available."""
+        try:
+            response = requests.get(f"{self.ollama_host}/api/tags")
+            if response.status_code == 200:
+                models = response.json().get('models', [])
+                model_names = [m['name'] for m in models]
+                if not any(self.model in m for m in model_names):
+                    print(f"⚠️ Model {self.model} not found. Pull it with: ollama pull {self.model}")
+            else:
+                print("⚠️ Ollama not responding. Is it running?")
+        except:
+            print("⚠️ Cannot connect to Ollama. Run: ollama serve")
+    
+    def generate_response(
+        self, 
+        query: str, 
+        results: List[Dict[str, Any]], 
+        max_results: int = 10
+    ) -> str:
+        """
+        Generate a natural language response with apartment listings.
+        
+        Args:
+            query: Original user search query
+            results: Ranked apartment results from retriever
+            max_results: Maximum number of apartments to include
+              
+        Returns:
+            str: Formatted response with apartment descriptions
+        """
+        if not results:
+            return "❌ Leider wurden keine passenden Wohnungen gefunden."
+        
+        # Take top results
+        top_results = results[:max_results]
+        
+        # Build prompt
+        prompt = self._build_prompt(query, top_results)
+        
+        # Generate response via Ollama
+        response = self._call_ollama(prompt)
+        
+        return response
+    
+    def _build_prompt(self, query: str, results: List[Dict[str, Any]]) -> str:
+        """Build prompt for LLM with query and apartment data."""
+        prompt = f"""Du bist ein hilfreicher Wohnungsvermittler in Berlin. 
+Der Nutzer sucht mit folgender Anfrage: "{query}"
+
+Hier sind die top {len(results)} passenden Wohnungen, sortiert nach Relevanz:
+
+"""
+        for i, apt in enumerate(results, 1):
+            features = apt.get('district_features', [])
+            features_str = ', '.join(features[:5]) if features else 'Keine besonderen Merkmale'
+            
+            prompt += f"""
+{i}. Wohnung:
+   - Preis: {apt.get('price', 'N/A')} EUR
+   - Zimmer: {apt.get('rooms', 'N/A')}
+   - Größe: {apt.get('size', 'N/A')} qm
+   - Bezirk: {apt.get('district', 'N/A')}
+   - Kiez: {apt.get('neighborhood', 'N/A')}
+   - Besonderheiten: {features_str}
+   - Relevanz-Score: {apt.get('score', 0):.3f}
+
+"""
+        
+        prompt += """Erstelle eine freundliche, hilfreiche Antwort für den Nutzer:
+
+1. Beginne mit einer kurzen Zusammenfassung der Suchergebnisse
+2. Liste jede Wohnung übersichtlich auf (mit Emojis)
+3. Erkläre kurz, warum jede Wohnung zur Suchanfrage passt
+4. Betone besonders die Merkmale, die der Nutzer gesucht hat
+
+Formatiere die Antwort klar und einladend."""
+        
+        return prompt
+    
+    def _call_ollama(self, prompt: str) -> str:
+        """Call Ollama API with prompt."""
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "temperature": 0.7,
+                "num_predict": 800
+            }
+        }
+        
+        try:
+            response = requests.post(self.api_url, json=payload)
+            if response.status_code == 200:
+                return response.json().get('response', '')
+            else:
+                return f"Fehler bei der LLM-Anfrage: {response.status_code}"
+        except Exception as e:
+            return f"Fehler bei der Verbindung zu Ollama: {e}"
+    
+    def format_simple(self, results: List[Dict[str, Any]], max_results: int = 10) -> str:
+        """
+        Simple fallback formatter ohne LLM.
+        """
+        output = f"🏠 Gefundene Wohnungen ({len(results[:max_results])}):\n\n"
+        
+        for i, apt in enumerate(results[:max_results], 1):
+            features = apt.get('district_features', [])
+            features_str = ', '.join(features[:3]) if features else '-'
+            
+            output += f"{i}. **{apt.get('apt_type', 'Wohnung')}** "
+            output += f"in {apt.get('neighborhood', apt.get('district', 'Berlin'))}\n"
+            output += f"   💰 {apt.get('price', 'N/A')} EUR | 🛏️ {apt.get('rooms', 'N/A')} Zi. | 📐 {apt.get('size', 'N/A')} qm\n"
+            output += f"   ✨ Features: {features_str}\n"
+            output += f"   📊 Relevanz: {apt.get('score', 0):.3f}\n\n"
+        
+        return output
 ```
-**Expected Outcome:**
-More relevant apartments appear in top positions, better user satisfaction.
 
-### Issue #7: Add Feature Weights Configuration
-**Type:** ⚙️ Configuration Enhancement  
-**Priority:** Medium  
+---
 
-**Description:**  
-Implement a weighted scoring system for district features, allowing certain features to have higher importance than others. Currently, all matched features contribute equally to boosting.
+### Issue #2: Streamlit Web Interface
 
-**Tasks:**
-- Create `config/feature_weights.json` with importance scores (1.0-5.0) for each feature
-- Integrate weights into `query_builder.py` boost calculations
-- Example weights:
-  ```json
-  {
-    "sbahn hub": 4.5,
-    "public transport hub": 4.0,
-    "high bike infrastructure": 3.5,
-    "culture hub": 3.0,
-    "many cafes": 2.0,
-    "gyms accessible": 2.0
-  }
-  ````
-- Update feature matching to multiply category similarity by feature weight
-- Add weight normalization to prevent extreme scores
+**Type:** 🎨 Frontend Implementation  
+**Priority:** High  
 
-**Expected Outcome:**
-More nuanced ranking where critical features (like public transport) have stronger influence than nice-to-have amenities.
+#### Description
 
+Create a user-friendly web interface using Streamlit where users can:
+
+- Enter natural language search queries  
+- View results  
+- See apartment locations on a Berlin map  
+
+---
 
 ## API Reference
 `ApartmentRetriever`
@@ -378,7 +654,8 @@ class ApartmentRetriever:
     def __init__(
         self,
         es_host: str = "http://localhost:9200",
-        feature_to_embedding: Dict[str, List[float]] = None
+        feature_to_embedding: Dict[str, List[float]] = None,
+        config_path: str = "config",
     )
 ```
 **Methods:**

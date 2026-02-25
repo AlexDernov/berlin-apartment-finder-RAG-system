@@ -34,5 +34,7 @@
   "specialist hub": "positive",
   "strong pediatric care": "positive",
   "strong primary adult care": "positive",
-  "sunday pharmacy access": "positive"
+  "sunday pharmacy access": "positive",
+  "high public transport hub": "positive",
+  "low public transport hub": "negative"
 }
