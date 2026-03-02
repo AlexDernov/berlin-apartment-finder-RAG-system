@@ -10,6 +10,9 @@ A semantic search and recommendation system for Berlin apartments that combines 
 - ⚡ Fast vector search with Elasticsearch (hybrid KNN + filters)
 - 🧩 Modular architecture with separated concerns
 - 🛡️ Smart rule-based blocking for incompatible features
+- ⚖️ Contextual weighting with conflict resolution between categories
+- ✅ **Post-Retrieval Filter Validation**: Ensures all returned apartments actually match query filters, preventing irrelevant results
+- 📊 **Asymmetrical Price Tolerance**: 200€ cheaper / 50€ more expensive tolerance with fine-grained scoring
 
 ---
 
@@ -34,9 +37,16 @@ User Query: "3-Zimmer in Prenzlauer Berg bis 3000 mit Kultur und Fahrrad"
     ↓
 [Elasticsearch KNN] → Vector similarity + filter constraints
     ↓
+[Local Ranking] → Score based on structured filters with asymmetrical tolerances
+    ↓
+[**Filter Validation**] → **Strict check against ALL original filters**
+    ↓
 [Result Formatter] → De-duplicate by apartment_id and format results
     ↓
+[**Empty Result Handler**] → **Clear messages when no matches found**
+    ↓
 [Results] → Top-k apartments with scores and features
+
 ```
 ## Project Structure
 ```bash
@@ -143,6 +153,7 @@ python scripts/create_index.py
 - `embedding`: dense_vector (384 dims, cosine similarity)
 - `district_features`: keyword (for exact matching)
 - `price`, `rooms`, `size`: float (for range queries)
+- `floor`, `apt_type`, `first_tenant`: keyword (for exact matching)
 - `geo`: geo_point (for location-based search)
 - `apartment_id`: keyword (for deduplication)
 
@@ -249,12 +260,21 @@ Score: 0.7425
 - ✅ Apartment type detected: Penthouse (via "luxury apartment")  
 - ✅ Category matching: nightlife (0.427), healthcare (0.394), culture (0.387)  
 - ✅ Features extracted and boosted  
-- ❌ No results found (as expected - unrealistic constraints)  
+- ✅ Post-retrieval validation detected filter violations
+- ✅ Result: 0 apartments (correct - no matching apartments exist)
+  
+**Performance:** ⏱️ 0.042s  
 
-**Performance:** ⏱️ 0.038s  
+```text
+⚠️ Warning: The returned apartments do not match your filters!
+   Violated filters: ['rooms: 1.0 instead of 5.0 (±0.5)', 'type: Wohnung instead of Penthouse']
+   This means: No apartments in the database match your search criteria.
+   Suggested: Loosen your filters (e.g., higher price, different room count)
+❌ No results found
+```
 ---
 
-4. Test 4: Transit Access Requirement
+1. Test 4: Transit Access Requirement
 
 **Query:**  
 `need good transit access`
@@ -269,12 +289,12 @@ Score: 0.7425
 - ✅ Auto-blocked negative: `low public transport hub`  
 - ✅ Results: 5 apartments found with public transport features  
 
-**Performance:** ⏱️ 0.934s  
+**Performance:** ⏱️ 0.869s  
 
 #### TOP RESULT EXAMPLE:
 ```text
 Apartment ID: cbb5955de2150f24264cc7...
-Score: 0.6548
+Score: 0.5983
 💰 Price: 680.0 EUR | 🛏️ Rooms: 2.0 | 📐 Size: 55.0 sqm
 📍 District: Mitte | Neighborhood: Gesundbrunnen
 ✨ Features: public transport hub, culture hub, art district (19 total)
@@ -298,12 +318,12 @@ Score: 0.6548
 - ✅ Auto-blocked negatives applied  
 - ✅ Results: 5 apartments, all with NO blocked features  
 
-**Performance:** ⏱️ 0.754s  
+**Performance:** ⏱️ 0.772s  
 
 #### TOP RESULT EXAMPLE:
 ```text
 Apartment ID: 2f426473510322f7e2aa6e...
-Score: 0.6317
+Score: 0.5948
 💰 Price: 611.0 EUR | 🛏️ Rooms: 3.0 | 📐 Size: 77.0 sqm
 📍 District: Treptow-Köpenick | Neighborhood: Alt-Treptow
 ✨ Features: low crime rate, high bike infrastructure
@@ -325,9 +345,16 @@ Score: 0.6317
 - ✅ Apartment type detected: WG (via "flatshare")  
 - ✅ Category matching: safety (0.410), shopping_convenience (0.397), nightlife (0.388)  
 - ✅ Features extracted: low crime rate, safe streets, shopping destination, etc.  
-- ❌ No results found (no WG apartments under 800€ in index)  
+- ✅ Post-retrieval validation detected filter violations
+- ✅ Result: 0 apartments (correct - no WG apartments under 800€ in index)
 
-**Performance:** ⏱️ 0.037s  
+**Performance:** ⏱️ 0.041s  
+```text
+⚠️ Warning: The returned apartments do not match your filters!
+   Violated filters: ['type: Studio instead of WG']
+   This means: No apartments in the database match your search criteria.
+❌ No results found
+```
 ---
 
 7. Test 7: Public Transport with Studio
@@ -348,18 +375,16 @@ Score: 0.6317
 - ✅ Conflict resolution: bike_infrastructure penalized (0.1x weight)  
 - ✅ Results: 5 apartments found  
 
-**Performance:** ⏱️ 0.425s  
+**Performance:** ⏱️ 0.354s  
 
 #### TOP RESULT EXAMPLE:
 ```text
-Apartment ID: 609a3b272e7d5a5fc22073...
-Score: 0.7565
-💰 Price: 643.0 EUR | 🛏️ Rooms: 2.0 | 📐 Size: 58.0 sqm
-📍 District: Reinickendorf | Neighborhood: Märkisches Viertel
-✨ Features: sbahn hub, public transport hub, high bike infrastructure
-📝 Text: 2.0-room Studio, priced at 643.0 EUR per month,
-with a living area of 58.0 square meters.
-Located at , 13439 Viertel Ber...
+Apartment ID: 8048be98eea7906eb2d4fcc905ed39610c44d64f155fe83e566f62803c1fafc3
+Score: 1.1319
+💰 Price: 1200.0 EUR | 🛏️ Rooms: 3.0 | 📐 Size: 68.0 sqm
+📍 District: Neukölln | Neighborhood: Neukölln
+✨ Features: public transport hub, bus tram hub, active nightlife
+📝 Text: 3.0-room Studio, priced at 1200.0 EUR per month...
 ```
 ---
 
@@ -369,11 +394,11 @@ Located at , 13439 Viertel Ber...
 |------------------------------------|------------|---------|--------|
 | Negative Intent (no nightlife)     | 0.485s     | 5       | ✅ All blocked features respected |
 | Multiple Positive Amenities        | 0.470s     | 5       | ✅ Contextual weighting working |
-| Unrealistic Constraints            | 0.038s     | 0       | ❌ No results (expected) |
-| Transit Access                     | 0.934s     | 5       | ✅ MUST NOT working |
-| Family + Safety                    | 0.754s     | 5       | ✅ Smart rules + MUST NOT working |
-| Flatshare < 800€                   | 0.037s     | 0       | ❌ No results (expected) |
-| Studio + Public Transport          | 0.425s     | 5       | ✅ Conflict resolution working |
+| Unrealistic Constraints            | 0.042s     | 0       | ✅ Now correctly returns 0 with validation|
+| Transit Access                     | 0.869s     | 5       | ✅ MUST NOT working |
+| Family + Safety                    | 0.772s     | 5       | ✅ Smart rules + MUST NOT working |
+| Flatshare < 800€                   | 0.041s     | 0       | ✅  Correctly detects no WG apartments |
+| Studio + Public Transport          | 0.354s     | 5       | ✅ Conflict resolution working |
 
 **Average Query Time:** ~0.45s (excluding outlier)
 
@@ -384,13 +409,15 @@ Located at , 13439 Viertel Ber...
 → {
     "rooms": 3.0,
     "price__lte": 2000.0,
-    "district_features_positive": ["high bike infrastructure"],
-    "district_features_negative": ["low bike infrastructure"]
+    "location_query": {...}  # If location detected
 }
 ```
+Multi-strategy extraction with pre-compiled regex patterns for rooms, price, size, floor, and more.
+
+
 ### 2. Apartment Type Detection (`apartment_type_detector.py`)
-Multi-strategy detection with 5 levels:
-- Exact word boundary matching
+5-level cascade strategy:
+- Exact word boundary matching 
 - Keyword substring matching
 - Generic query detection
 - Embedding-based semantic matching
@@ -409,11 +436,6 @@ Multi-strategy detection with 5 levels:
  - Negative intent (non-essential categories reduced 90%)
 7. Apply smart rules (auto-block nightlife for safety/family contexts)
 
-- **Weighting Example from Test 2:** 
- - Primary cafes_dining: 1.8x boost
- - Primary sports_recreation: 1.76x boost
- - Conflicting categories (quiet_neighborhood, elderly_friendly): 0.2x penalty
-
 ### 5. Query Building (`query_builder.py`)
 **Three retrieval strategies:**
 - **STRUCTURED**: Only boolean filters
@@ -429,8 +451,6 @@ Multi-strategy detection with 5 levels:
 1. Get IDs of apartments without negative features (Elasticsearch query with MUST NOT)
 2. Apply ID filter to KNN query
 
-**Verified working:**
-
 ### 6. Configuration Loading (`config_loader.py`)
 Loads all JSON configurations and builds category embeddings:
  - Feature polarity (positive/negative)
@@ -438,11 +458,49 @@ Loads all JSON configurations and builds category embeddings:
  - District mappings (districts & neighborhoods)
  - Category embeddings via description averaging
 
-### 7. Result Formatting (`result_formatter.py`)
- - Deduplication by apartment_id (prevents multiple chunks of same apartment)
- - Safe field access with .get() defaults
- - Score inclusion
+### 7. Local Ranking with Asymmetrical Tolerances (result_formatter.py)
+The system applies asymmetrical tolerances to allow flexible matching while still prioritizing precise results.
 
+| Filter                 | Tolerance            | Scoring Logic                                                                 |
+|------------------------|----------------------|-------------------------------------------------------------------------------|
+| **Price**              | -200€ / +50€         | Closer to target = higher score (1.3 at perfect match, 0.5 at tolerance edge) |
+| **Rooms**              | ±0.5 rooms           | Perfect match = 1.0, within tolerance = 0.9–0.95                            |
+| **Size**               | ±5 m²                | Bonus for larger apartments, penalty for smaller ones                       |
+| **Apartment Type**     | Exact                | 1.0 for match, 0.6 otherwise                                                 |
+| **Floor**              | Exact                | 1.0 for match, 0.7 for similar (e.g., ground floor ↔ EG, top ↔ penthouse)  |
+| **District/Neighborhood** | Exact            | 1.0 for match, 0.4–0.5 otherwise                                             |
+| **First Tenant**       | Exact                | 1.0 for match, 0.5 otherwise                                                 |
+
+This approach improves ranking quality by balancing strict filtering with user-friendly flexibility.
+
+### 8. Result Validation & Filter Enforcement
+After retrieving results from Elasticsearch, the system performs strict validation:
+
+- **Filter Compliance Check**: Every result is checked against ALL original filters:
+  - Rooms: ±0.5 tolerance
+  - Price: -200€ / +50€ asymmetrical tolerance
+  - Size: ±5m² tolerance
+  - Apartment type: exact match required
+  - Floor, district, neighborhood: exact match required
+  - First tenant: exact match required
+
+- **Edge Case Handling**: When no apartments match the filters (e.g., "5-room Penthouse under 1000€"), the system:
+  - Detects violations automatically
+  - Returns 0 results with helpful message
+  - Prevents showing irrelevant apartments
+
+- **Clear User Feedback**: 
+```text
+⚠️ Warning: The returned apartments do not match your filters!
+   Violated filters: ['rooms: 1.0 instead of 5.0 (±0.5)', 'type: Wohnung instead of Penthouse']
+   This means: No apartments in the database match your search criteria.
+   Suggested: Loosen your filters (e.g., higher price, different room count)
+❌ No results found
+```
+### 9. Result Formatting (result_formatter.py)
+- Deduplication by `apartment_id` (prevents multiple chunks of same apartment)
+- Safe field access with `.get()` defaults
+- Score inclusion with local ranking integration
 ## Core Components
 
 | Component               | Responsibility                                      | Key Methods                                  |
@@ -452,7 +510,7 @@ Loads all JSON configurations and builds category embeddings:
 | FeatureMatcher          | Semantic feature matching with weights             | `match_district_features_semantic()`         |
 | ApartmentTypeDetector   | 5-level apartment type detection                   | `parse_apartment_type()`                     |
 | QueryBuilder            | Build Elasticsearch queries                        | `build_search_query()`                       |
-| ResultFormatter         | Deduplicate and format results                     | `format_results()`                           |
+| ResultFormatter         | Deduplicate and format results                     | `format_results()`, `LocalRanker`            |
 | EmbeddingService        | Generate text embeddings                           | `embed_text()`, `embed_batch()`              |
 
 ## Next Steps & Project Issues
@@ -639,11 +697,13 @@ Formatiere die Antwort klar und einladend."""
 
 #### Description
 
-Create a user-friendly web interface using Streamlit where users can:
+Create a user-friendly web interface using Streamlit where users can enter natural language queries and view results on a Berlin map.
 
-- Enter natural language search queries  
-- View results  
-- See apartment locations on a Berlin map  
+**Tasks:**
+
+- Implement `app.py` with search interface
+- Add interactive map with apartment locations
+- Deploy on Hugging Face Spaces (free)
 
 ---
 

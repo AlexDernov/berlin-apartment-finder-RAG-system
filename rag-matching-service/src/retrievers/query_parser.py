@@ -21,8 +21,10 @@ class QueryParser:
         - Number of rooms (e.g., "2-room", "3 bedrooms")
         - Price constraints (e.g., "max 1200€", "under 1500")
         - Size constraints (e.g., "at least 60 sqm", "70-80 sqm")
+        - Floor constraints (e.g., "ground floor", "top floor", "2nd floor")
         - First tenant flag (e.g., "first tenant", "Erstbezug")
         - Apartment type (e.g., "apartment", "loft", "penthouse")
+        - Geo location (e.g., "near Alexanderplatz", "in Mitte")
 
     The extraction uses pattern matching and the ApartmentTypeDetector for
     semantic understanding of apartment types.
@@ -48,6 +50,24 @@ class QueryParser:
 
         # Pre-compile regex patterns for better performance
         self._compile_patterns()
+        # Known locations for geo-filtering
+        self.known_locations = {
+            "alexanderplatz": {"lat": 52.5219, "lon": 13.4133},
+            "zoologischer garten": {"lat": 52.5072, "lon": 13.3326},
+            "hauptbahnhof": {"lat": 52.5250, "lon": 13.3694},
+            "potsdamer platz": {"lat": 52.5095, "lon": 13.3765},
+            "kurfürstendamm": {"lat": 52.5034, "lon": 13.3296},
+            "ostbahnhof": {"lat": 52.5109, "lon": 13.4347},
+            "südkreuz": {"lat": 52.4755, "lon": 13.3647},
+            "gesundbrunnen": {"lat": 52.5485, "lon": 13.3893},
+            "friedrichstraße": {"lat": 52.5202, "lon": 13.3873},
+            "brandenburger tor": {"lat": 52.5163, "lon": 13.3777},
+            "reichstag": {"lat": 52.5186, "lon": 13.3762},
+            "east side gallery": {"lat": 52.5051, "lon": 13.4387},
+            "tempelhofer feld": {"lat": 52.4739, "lon": 13.4033},
+            "tiergarten": {"lat": 52.5145, "lon": 13.3501},
+            "schloss charlottenburg": {"lat": 52.5206, "lon": 13.2956},
+        }
 
     def _compile_patterns(self) -> None:
         """
@@ -80,6 +100,17 @@ class QueryParser:
             r"preis bis (\d+)",
             r"maximum (\d+)",
             r"höchstens (\d+)",
+            r"not more than (\d+)",
+            r"nicht mehr als (\d+)",
+        ]
+        # Minimum price patterns (for price__gte)
+        self.min_price_patterns = [
+            r"at least (\d+)",
+            r"mindestens (\d+)",
+            r"minimum (\d+)",
+            r"ab (\d+)",
+            r">\s*(\d+)",
+            r"from (\d+)",
         ]
 
         # Size patterns
@@ -88,7 +119,28 @@ class QueryParser:
             "max": r"up\s+to\s+(\d+)\s*sqm",
             "min_alt": r"(\d+)\s*\+\s*sqm",  # Alternative min pattern
             "range": r"(\d+)\s*-\s*(\d+)\s*sqm",  # Range pattern (min-max)
+            "min_german": r"mindestens\s+(\d+)\s*(qm|m²)",
+            "max_german": r"höchstens\s+(\d+)\s*(qm|m²)",
         }
+
+        # Floor patterns (NEU!)
+        self.floor_patterns = [
+            # German patterns
+            r"(erdgeschoss|eg)\b",
+            r"(dachgeschoss|dg)\b",
+            r"(keller|untergeschoss|ug)\b",
+            r"(hochparterre|hochparterre)\b",
+            r"(souterrain)\b",
+            # English patterns
+            r"(ground\s*floor|groundfloor)\b",
+            r"(top\s*floor|topfloor|penthouse)\b",
+            r"(basement|cellar)\b",
+            r"(lower\s*ground\s*floor|lGF)\b",
+            r"(upper\s*ground\s*floor|uGF)\b",
+            # Numbered floors
+            r"(\d+)[.]?\s*(floor|etage|stock|og)",
+            r"(floor|etage|stock|og)\s*(\d+)",
+        ]
 
         # First tenant patterns (multiple languages)
         self.first_tenant_patterns = [
@@ -101,6 +153,17 @@ class QueryParser:
             "erstvermietung",
             "first rental",
             "new construction",
+            "neu gebaut",
+            "neu saniert",
+        ]
+        # Geo location patterns (NEU!)
+        self.geo_patterns = [
+            r"near\s+(.+)",
+            r"close\s+to\s+(.+)",
+            r"in\s+der\s+nähe\s+von\s+(.+)",
+            r"bei\s+(.+)",
+            r"um\s+(.+)",
+            r"around\s+(.+)",
         ]
 
     def parse_query_for_filters(self, query: str) -> Dict[str, Any]:
@@ -119,10 +182,13 @@ class QueryParser:
                 - location_query: Elasticsearch location query structure
                 - rooms: Number of rooms (float)
                 - price__lte: Maximum price (float)
+                - price__gte: Minimum price (float)
                 - size__gte: Minimum size (float)
                 - size__lte: Maximum size (float)
+                - floor: Floor preference (string)
                 - apt_type: Apartment type (str)
                 - first_tenant: "yes" if first tenant requested
+                - geo_distance: Geo distance filter (if location detected)
 
         Example:
             >>> parser.parse_query_for_filters("2-room apartment in Mitte for max 1200€")
@@ -145,15 +211,25 @@ class QueryParser:
         self._detect_location(query_lower, filters)
 
         # ---------------------------------------------------------------------
-        # STEP 2: NUMERIC FILTER EXTRACTION
+        # STEP 2: GEO LOCATION DETECTION (Points of Interest)
         # ---------------------------------------------------------------------
-        # Extract rooms, price, and size constraints
+        self._detect_geo_location(query_lower, filters)
+        # ---------------------------------------------------------------------
+        # STEP 3: NUMERIC FILTER EXTRACTION
+        # ---------------------------------------------------------------------
+
         self._extract_rooms(query_lower, filters)
         self._extract_price(query_lower, filters)
+        self._extract_min_price(query_lower, filters)
         self._extract_size(query_lower, filters)
 
         # ---------------------------------------------------------------------
-        # STEP 3: APARTMENT TYPE DETECTION
+        # STEP 4: FLOOR DETECTION
+        # ---------------------------------------------------------------------
+        self._extract_floor(query_lower, filters)
+
+        # ---------------------------------------------------------------------
+        # STEP 5: APARTMENT TYPE DETECTION
         # ---------------------------------------------------------------------
         # Use semantic detector for apartment types
         apt_type_result = self.apartment_type_detector.parse_apartment_type(
@@ -204,6 +280,7 @@ class QueryParser:
                 if re.search(pattern, query_lower):
                     district_matches.append(district_value)
                     print(f"✓ District match: {district_value}")
+                    filters["district"] = district_value
 
         # ---------------------------------------------------------------------
         # Step 3: Build location query if matches found
@@ -216,6 +293,7 @@ class QueryParser:
                 value=primary,
                 boost_primary=5.0
             )
+            filters["neighborhood"] = primary
         elif district_matches:
             # Use the first matched district as primary
             primary = district_matches[0]
@@ -224,6 +302,25 @@ class QueryParser:
                 value=primary,
                 boost_primary=5.0
             )
+
+    def _detect_geo_location(self, query_lower: str, filters: Dict[str, Any]) -> None:
+        """
+        Detect geo location mentions (points of interest) in the query.
+        """
+        for pattern in self.geo_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                location_name = match.group(1).strip()
+
+                for known_name, coords in self.known_locations.items():
+                    if known_name in location_name:
+                        filters["geo_distance"] = {
+                            "distance": "3km",  # Default distance
+                            "location": coords
+                        }
+                        print(f"✓ Geo location detected: near {known_name}")
+                        return
+                print(f"⚠️ Unknown location: {location_name}")
 
     def _build_location_query(self, field: str, value: str, boost_primary: float = 5.0) -> Dict[str, Any]:
         """
@@ -320,6 +417,19 @@ class QueryParser:
                 except (ValueError, IndexError):
                     continue
 
+    def _extract_min_price(self, query_lower: str, filters: Dict[str, Any]) -> None:
+        """Extract minimum price constraints from the query (NEU!)."""
+        for pattern in self.min_price_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                try:
+                    price = float(match.group(1))
+                    filters["price__gte"] = price
+                    print(f"✓ Min price detected: {price}€")
+                    break
+                except (ValueError, IndexError):
+                    continue
+
     def _extract_size(self, query_lower: str, filters: Dict[str, Any]) -> None:
         """
         Extract size constraints (min, max, or range) from the query.
@@ -333,51 +443,63 @@ class QueryParser:
             query_lower: Lowercase version of the user query
             filters: Filter dictionary to update with size constraints
         """
-        # Check for size range first (most specific)
-        range_match = re.search(self.size_patterns["range"], query_lower)
-        if range_match:
-            try:
-                min_size = float(range_match.group(1))
-                max_size = float(range_match.group(2))
-                filters["size__gte"] = min_size
-                filters["size__lte"] = max_size
-                print(f"✓ Size range detected: {min_size}-{max_size} sqm")
-                return
-            except (ValueError, IndexError):
-                pass
+        # Check for minimum size patterns
+        min_patterns = ["min", "min_alt", "min_german"]
+        for pattern_key in min_patterns:
+            match = re.search(self.size_patterns[pattern_key], query_lower)
+            if match:
+                try:
+                    min_size = float(match.group(1))
+                    filters["size__gte"] = min_size
+                    print(f"✓ Minimum size detected: >= {min_size} sqm")
+                    return
+                except (ValueError, IndexError):
+                    pass
 
-        # Check for minimum size (at least X sqm)
-        min_match = re.search(self.size_patterns["min"], query_lower)
-        if min_match:
-            try:
-                min_size = float(min_match.group(1))
-                filters["size__gte"] = min_size
-                print(f"✓ Minimum size detected: >= {min_size} sqm")
-                return
-            except (ValueError, IndexError):
-                pass
+        # Check for maximum size patterns
+        max_patterns = ["max", "max_german"]
+        for pattern_key in max_patterns:
+            match = re.search(self.size_patterns[pattern_key], query_lower)
+            if match:
+                try:
+                    max_size = float(match.group(1))
+                    filters["size__lte"] = max_size
+                    print(f"✓ Maximum size detected: <= {max_size} sqm")
+                    return
+                except (ValueError, IndexError):
+                    pass
 
-        # Check for alternative minimum pattern (X+ sqm)
-        min_alt_match = re.search(self.size_patterns["min_alt"], query_lower)
-        if min_alt_match:
-            try:
-                min_size = float(min_alt_match.group(1))
-                filters["size__gte"] = min_size
-                print(f"✓ Minimum size detected: >= {min_size} sqm")
-                return
-            except (ValueError, IndexError):
-                pass
+    def _extract_floor(self, query_lower: str, filters: Dict[str, Any]) -> None:
+        """Extract floor preferences from the query (NEU!)."""
+        for pattern in self.floor_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                floor_value = None
 
-        # Check for maximum size (up to X sqm)
-        max_match = re.search(self.size_patterns["max"], query_lower)
-        if max_match:
-            try:
-                max_size = float(max_match.group(1))
-                filters["size__lte"] = max_size
-                print(f"✓ Maximum size detected: <= {max_size} sqm")
-                return
-            except (ValueError, IndexError):
-                pass
+                # Check for text-based floor matches
+                if match.group(1):
+                    floor_text = match.group(1).lower()
+                    if any(x in floor_text for x in ["erdgeschoss", "eg", "ground"]):
+                        floor_value = "EG"
+                    elif any(x in floor_text for x in ["dachgeschoss", "dg", "top", "penthouse"]):
+                        floor_value = "top"
+                    elif any(x in floor_text for x in ["keller", "basement", "cellar"]):
+                        floor_value = "Keller"
+                    elif "hochparterre" in floor_text:
+                        floor_value = "hochparterre"
+                    elif "souterrain" in floor_text:
+                        floor_value = "souterrain"
+
+                # Check for numbered floors
+                elif match.group(2):
+                    floor_value = match.group(2)
+                elif match.group(3):
+                    floor_value = match.group(3)
+
+                if floor_value:
+                    filters["floor"] = floor_value
+                    print(f"✓ Floor detected: {floor_value}")
+                    break
 
     def _detect_first_tenant(self, query_lower: str, filters: Dict[str, Any]) -> None:
         """

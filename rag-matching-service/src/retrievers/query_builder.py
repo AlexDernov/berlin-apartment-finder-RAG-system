@@ -18,22 +18,24 @@ class QueryBuilder:
 
     Feature handling includes:
         - High boost (5.0): Strongly prefer apartments with these district features
-        - Medium boost (2.0): Moderately prefer apartments with these features  
+        - Medium boost (2.0): Moderately prefer apartments with these features
         - Negative blocking: Exclude any apartments containing these features
     """
 
     def __init__(self, es):
-        # Handle data inconsistencies (e.g., 'ubahn' vs 'uban' in source data)
+        # Handle data inconsistencies (e.g., 'ubahn' vs 'uban' in indexed data)
         self.FEATURE_ALIASES = {
-            'ubahn hub': 'uban hub',  # Map correct spelling → actual value in index
+            'ubahn hub': 'uban hub',  # Map correct spelling → actual indexed value
         }
+
         self.es = es
-        # Boost multipliers for different feature importance levels
+
+        # Boost multipliers defining feature importance levels
         self.HIGH_BOOST_MULTIPLIER = 5.0
         self.MEDIUM_BOOST_MULTIPLIER = 2.0
 
-        # KNN parameters
-        self.KNN_NUM_CANDIDATES = 300  # Number of candidates to consider before scoring
+        # KNN configuration
+        self.KNN_NUM_CANDIDATES = 300  # Number of candidates retrieved before scoring
 
     def build_search_query(
         self,
@@ -49,33 +51,24 @@ class QueryBuilder:
 
         Args:
             query_embedding: Vector representation of the user query
-            filters: Dictionary of parsed filters from query parser
+            filters: Dictionary of parsed structured filters
+            feature_weights: Contextual weight per feature (from semantic matcher)
+            negative_features: Features that must be strictly excluded
             k: Number of results to return
             intent: Retrieval strategy - "structured", "semantic", or "hybrid"
 
         Returns:
             Dict[str, Any]: Elasticsearch search body ready for execution
-
-        Example:
-            >>> query_emb = embedder.embed_text("quiet apartment with garden")
-            >>> filters = {
-            ...     "price__lte": 2000,
-            ...     "rooms": 2,
-            ...     "district_features_high_boost": ["low_crime_rate"],
-            ...     "district_features_negative": ["active_nightlife"]
-            ... }
-            >>> search_body = builder.build_search_query(
-            ...     query_emb, filters, k=10, intent="hybrid"
-            ... )
         """
+
         # -----------------------------------------------------------------------
         # CLAUSE COLLECTORS
         # -----------------------------------------------------------------------
+
         # MUST conditions (filter context)
         structured_filters: List[Dict[str, Any]] = []
-        # MUST NOT conditions (exclusions)
-        # must_not_clauses: List[Dict[str, Any]] = []
-        # SHOULD conditions (boosting)
+
+        # SHOULD conditions (boosting context)
         should_clauses: List[Dict[str, Any]] = []
 
         # -----------------------------------------------------------------------
@@ -92,13 +85,19 @@ class QueryBuilder:
         # NEGATIVE FEATURE BLOCKING (MUST NOT CLAUSES)
         # -----------------------------------------------------------------------
         must_not_clauses = self._build_negative_feature_clauses(
-            negative_features)
+            negative_features
+        )
+
         # -----------------------------------------------------------------------
         # INTENT-SPECIFIC QUERY CONSTRUCTION
         # -----------------------------------------------------------------------
         return self._build_intent_query(
-            intent, query_embedding, structured_filters,
-            must_not_clauses, should_clauses, k
+            intent,
+            query_embedding,
+            structured_filters,
+            must_not_clauses,
+            should_clauses,
+            k
         )
 
     def _build_structured_filters(
@@ -106,8 +105,13 @@ class QueryBuilder:
         filters: Dict[str, Any],
         structured_filters: List[Dict[str, Any]]
     ) -> None:
-        """Build structured filters (price, rooms, size, etc.)."""
-        # Rooms filter with tolerance (±0.5 rooms for fuzzy matching)
+        """
+        Build structured boolean filters (price, rooms, size, etc.).
+        """
+
+        # =================================================================
+        # 1. ROOMS FILTER (with tolerance)
+        # =================================================================
         if "rooms" in filters:
             structured_filters.append({
                 "range": {
@@ -117,64 +121,155 @@ class QueryBuilder:
                     }
                 }
             })
+            print(f"✓ Rooms filter: {filters['rooms']} ±0.5")
 
-        # Price filters (less-than-or-equal, greater-than-or-equal)
-        # Tolerance: ± min(50, 10%) to allow for price flexibility
+        # =================================================================
+        # 2. PRICE FILTER (asymmetric tolerance)
+        # =================================================================
         if "price__lte" in filters:
+            target_price = filters["price__lte"]
+
+            # Asymmetric tolerance:
+            # - Upwards: +50€ (strict)
+            # - Downwards: -200€ (lenient)
+            up_tolerance = 50.0
+            down_tolerance = 200.0
+
+            max_price = target_price + up_tolerance
+            min_price = max(0, target_price - down_tolerance)
+
             structured_filters.append({
                 "range": {
                     "price": {
-                        "lte": filters["price__lte"] + max(50, 0.1 * filters["price__lte"])
-                    }
-                }
-            })
-        if "price__gte" in filters:
-            structured_filters.append({
-                "range": {
-                    "price": {
-                        "gte": filters["price__gte"] - max(50, 0.1 * filters["price__gte"])
+                        "gte": min_price,
+                        "lte": max_price
                     }
                 }
             })
 
-        # Size filters with tolerance (±5 sqm)
-        if "size__gte" in filters:
-            structured_filters.append({
-                "range": {
-                    "size": {
-                        "gte": filters["size__gte"] - 5.0
-                    }
-                }
-            })
-        if "size__lte" in filters:
-            structured_filters.append({
-                "range": {
-                    "size": {
-                        "lte": filters["size__lte"] + 5.0
-                    }
-                }
-            })
+            print(
+                f"✓ Price filter: {target_price}€ "
+                f"(tolerance: -{down_tolerance:.0f}€ / +{up_tolerance:.0f}€) → "
+                f"[{min_price:.0f}€, {max_price:.0f}€]"
+            )
 
-        # Exact match filters (term-level)
+            # =================================================================
+            # 3. SIZE FILTERS (with tolerance)
+            # =================================================================
+            if "size__gte" in filters:
+                min_size = filters["size__gte"] - 5.0
+                structured_filters.append({
+                    "range": {
+                        "size": {
+                            "gte": min_size
+                        }
+                    }
+                })
+                print(
+                    f"✓ Size min filter: ≥ {filters['size__gte']}sqm (tolerance: -5sqm)"
+                )
+
+            if "size__lte" in filters:
+                max_size = filters["size__lte"] + 5.0
+                structured_filters.append({
+                    "range": {
+                        "size": {
+                            "lte": max_size
+                        }
+                    }
+                })
+                print(
+                    f"✓ Size max filter: ≤ {filters['size__lte']}sqm (tolerance: +5sqm)"
+                )
+
+        # =================================================================
+        # 4. FLOOR FILTER
+        # =================================================================
         if "floor" in filters:
-            structured_filters.append({"term": {"floor": filters["floor"]}})
+            # Floor may be provided as string or numeric value
+            floor_value = filters["floor"]
+            structured_filters.append({"term": {"floor": floor_value}})
+            print(f"✓ Floor filter: {floor_value}")
 
+        # =================================================================
+        # 5. APARTMENT TYPE FILTER
+        # =================================================================
         if "apt_type" in filters:
             structured_filters.append(
-                {"term": {"apt_type": filters["apt_type"]}})
+                {"term": {"apt_type": filters["apt_type"]}}
+            )
+            print(f"✓ Apartment type filter: {filters['apt_type']}")
 
+        # =================================================================
+        # 6. FIRST TENANT FILTER
+        # =================================================================
         if "first_tenant" in filters:
             structured_filters.append(
-                {"term": {"first_tenant": filters["first_tenant"]}})
+                {"term": {"first_tenant": filters["first_tenant"]}}
+            )
+            print(f"✓ First tenant filter: {filters['first_tenant']}")
 
+        # =================================================================
+        # 7. DISTRICT ID FILTER
+        # =================================================================
         if "district_id" in filters:
             structured_filters.append(
-                {"term": {"district_id": filters["district_id"]}})
+                {"term": {"district_id": filters["district_id"]}}
+            )
+            print(f"✓ District ID filter: {filters['district_id']}")
 
-        # Location query (constructed separately in query_parser)
+        # =================================================================
+        # 8. DISTRICT NAME FILTER
+        # =================================================================
+        if "district" in filters:
+            structured_filters.append(
+                {"term": {"district": filters["district"]}}
+            )
+            print(f"✓ District name filter: {filters['district']}")
+
+        # =================================================================
+        # 9. NEIGHBORHOOD FILTER
+        # =================================================================
+        if "neighborhood" in filters:
+            structured_filters.append(
+                {"term": {"neighborhood": filters["neighborhood"]}}
+            )
+            print(f"✓ Neighborhood filter: {filters['neighborhood']}")
+
+        # =================================================================
+        # 10. GEO LOCATION FILTER
+        # =================================================================
+        if "geo_distance" in filters:
+            # Example:
+            # {"geo_distance": {"distance": "5km", "location": {"lat": ..., "lon": ...}}}
+            geo_config = filters["geo_distance"]
+            structured_filters.append({
+                "geo_distance": {
+                    "distance": geo_config.get("distance", "5km"),
+                    # Field name in index is "geo"
+                    "geo": geo_config["location"]
+                }
+            })
+            print(
+                f"✓ Geo distance filter: {geo_config.get('distance')} "
+                f"from {geo_config['location']}"
+            )
+
+        elif "geo_bounding_box" in filters:
+            # Rectangular geographic constraint
+            structured_filters.append({
+                "geo_bounding_box": {
+                    "geo": filters["geo_bounding_box"]
+                }
+            })
+            print("✓ Geo bounding box filter applied")
+
+        # =================================================================
+        # 11. COMPLEX LOCATION QUERY (from query_parser)
+        # =================================================================
         if "location_query" in filters:
             structured_filters.append(filters["location_query"])
-            print(f"✓ Applied location query filter")
+            print("✓ Applied complex location query filter")
 
     def _build_feature_boosts(
         self,
@@ -183,16 +278,11 @@ class QueryBuilder:
         should_clauses: List[Dict[str, Any]]
     ) -> None:
         """
-        Build feature boosting clauses with contextual weights.
-
-        Args:
-            filters: Dictionary with district_features_high_boost and district_features_medium_boost
-            feature_weights: Dictionary with contextual weights for each feature
-            should_clauses: List to append boost clauses to
+        Build feature boosting clauses using contextual weights.
         """
-        print(f"\n⚡ APPLYING CONTEXTUAL WEIGHTS:")
 
-        # Collect all features from filters
+        print("\n⚡ APPLYING CONTEXTUAL WEIGHTS:")
+
         all_features = []
 
         if filters.get("district_features_high_boost"):
@@ -201,26 +291,25 @@ class QueryBuilder:
         if filters.get("district_features_medium_boost"):
             all_features.extend(filters["district_features_medium_boost"])
 
-        # Apply contextual weights to each feature
         for feature in all_features:
-            # Get contextual weight (if exists, otherwise use default 1.0)
+
+            # Retrieve contextual weight (default = 1.0)
             contextual_weight = feature_weights.get(feature, 1.0)
 
-            # Skip if weight is too small or use minimum threshold
+            # Ignore negligible weights
             if contextual_weight < 0.1:
                 print(
-                    f"   ⚠️ Skipping {feature} (weight too small: {contextual_weight:.3f})")
+                    f"   ⚠️ Skipping {feature} "
+                    f"(weight too small: {contextual_weight:.3f})"
+                )
                 continue
 
-            # Apply aliases
             search_feature = self.FEATURE_ALIASES.get(feature, feature)
 
-            # Calculate final boost
-            # Base + contextual multiplier
-            base_boost = self.HIGH_BOOST_MULTIPLIER  # 5.0
+            base_boost = self.HIGH_BOOST_MULTIPLIER
             final_boost = base_boost * contextual_weight
 
-            # Limit boost to avoid extreme values
+            # Clamp boost to prevent extreme scoring effects
             final_boost = min(max(final_boost, 0.1), 10.0)
 
             should_clauses.append({
@@ -231,36 +320,45 @@ class QueryBuilder:
                     }
                 }
             })
-            print(
-                f"   📍 {feature}: base boost {base_boost} × weight {contextual_weight:.3f} = {final_boost:.3f}")
 
-        # For backward compatibility, display feature groups
+            print(
+                f"   📍 {feature}: base boost {base_boost} × "
+                f"weight {contextual_weight:.3f} = {final_boost:.3f}"
+            )
+
+        # Logging for visibility
         if filters.get("district_features_high_boost"):
             print(
-                f"🔴 HIGH BOOST features (with weights): {filters['district_features_high_boost']}")
+                f"🔴 HIGH BOOST features: "
+                f"{filters['district_features_high_boost']}"
+            )
+
         if filters.get("district_features_medium_boost"):
             print(
-                f"🟡 MEDIUM BOOST features (with weights): {filters['district_features_medium_boost']}")
+                f"🟡 MEDIUM BOOST features: "
+                f"{filters['district_features_medium_boost']}"
+            )
 
-    def _build_negative_feature_clauses(self, negative_features: List[str]) -> List[Dict[str, Any]]:
+    def _build_negative_feature_clauses(
+        self,
+        negative_features: List[str]
+    ) -> List[Dict[str, Any]]:
         """
-        Build MUST NOT clauses ONLY for features user wants to exclude.
-
-        Args:
-            negative_features: List of features that user explicitly wants to exclude
-                            (e.g., ['active nightlife', 'many late venues'])
-
-        Returns:
-            List[Dict[str, Any]]: List of MUST NOT clauses for Elasticsearch
+        Build MUST NOT clauses for explicitly excluded district features.
         """
+
         must_not_clauses = []
 
         if negative_features:
-            print(f"\n🔧 EXCLUDING SPECIFIED FEATURES ONLY:")
+            print("\n🔧 EXCLUDING SPECIFIED FEATURES:")
+
             for feature in negative_features:
                 if feature and feature.strip():
                     search_feature = self.FEATURE_ALIASES.get(
-                        feature.strip(), feature.strip())
+                        feature.strip(),
+                        feature.strip()
+                    )
+
                     must_not_clauses.append({
                         "term": {
                             "district_features.keyword": {
@@ -268,24 +366,33 @@ class QueryBuilder:
                             }
                         }
                     })
+
                     print(f"   ⛔ Excluding: '{search_feature}'")
-            print(f"🔵 Total features excluded: {len(negative_features)}")
+
+            print(f"🔵 Total excluded features: {len(negative_features)}")
 
         return must_not_clauses
 
-    def _get_valid_apartment_ids(self, must_not_clauses: List[Dict[str, Any]]) -> List[str]:
+    def _get_valid_apartment_ids(
+        self,
+        must_not_clauses: List[Dict[str, Any]]
+    ) -> List[str]:
         """
-        Get list of apartment_ids that do NOT contain negative features.
+        Retrieve apartment IDs that do NOT contain excluded features.
+
+        Used for two-stage filtering when combining KNN
+        with strict negative feature blocking.
         """
+
         if not must_not_clauses:
             return None
 
-        print(f"\n🔍 RETRIEVING APARTMENT IDs WITHOUT NEGATIVE FEATURES:")
+        print("\n🔍 RETRIEVING APARTMENTS WITHOUT NEGATIVE FEATURES:")
+
         for clause in must_not_clauses:
             feature = clause['term']['district_features.keyword']['value']
             print(f"   Excluding feature: '{feature}'")
 
-        # Build bool query for MUST NOT
         query = {
             "query": {
                 "bool": {
@@ -293,20 +400,17 @@ class QueryBuilder:
                 }
             },
             "_source": ["apartment_id", "district_features"],
-            "size": 10000  # Get maximum
+            "size": 10000
         }
 
         try:
-            # Execute search
             result = self.es.search(index="apartments_v2", body=query)
             valid_ids = []
 
-            # Check EACH apartment for forbidden features
             for hit in result['hits']['hits']:
                 apt_id = hit['_source']['apartment_id']
                 features = hit['_source'].get('district_features', [])
 
-                # Check if any forbidden features present
                 has_forbidden = False
                 for clause in must_not_clauses:
                     forbidden_feature = clause['term']['district_features.keyword']['value']
@@ -333,30 +437,14 @@ class QueryBuilder:
         k: int
     ) -> Dict[str, Any]:
         """
-        Build the final query based on the specified intent/strategy.
+        Build final Elasticsearch query based on retrieval intent
+        (structured, semantic, or hybrid).
 
-        Implements three retrieval strategies:
-        - structured: Pure boolean filtering with boosts
-        - semantic: Pure KNN vector search with boosts
-        - hybrid: Combined KNN search with filters and boosts
-
-        For negative feature exclusion in semantic/hybrid modes, uses a two-stage approach:
-        1. Pre-filter to get IDs of apartments without excluded features
-        2. Apply ID filter to KNN query
-
-        Args:
-            intent: Retrieval strategy - "structured", "semantic", or "hybrid"
-            query_embedding: Vector representation of the user query
-            structured_filters: List of MUST filter clauses
-            must_not_clauses: List of MUST NOT exclusion clauses
-            should_clauses: List of SHOULD boost clauses
-            k: Number of results to return
-
-        Returns:
-            Dict[str, Any]: Complete Elasticsearch query body
+        Uses Elasticsearch native KNN for reliable vector scoring.
         """
+
         # -----------------------------------------------------------------------
-        # CASE 1: STRUCTURED ONLY - Pure boolean query
+        # CASE 1: STRUCTURED SEARCH ONLY
         # -----------------------------------------------------------------------
         if intent == "structured":
             return {
@@ -365,101 +453,97 @@ class QueryBuilder:
                         "filter": structured_filters,
                         "must_not": must_not_clauses,
                         "should": should_clauses,
-                        "minimum_should_match": 0  # Don't require any should clauses to match
+                        "minimum_should_match": 0
                     }
                 },
                 "size": k,
-                # Exclude heavy embedding field
                 "_source": {"excludes": ["embedding"]}
             }
 
-        # =====================================================================
-        # TWO-STAGE APPROACH FOR MUST NOT
-        # =====================================================================
-        # Start with a copy of structured filters for KNN
+        # -----------------------------------------------------------------------
+        # PREPARE FILTERS FOR KNN SEARCH
+        # -----------------------------------------------------------------------
         filters_for_knn = structured_filters.copy() if structured_filters else []
 
-        # Stage 1: If we have negative features, get valid IDs first
+        # Two-stage approach for strict MUST NOT handling
         if must_not_clauses:
-            print(f"\n🔧 USING TWO-STAGE APPROACH FOR MUST NOT")
-
-            # Step 1: Get IDs of apartments without excluded features
+            print("\n🔧 USING TWO-STAGE APPROACH FOR MUST NOT")
             valid_ids = self._get_valid_apartment_ids(must_not_clauses)
 
             if not valid_ids:
                 print("❌ No apartments without negative features found")
-                return {"hits": {"hits": []}}
+                return {
+                    "query": {"match_none": {}},
+                    "size": 0
+                }
 
-            # Step 2: Add ID filter to KNN filters (prepend for priority)
             ids_filter = {
                 "terms": {
-                    # Limit to reasonable size
                     "apartment_id": valid_ids[:10000]
                 }
             }
 
             filters_for_knn.insert(0, ids_filter)
 
-            print(f"✅ MUST NOT applied via ID filter")
-            print(f"📊 Total filters: {len(filters_for_knn)}")
-            print(
-                f"   First filter (IDs): {len(filters_for_knn[0]['terms']['apartment_id'])} IDs")
-            if len(filters_for_knn) > 1:
-                print(f"   Second filter: {filters_for_knn[1]}")
+            print("✅ MUST NOT applied via ID filter")
+            print(f"📊 Total filters applied: {len(filters_for_knn)}")
 
         # -----------------------------------------------------------------------
-        # KNN BASE CONFIGURATION
+        # PREPARE KNN QUERY
         # -----------------------------------------------------------------------
+
+        # Safely convert embedding to list format
+        if hasattr(query_embedding, 'tolist'):
+            query_vector = query_embedding.tolist()
+        else:
+            query_vector = list(query_embedding)
+
         knn_query = {
             "field": "embedding",
-            "query_vector": query_embedding,
-            # More candidates for hybrid reranking
-            "k": k * 3 if intent == "hybrid" else k,
+            "query_vector": query_vector,
+            "k": k * 3,  # Retrieve extra candidates for improved local ranking
             "num_candidates": self.KNN_NUM_CANDIDATES,
         }
 
-        # Add filters to KNN if any exist
         if filters_for_knn:
             knn_query["filter"] = {"bool": {"must": filters_for_knn}}
-            print(f"✅ KNN MUST filters: {len(filters_for_knn)}")
+            print(f"✅ KNN MUST filters applied: {len(filters_for_knn)}")
 
         # -----------------------------------------------------------------------
-        # CASE 2: HYBRID - KNN with post-filter boosting
+        # HYBRID OR PURE SEMANTIC SEARCH
         # -----------------------------------------------------------------------
-        if intent == "hybrid":
+        if should_clauses:
+            print(
+                f"✅ Adding {len(should_clauses)} boost clauses via function_score"
+            )
+
+            search_body = {
+                "knn": knn_query,
+                "query": {
+                    "function_score": {
+                        "query": {"match_all": {}},
+                        "functions": [
+                            {
+                                "filter": clause,
+                                "weight": clause["term"]["district_features.keyword"]["boost"]
+                            }
+                            for clause in should_clauses
+                        ],
+                        # How boost interacts with base KNN score
+                        "boost_mode": "multiply",
+                        # How multiple boosts are combined
+                        "score_mode": "sum"
+                    }
+                },
+                "size": k,
+                "_source": {"excludes": ["embedding"]}
+            }
+        else:
+            # Pure KNN search without feature boosting
             search_body = {
                 "knn": knn_query,
                 "size": k,
                 "_source": {"excludes": ["embedding"]}
             }
-            # Add boosting clauses if any exist
-            if should_clauses:
-                search_body["query"] = {
-                    "bool": {
-                        "should": should_clauses,
-                        "minimum_should_match": 0
-                    }
-                }
-                print(f"✅ Added {len(should_clauses)} boost clauses")
-
-            return search_body
-
-        # -----------------------------------------------------------------------
-        # CASE 3: SEMANTIC - Pure KNN with optional boosting
-        # -----------------------------------------------------------------------
-        search_body = {
-            "knn": knn_query,
-            "size": k,
-            "_source": {"excludes": ["embedding"]}
-        }
-        # Add boosting clauses if any exist
-        if should_clauses:
-            search_body["query"] = {
-                "bool": {
-                    "should": should_clauses,
-                    "minimum_should_match": 0
-                }
-            }
-            print(f"✅ Added {len(should_clauses)} boost clauses")
 
         return search_body

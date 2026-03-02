@@ -752,7 +752,6 @@ class FeatureMatcher:
                 print(f"   → Fallback to cleaned full query: '{cleaned_full}'")
             else:
                 print("   → No valid phrases to analyze - exiting")
-
         return phrases
 
     def _rank_categories_per_phrase(self, phrases: List[str]) -> Dict[str, List]:
