@@ -322,6 +322,110 @@ class QueryParser:
                         return
                 print(f"⚠️ Unknown location: {location_name}")
 
+    def _extract_floor(self, query_lower: str, filters: Dict[str, Any]) -> None:
+        """
+        Extract floor preferences from the query with support for:
+        - Exact floor: "floor 3", "3rd floor", "etage 4"
+        - Minimum floor: "ab 2. OG", "from floor 2", "nicht unter 3. Etage"
+        - Maximum floor: "bis 5. OG", "up to floor 5", "nicht über 4. Etage"
+        - Range: "zwischen 2. und 5. OG", "floor 2-5"
+        - Special floors: "ground floor", "penthouse", "top floor"
+        """
+
+        # =================================================================
+        # PATTERN 1: Minimum floor ("ab 2. OG", "from floor 2", "nicht unter 3")
+        # =================================================================
+        min_floor_patterns = [
+            r"(ab|from|mindestens|minimum|>=?)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+            r"(nicht\s*unter|not\s*below)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+            r"floor\s*(>=?|min)\s*(\d+)",
+            r"etage\s*(>=?|min)\s*(\d+)",
+        ]
+
+        for pattern in min_floor_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                floor_value = match.group(2)
+                filters["floor_min"] = int(floor_value)
+                print(f"✓ Minimum floor detected: ≥ {floor_value}")
+                return
+
+        # =================================================================
+        # PATTERN 2: Maximum floor ("bis 5. OG", "up to floor 5", "nicht über 4")
+        # =================================================================
+        max_floor_patterns = [
+            r"(bis|up\s*to|max|maximum|<=?)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+            r"(nicht\s*über|not\s*above)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+            r"floor\s*(<=?|max)\s*(\d+)",
+            r"etage\s*(<=?|max)\s*(\d+)",
+        ]
+
+        for pattern in max_floor_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                floor_value = match.group(2)
+                filters["floor_max"] = int(floor_value)
+                print(f"✓ Maximum floor detected: ≤ {floor_value}")
+                return
+
+        # =================================================================
+        # PATTERN 3: Floor range ("zwischen 2. und 5. OG", "floor 2-5")
+        # =================================================================
+        range_patterns = [
+            r"(zwischen|between)\s*(\d+)[.]?\s*(?:floor|etage|og)?\s*(?:und|and|-)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+            r"floor\s*(\d+)\s*[-–]\s*(\d+)",
+            r"etage\s*(\d+)\s*[-–]\s*(\d+)",
+            r"(\d+)[.]?\s*(?:bis|to)\s*(\d+)[.]?\s*(floor|etage|og|stock)",
+        ]
+
+        for pattern in range_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                floor_min = int(match.group(2))
+                floor_max = int(match.group(3))
+                filters["floor_min"] = floor_min
+                filters["floor_max"] = floor_max
+                print(f"✓ Floor range detected: {floor_min} - {floor_max}")
+                return
+
+        # =================================================================
+        # PATTERN 4: Exact floor (original logic)
+        # =================================================================
+        for pattern in self.floor_patterns:
+            match = re.search(pattern, query_lower)
+            if match:
+                floor_value = None
+
+                # Check for text-based floor matches
+                if match.group(1):
+                    floor_text = match.group(1).lower()
+                    if any(x in floor_text for x in ["erdgeschoss", "eg", "ground"]):
+                        floor_value = "EG"
+                    elif any(x in floor_text for x in ["dachgeschoss", "dg", "top", "penthouse"]):
+                        floor_value = "top"
+                    elif any(x in floor_text for x in ["keller", "basement", "cellar"]):
+                        floor_value = "Keller"
+                    elif "hochparterre" in floor_text:
+                        floor_value = "hochparterre"
+                    elif "souterrain" in floor_text:
+                        floor_value = "souterrain"
+
+                # Check for numbered floors
+                elif match.group(2):
+                    floor_value = match.group(2)
+                    filters["floor_exact"] = int(floor_value)
+                elif match.group(3):
+                    floor_value = match.group(3)
+                    filters["floor_exact"] = int(floor_value)
+
+                if floor_value:
+                    if floor_value in ["EG", "top", "Keller", "hochparterre", "souterrain"]:
+                        filters["floor"] = floor_value
+                    else:
+                        filters["floor_exact"] = int(floor_value)
+                    print(f"✓ Exact floor detected: {floor_value}")
+                    break
+
     def _build_location_query(self, field: str, value: str, boost_primary: float = 5.0) -> Dict[str, Any]:
         """
         Build an Elasticsearch location query with multiple matching strategies.
