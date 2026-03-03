@@ -375,30 +375,31 @@ class ApartmentRetriever:
             expected = filters['rooms']
             actual = apartment.get('rooms')
             if actual is not None:
-                if abs(actual - expected) > 0.5:  # 0.5 room tolerance
+                if actual < expected - 0.5 or actual > expected + 0.5:
                     violations.append(
                         f"rooms: {actual} instead of {expected} (±0.5)")
 
         # =================================================================
-        # 2. PRICE FILTERS CHECK (with asymmetrical tolerance)
+        # 2. PRICE FILTERS CHECK
         # =================================================================
         if 'price__lte' in filters:
             max_price = filters['price__lte']
             actual = apartment.get('price')
             if actual is not None:
-                # Asymmetrical tolerance: 200€ cheaper allowed, only 50€ more allowed
-                if actual > max_price + 50:  # More than 50€ over budget
+                min_allowed = max(0, max_price * 0.5)  # 50% vom Zielpreis
+                max_allowed = max_price + 50  # +50€
+                if actual < min_allowed:
                     violations.append(
-                        f"price: €{actual} exceeds max €{max_price} by €{actual - max_price}")
+                        f"price: €{actual} below allowed range (min €{min_allowed:.0f})")
+                if actual > max_allowed:
+                    violations.append(
+                        f"price: €{actual} above allowed range (max €{max_allowed:.0f})")
 
         if 'price__gte' in filters:
             min_price = filters['price__gte']
             actual = apartment.get('price')
-            if actual is not None:
-                if actual < min_price - 200:  # More than 200€ under minimum
-                    violations.append(
-                        f"price: €{actual} below min €{min_price} by €{min_price - actual}")
-
+            if actual is not None and actual < min_price:
+                violations.append(f"price: €{actual} below min €{min_price}")
         # =================================================================
         # 3. SIZE FILTERS CHECK (with 5m² tolerance)
         # =================================================================
@@ -419,11 +420,45 @@ class ApartmentRetriever:
         # =================================================================
         # 4. FLOOR FILTER CHECK (exact match)
         # =================================================================
-        if 'floor' in filters:
+        floor = apartment.get('floor')
+        floor_numeric = int(floor) if floor and str(floor).isdigit() else None
+
+        # Minimum floor
+        if 'floor_min' in filters and floor_numeric:
+            min_floor = filters['floor_min']
+            if floor_numeric < min_floor:
+                violations.append(
+                    f"floor: {floor_numeric} below minimum {min_floor}")
+
+        # Maximum floor
+        if 'floor_max' in filters and floor_numeric:
+            max_floor = filters['floor_max']
+            if floor_numeric > max_floor:
+                violations.append(
+                    f"floor: {floor_numeric} above maximum {max_floor}")
+
+        # Exact floor (with tolerance ±1)
+        if 'floor_exact' in filters and floor_numeric:
+            exact = filters['floor_exact']
+            if floor_numeric < exact - 1 or floor_numeric > exact + 1:
+                violations.append(
+                    f"floor: {floor_numeric} outside expected range {exact}±1")
+
+        # Special floor
+        if 'floor' in filters and floor:
             expected = filters['floor']
-            actual = apartment.get('floor')
-            if actual is not None and str(actual).lower() != str(expected).lower():
-                violations.append(f"floor: {actual} instead of {expected}")
+            if str(floor).lower() != expected.lower():
+                # Check for similar meanings
+                if (expected in ['top', 'penthouse', 'dachgeschoss'] and
+                        floor in ['top', 'penthouse', 'dachgeschoss', 'DG']):
+                    pass  # OK - similar
+                elif (expected in ['eg', 'erdgeschoss', 'ground'] and
+                      floor in ['eg', 'erdgeschoss', 'ground floor', 'EG']):
+                    pass  # OK - similar
+                else:
+                    violations.append(f"floor: {floor} instead of {expected}")
+
+        return violations
 
         # =================================================================
         # 5. APARTMENT TYPE FILTER CHECK

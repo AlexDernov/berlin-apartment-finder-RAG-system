@@ -37,12 +37,13 @@ class LocalRanker:
             'apt_type': 0.08,     # Wohnungstyp
             'district': 0.07,     # Bezirk
             'neighborhood': 0.05,  # Kiez
+            'geo': 0.05,                # Geografische Lage
         }
 
         # Tolerance configuration for soft matching - MUSS mit query_builder übereinstimmen!
         self.room_tolerance = 0.5
         # Asymmetrische Preis-Toleranz:
-        self.price_down_tolerance = 200.0  # 200€ weniger (großzügig)
+        # self.price_down_tolerance = 200.0  # 200€ weniger (großzügig)
         self.price_up_tolerance = 50.0     # Nur 50€ mehr (streng)
         self.size_tolerance = 5.0
 
@@ -54,19 +55,22 @@ class LocalRanker:
 
         print(f"\n  📊 Lokaler Ranker - Erwartete Werte mit Toleranzen:")
 
-        # Preis-Filter mit asymmetrischer Toleranz
+        # =================================================================
+        # 1. PREIS-Filter
+        # =================================================================
         if 'price__lte' in filters:
             target_price = filters['price__lte']
             self.expected_values['target_price'] = target_price
-            self.expected_values['price_min'] = max(
-                0, target_price - self.price_down_tolerance)
+            self.expected_values['price_min'] = max(0, target_price * 0.5)
             self.expected_values['price_max'] = target_price + \
                 self.price_up_tolerance
             print(f"    Zielpreis: {target_price}€")
-            print(f"    Toleranz: -{self.price_down_tolerance:.0f}€ / +{self.price_up_tolerance:.0f}€ → "
+            print(f"    Toleranz: -50% / +{self.price_up_tolerance:.0f}€ → "
                   f"[{self.expected_values['price_min']:.0f}€, {self.expected_values['price_max']:.0f}€]")
 
-        # Zimmer-Filter mit Toleranz
+        # =================================================================
+        # 2. ZIMMER-Filter
+        # =================================================================
         if 'rooms' in filters:
             rooms = filters['rooms']
             self.expected_values['rooms'] = rooms
@@ -74,7 +78,9 @@ class LocalRanker:
             self.expected_values['rooms_max'] = rooms + self.room_tolerance
             print(f"    Expected Rooms: {rooms} ±{self.room_tolerance}")
 
-        # Größen-Filter mit Toleranz
+        # =================================================================
+        # 3. GRÖßEN-Filter
+        # =================================================================
         if 'size__gte' in filters:
             min_size = filters['size__gte']
             self.expected_values['min_size'] = min_size
@@ -91,58 +97,127 @@ class LocalRanker:
             print(
                 f"    Max Size: {max_size}qm (Toleranz: +{self.size_tolerance}qm → {max_size + self.size_tolerance}qm)")
 
-        # Exakte Filter
+        # =================================================================
+        # 4. LAGE-Filter
+        # =================================================================
+        if 'neighborhood' in filters:
+            self.expected_values['neighborhood'] = filters['neighborhood']
+            print(f"    ✅ Neighborhood: {filters['neighborhood']}")
+
+        if 'district' in filters:
+            self.expected_values['district'] = filters['district']
+            print(f"    ✅ District: {filters['district']}")
+
+        if 'district_id' in filters:
+            self.expected_values['district_id'] = filters['district_id']
+            print(f"    ✅ District ID: {filters['district_id']}")
+
+        # =================================================================
+        # 5. WOHNUNGSTYP-Filter
+        # =================================================================
         if 'apt_type' in filters:
             self.expected_values['apt_type'] = filters['apt_type']
-            print(f"    Expected Apartment Type: {filters['apt_type']}")
+            print(f"    ✅ Apartment Type: {filters['apt_type']}")
+
+        # =================================================================
+        # 6. ETAGEN-Filter
+        # =================================================================
+        if "floor_min" in filters:
+            self.expected_values['floor_min'] = filters['floor_min']
+            print(f"    ✅ Floor minimum: ≥ {filters['floor_min']}")
+
+        if "floor_max" in filters:
+            self.expected_values['floor_max'] = filters['floor_max']
+            print(f"    ✅ Floor maximum: ≤ {filters['floor_max']}")
+
+        if "floor_exact" in filters:
+            self.expected_values['floor_exact'] = filters['floor_exact']
+            self.expected_values['floor_exact_min'] = filters['floor_exact'] - 1
+            self.expected_values['floor_exact_max'] = filters['floor_exact'] + 1
+            print(f"    ✅ Floor exact: {filters['floor_exact']} ±1")
+
+        if "floor" in filters:
+            self.expected_values['floor_special'] = filters['floor']
+            print(f"    ✅ Floor special: {filters['floor']}")
+
+        # =================================================================
+        # 7. ERSTBEZUG-Filter
+        # =================================================================
+        if 'first_tenant' in filters:
+            self.expected_values['first_tenant'] = filters['first_tenant']
+            print(f"    ✅ First Tenant: {filters['first_tenant']}")
+
+        # =================================================================
+        # 8. GEO-Filter
+        # =================================================================
+        if 'geo_distance' in filters:
+            self.expected_values['geo_distance'] = filters['geo_distance']
+            geo = filters['geo_distance'].get('location', {})
+            dist = filters['geo_distance'].get('distance', '3km')
+            print(f"    ✅ Geo: near {geo} within {dist}")
 
     def calculate_price_score(self, price: float) -> tuple:
         """
         Berechnet den Preis-Score mit asymmetrischer Toleranz:
-        - Nach unten: 200€ weniger (großzügig)
-        - Nach oben: nur 50€ mehr (streng)
+        - Nach unten: 50% des Zielpreises (großzügig)
+        - Nach oben: 50€ (streng)
+
+        Die Score-Berechnung verwendet relative Abweichungen für günstigere Preise
+        und absolute Abweichungen für teurere Preise.
 
         Returns:
             tuple: (score, info_string)
         """
         target = self.expected_values['target_price']
 
-        # Prüfen ob Preis außerhalb der Toleranz
-        if price < target - self.price_down_tolerance:
-            return 0.3, f"zu günstig ({(target - self.price_down_tolerance) - price:.0f}€ unter Toleranz)"
+        # Relative Toleranz nach unten (50% vom Zielpreis)
+        min_allowed = target * 0.5
 
-        if price > target + self.price_up_tolerance:
-            return 0.3, f"zu teuer ({price - (target + self.price_up_tolerance):.0f}€ über Toleranz)"
+        # Absolute Toleranz nach oben (50€)
+        max_allowed = target + 50.0
+
+        # Prüfen ob Preis außerhalb der Toleranz
+        if price < min_allowed:
+            return 0.3, f"zu günstig ({price:.0f}€ < {min_allowed:.0f}€)"
+
+        if price > max_allowed:
+            return 0.3, f"zu teuer ({price - max_allowed:.0f}€ über +50€)"
 
         # Innerhalb der Toleranz: Je näher am Ziel, desto besser
-        deviation = abs(price - target)
-
-        # Unterschiedliche Gewichtung für unter/über dem Zielpreis
         if price <= target:
-            # Unter dem Zielpreis (günstiger) - großzügiger
-            if deviation <= 50:
-                score = 1.3 - (deviation / 50) * 0.1  # 1.30 bis 1.20
-                info = f"{deviation:.0f}€ günstiger"
-            elif deviation <= 100:
-                score = 1.2 - ((deviation - 50) / 50) * 0.2  # 1.20 bis 1.00
-                info = f"{deviation:.0f}€ günstiger"
-            elif deviation <= 150:
-                score = 1.0 - ((deviation - 100) / 50) * 0.2  # 1.00 bis 0.80
-                info = f"{deviation:.0f}€ günstiger"
-            else:  # 150-200€
-                score = 0.8 - ((deviation - 150) / 50) * 0.2  # 0.80 bis 0.60
-                info = f"{deviation:.0f}€ günstiger"
+            # Unter dem Zielpreis (günstiger) - relative Abweichung
+            # Berechne wie viel Prozent günstiger
+            # z.B. 0.2 für 20% günstiger
+            discount_percent = (target - price) / target
+
+            if discount_percent <= 0.1:  # Bis 10% günstiger
+                score = 1.3 - (discount_percent / 0.1) * 0.1  # 1.30 bis 1.20
+                info = f"{discount_percent:.1%} günstiger"
+            elif discount_percent <= 0.2:  # 10-20% günstiger
+                score = 1.2 - ((discount_percent - 0.1) /
+                               0.1) * 0.2  # 1.20 bis 1.00
+                info = f"{discount_percent:.1%} günstiger"
+            elif discount_percent <= 0.3:  # 20-30% günstiger
+                score = 1.0 - ((discount_percent - 0.2) /
+                               0.1) * 0.2  # 1.00 bis 0.80
+                info = f"{discount_percent:.1%} günstiger"
+            else:  # 30-50% günstiger
+                score = 0.8 - ((discount_percent - 0.3) /
+                               0.2) * 0.2  # 0.80 bis 0.60
+                info = f"{discount_percent:.1%} günstiger"
         else:
-            # Über dem Zielpreis (teurer) - strenger
-            if deviation <= 20:
-                score = 1.2 - (deviation / 20) * 0.2  # 1.20 bis 1.00
-                info = f"{deviation:.0f}€ teurer"
-            elif deviation <= 35:
-                score = 1.0 - ((deviation - 20) / 15) * 0.3  # 1.00 bis 0.70
-                info = f"{deviation:.0f}€ teurer"
-            else:  # 35-50€
-                score = 0.7 - ((deviation - 35) / 15) * 0.2  # 0.70 bis 0.50
-                info = f"{deviation:.0f}€ teurer"
+            # Über dem Zielpreis (teurer) - absolute Abweichung (strenger)
+            overshoot = price - target  # absolute Euro-Abweichung
+
+            if overshoot <= 10:
+                score = 1.2 - (overshoot / 10) * 0.2  # 1.20 bis 1.00
+                info = f"{overshoot:.0f}€ teurer"
+            elif overshoot <= 25:
+                score = 1.0 - ((overshoot - 10) / 15) * 0.3  # 1.00 bis 0.70
+                info = f"{overshoot:.0f}€ teurer"
+            else:  # 25-50€
+                score = 0.7 - ((overshoot - 25) / 25) * 0.2  # 0.70 bis 0.50
+                info = f"{overshoot:.0f}€ teurer"
 
         return score, info
 
@@ -163,12 +238,29 @@ class LocalRanker:
         # =================================================================
         price = apartment.get('price')
         if price and price > 0 and 'target_price' in self.expected_values:
-            price_score, price_info = self.calculate_price_score(price)
+            target = self.expected_values['target_price']
+            price_min = self.expected_values.get('price_min', target * 0.5)
+            price_max = self.expected_values.get('price_max', target + 50)
+
+            if price_min <= price <= price_max:
+                # Je näher am Ziel, desto besser
+                if price <= target:
+                    discount = (target - price) / target
+                    price_score = 1.0 + discount
+                    price_score = min(1.5, price_score)
+                    info = f"{discount:.1%} günstiger"
+                else:
+                    premium = (price - target) / target
+                    price_score = 1.0 - premium
+                    price_score = max(0.7, price_score)
+                    info = f"{premium:.1%} teurer"
+            else:
+                price_score = 0.3
+                info = "außerhalb Toleranz"
 
             total_score += price_score * self.weights['price']
             total_weight += self.weights['price']
-            print(
-                f"    💰 Preis {price}€ (Ziel {self.expected_values['target_price']}€): Score {price_score:.3f} ({price_info})")
+            print(f"    💰 Preis {price}€: Score {price_score:.3f} ({info})")
 
         # =================================================================
         # 2. ZIMMER-SCORE (mit Toleranz)
@@ -192,7 +284,7 @@ class LocalRanker:
                     rooms_score = 0.9
                     info = "innerhalb Toleranz"
             else:
-                rooms_score = 0.3
+                rooms_score = 0.0
                 info = "außerhalb Toleranz"
 
             total_score += rooms_score * self.weights['rooms']
@@ -204,27 +296,45 @@ class LocalRanker:
         # 3. GRÖßEN-SCORE
         # =================================================================
         size = apartment.get('size')
-        if size and size > 0 and 'min_size' in self.expected_values:
-            min_size = self.expected_values['min_size']
-            if size >= min_size:
-                # Bonus für größer
-                bonus = min(0.2, (size - min_size) / min_size * 0.2)
-                size_score = 1.0 + bonus
-                info = f"{bonus:.0%} Bonus"
-            else:
-                # Penalty für kleiner (mit Toleranz)
-                deficit = (min_size - size) / min_size
-                if deficit <= 0.1:  # Bis 10% kleiner
-                    size_score = 0.9
-                    info = "etwas klein"
+        if size and size > 0:
+            size_score = 1.0
+            size_info = []
+
+            if 'min_size' in self.expected_values:
+                min_size = self.expected_values['min_size']
+                min_tolerance = self.expected_values.get(
+                    'min_size_tolerance', min_size - 5)
+
+                if size < min_tolerance:
+                    size_score = 0.0  # Streng: unter Toleranz = 0
+                    size_info.append(
+                        f"unter Toleranz (<{min_tolerance:.0f}qm)")
+                elif size < min_size:
+                    size_score = 0.7
+                    size_info.append(
+                        f"etwas klein ({size-min_size:.0f}qm zu wenig)")
                 else:
-                    size_score = 0.6
-                    info = "zu klein"
+                    bonus = min(0.2, (size - min_size) / min_size * 0.2)
+                    size_score += bonus
+                    size_info.append(f"{bonus:.0%} Bonus")
+
+            if 'max_size' in self.expected_values:
+                max_size = self.expected_values['max_size']
+                max_tolerance = self.expected_values.get(
+                    'max_size_tolerance', max_size + 5)
+
+                if size > max_tolerance:
+                    size_score = 0.0  # Streng: über Toleranz = 0
+                    size_info.append(f"über Toleranz (>{max_tolerance:.0f}qm)")
+                elif size > max_size:
+                    size_score = 0.7
+                    size_info.append(
+                        f"etwas groß ({size-max_size:.0f}qm zu viel)")
 
             total_score += size_score * self.weights['size']
             total_weight += self.weights['size']
-            print(
-                f"    📐 Größe {size}qm (min {min_size}qm): Score {size_score:.3f} ({info})")
+            info = f" ({', '.join(size_info)})" if size_info else ""
+            print(f"    📐 Größe {size}qm: Score {size_score:.3f}{info}")
 
         # =================================================================
         # 4. APARTMENT-TYP SCORE
@@ -232,12 +342,177 @@ class LocalRanker:
         apt_type = apartment.get('apt_type')
         if apt_type and 'apt_type' in self.expected_values:
             expected = self.expected_values['apt_type']
-            type_score = 1.0 if apt_type == expected else 0.6
+            type_score = 1.0 if apt_type == expected else 0.0
             info = "Match" if apt_type == expected else "kein Match"
             total_score += type_score * self.weights['apt_type']
             total_weight += self.weights['apt_type']
             print(
                 f"    🏠 Typ {apt_type} (erwartet {expected}): Score {type_score:.3f} ({info})")
+
+        # =================================================================
+        # NEU: NEIGHBORHOOD SCORE
+        # =================================================================
+        neighborhood = apartment.get('neighborhood')
+        if neighborhood and 'neighborhood' in self.expected_values:
+            expected = self.expected_values['neighborhood']
+            if neighborhood == expected:
+                neighborhood_score = 1.0
+                info = "Match"
+            else:
+                neighborhood_score = 0.0  # STRENG! Keine Punkte für falschen Stadtteil
+                info = f"falscher Stadtteil: {neighborhood}"
+
+            total_score += neighborhood_score * \
+                self.weights.get('neighborhood', 0.1)
+            total_weight += self.weights.get('neighborhood', 0.1)
+            print(
+                f"    🏘️ Kiez {neighborhood} (erwartet {expected}): Score {neighborhood_score:.3f} ({info})")
+
+        # =================================================================
+        # 5. DISTRICT-SCORE
+        # =================================================================
+        district = apartment.get('district')
+        if district and 'district' in self.expected_values:
+            expected = self.expected_values['district']
+            if district == expected:
+                district_score = 1.0
+                info = "Match"
+            else:
+                district_score = 0.0  # STRENG
+                info = f"falscher Bezirk: {district}"
+
+            total_score += district_score * self.weights['district']
+            total_weight += self.weights['district']
+            print(
+                f"    🗺️ Bezirk {district} (erwartet {expected}): Score {district_score:.3f} ({info})")
+
+        # =================================================================
+        # 6. FLOOR-SCORE (mit Toleranzen)
+        # =================================================================
+        floor = apartment.get('floor')
+        if floor:
+            floor_score = 1.0
+            floor_info = []
+
+            # Check if floor is numeric (convert string to int if possible)
+            floor_numeric = None
+            if str(floor).isdigit():
+                floor_numeric = int(floor)
+
+            # Minimum floor check
+            if 'floor_min' in self.expected_values:
+                min_floor = self.expected_values['floor_min']
+                if floor_numeric and floor_numeric >= min_floor:
+                    floor_info.append(f"≥{min_floor}")
+                elif floor_numeric:
+                    floor_score *= 0.3
+                    floor_info.append(f"zu niedrig (<{min_floor})")
+                else:
+                    floor_score *= 0.5
+                    floor_info.append(f"keine Zahl (spezial)")
+
+            # Maximum floor check
+            if 'floor_max' in self.expected_values:
+                max_floor = self.expected_values['floor_max']
+                if floor_numeric and floor_numeric <= max_floor:
+                    floor_info.append(f"≤{max_floor}")
+                elif floor_numeric:
+                    floor_score *= 0.3
+                    floor_info.append(f"zu hoch (>{max_floor})")
+                else:
+                    floor_score *= 0.5
+                    floor_info.append(f"keine Zahl (spezial)")
+
+            # Exact floor check (with tolerance ±1)
+            if 'floor_exact' in self.expected_values:
+                exact = self.expected_values['floor_exact']
+                exact_min = self.expected_values['floor_exact_min']
+                exact_max = self.expected_values['floor_exact_max']
+
+                if floor_numeric:
+                    if exact_min <= floor_numeric <= exact_max:
+                        if floor_numeric == exact:
+                            floor_info.append(f"exakt {exact}")
+                        else:
+                            floor_score *= 0.9
+                            floor_info.append(f"nahe {exact} (±1)")
+                    else:
+                        floor_score *= 0.3
+                        floor_info.append(f"zu weit von {exact}")
+                else:
+                    floor_score *= 0.3
+                    floor_info.append(f"keine Zahl, erwartet {exact}")
+
+            # Special floor check (EG, top, etc.)
+            if 'floor_special' in self.expected_values:
+                expected_special = self.expected_values['floor_special']
+                if str(floor).lower() == expected_special.lower():
+                    floor_info.append(f"exakt {expected_special}")
+                elif (expected_special in ['top', 'penthouse', 'dachgeschoss'] and
+                      floor in ['top', 'penthouse', 'dachgeschoss', 'DG']):
+                    floor_score *= 0.8
+                    floor_info.append(f"ähnlich (Top-Lage)")
+                elif (expected_special in ['eg', 'erdgeschoss', 'ground'] and
+                      floor in ['eg', 'erdgeschoss', 'ground floor', 'EG']):
+                    floor_score *= 0.8
+                    floor_info.append(f"ähnlich (Erdgeschoss)")
+                else:
+                    floor_score *= 0.3
+                    floor_info.append(f"falsch (erwartet {expected_special})")
+
+            # If no floor filters, use default
+            if not floor_info:
+                floor_info.append("OK")
+
+            total_score += floor_score * self.weights['floor']
+            total_weight += self.weights['floor']
+            info = f" ({', '.join(floor_info)})" if floor_info else ""
+            print(f"    🚪 Etage {floor}: Score {floor_score:.3f}{info}")
+
+        # =================================================================
+        # 8. FIRST-TENANT SCORE
+        # =================================================================
+        first_tenant = apartment.get('first_tenant')
+        if first_tenant and 'first_tenant' in self.expected_values:
+            expected = self.expected_values['first_tenant']
+            tenant_score = 1.0 if str(first_tenant).lower() == str(
+                expected).lower() else 0.0
+            info = "Match" if tenant_score == 1.0 else f"kein Erstbezug"
+
+            total_score += tenant_score * self.weights['first_tenant']
+            total_weight += self.weights['first_tenant']
+            print(
+                f"    🔑 Erstbezug {first_tenant} (erwartet {expected}): Score {tenant_score:.3f} ({info})")
+
+        # =================================================================
+        # 9. GEO-SCORE (vereinfacht)
+        # =================================================================
+        if 'geo_distance' in self.expected_values:
+            geo = apartment.get('geo')
+            if geo and 'lat' in geo and 'lon' in geo:
+                geo_config = self.expected_values['geo_distance']
+                target = geo_config.get('location', {})
+                distance_str = geo_config.get('distance', '3km')
+                max_distance = self._parse_distance(distance_str)
+
+                if 'lat' in target and 'lon' in target:
+                    # Vereinfachte Distanzberechnung
+                    lat_diff = abs(geo['lat'] - target['lat'])
+                    lon_diff = abs(geo['lon'] - target['lon'])
+                    distance = math.sqrt(lat_diff**2 + lon_diff**2) * 111
+
+                    if distance <= max_distance:
+                        geo_score = 1.0 - (distance / max_distance) * 0.3
+                        geo_score = max(0.7, geo_score)
+                        info = f"{distance:.1f}km (innerhalb)"
+                    else:
+                        geo_score = 0.0  # STRENG
+                        info = f"{distance:.1f}km (außerhalb)"
+
+                    total_score += geo_score * self.weights['geo']
+                    total_weight += self.weights['geo']
+                    print(
+                        f"    📍 Distanz {distance:.1f}km: Score {geo_score:.3f} ({info})")
 
         # =================================================================
         # Normalisieren

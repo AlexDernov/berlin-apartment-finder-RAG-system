@@ -131,12 +131,12 @@ class QueryBuilder:
 
             # Asymmetric tolerance:
             # - Upwards: +50€ (strict)
-            # - Downwards: -200€ (lenient)
+            # - Downwards: -50% (relative)
             up_tolerance = 50.0
-            down_tolerance = 200.0
+            down_tolerance_percent = 0.5
 
             max_price = target_price + up_tolerance
-            min_price = max(0, target_price - down_tolerance)
+            min_price = max(0, target_price * down_tolerance_percent)
 
             structured_filters.append({
                 "range": {
@@ -149,7 +149,7 @@ class QueryBuilder:
 
             print(
                 f"✓ Price filter: {target_price}€ "
-                f"(tolerance: -{down_tolerance:.0f}€ / +{up_tolerance:.0f}€) → "
+                f"(tolerance: -{down_tolerance_percent:.0f}% / +{up_tolerance:.0f}€) → "
                 f"[{min_price:.0f}€, {max_price:.0f}€]"
             )
 
@@ -185,11 +185,51 @@ class QueryBuilder:
         # =================================================================
         # 4. FLOOR FILTER
         # =================================================================
+        floor_filters = []
+
+        # Minimum floor
+        if "floor_min" in filters:
+            floor_filters.append({
+                "range": {
+                    "floor": {
+                        "gte": filters["floor_min"]
+                    }
+                }
+            })
+            print(f"✓ Floor min filter: ≥ {filters['floor_min']}")
+
+        # Maximum floor
+        if "floor_max" in filters:
+            floor_filters.append({
+                "range": {
+                    "floor": {
+                        "lte": filters["floor_max"]
+                    }
+                }
+            })
+            print(f"✓ Floor max filter: ≤ {filters['floor_max']}")
+
+        # Exact floor (with small tolerance ±1)
+        if "floor_exact" in filters:
+            floor_filters.append({
+                "range": {
+                    "floor": {
+                        "gte": filters["floor_exact"] - 1,
+                        "lte": filters["floor_exact"] + 1
+                    }
+                }
+            })
+            print(f"✓ Floor exact filter: {filters['floor_exact']} ±1")
+
+        # Special floors (EG, top, etc.) - exact match
         if "floor" in filters:
-            # Floor may be provided as string or numeric value
-            floor_value = filters["floor"]
-            structured_filters.append({"term": {"floor": floor_value}})
-            print(f"✓ Floor filter: {floor_value}")
+            floor_filters.append({
+                "term": {"floor": filters["floor"]}
+            })
+            print(f"✓ Floor special filter: {filters['floor']}")
+
+        # Add all floor filters to structured_filters
+        structured_filters.extend(floor_filters)
 
         # =================================================================
         # 5. APARTMENT TYPE FILTER
