@@ -59,8 +59,6 @@ test_queries = [
         },
         "description": "Culture-focused search with location intent"
     },
-
-    << << << < HEAD
     # {
     #    "query": "2-room apartment without nightlife",
     #    "expected_filters": {
@@ -85,32 +83,6 @@ test_queries = [
         },
         "description": "Multiple positive amenities"
     },
-    == == == =
-    {
-        "query": "2-room apartment without nightlife",
-        "expected_filters": {
-            "rooms": 2.0,
-            "district_features_negative": [
-                "active nightlife",
-                "many late venues"
-            ]
-        },
-        "description": "Negative intent (avoid nightlife)"
-    },
-    # {
-    #    "query": "3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500",
-    #    "expected_filters": {
-    #        "rooms": 3.0,
-    #        "price__lte": 2500.0,
-    #        "district_features_positive": [
-    #            "gyms accessible",
-    #            "many cafes",
-    #            "high bike infrastructure"
-    #        ]
-    #    },
-    #    "description": "Multiple positive amenities"
-    # },
-    >>>>>> > rag-score-bug-fix
     # {
     #    "query": "2-room first tenant apartment under 1800",
     #   "expected_filters": {
@@ -160,18 +132,9 @@ test_queries = [
         },
         "description": "Family-friendly search with safety considerations"
     },
-    << << << < HEAD
-    {
-        "query": "flatshare under 800",
-        "expected_filters": {
-            "apt_type": "WG",
-            "price__lte": 800.0
-        },
-        "description": "Flatshare (WG) search with price constraint"
-    },
+
     # {
     #     "query": "Studio with good public transport under 1200",
-    == == == =
     # {
     #    "query": "flatshare under 800",
     #    "expected_filters": {
@@ -182,21 +145,15 @@ test_queries = [
     # },
     # {
     #    "query": "Studio with good public transport under 1200",
-    >>>>>> > rag-score-bug-fix
     #    "expected_filters": {
     #        "apt_type": "Studio",
     #        "price__lte": 1200.0,
     #         "district_features_positive": [
     #             "public transport hub",
-    << << << < HEAD
     #             "sbahn hub"
     #         ]
     #    },
-    == == == =
-    #            "sbahn hub"
-    #        ]
-    #     },
-    >>>>>> > rag-score-bug-fix
+
     #     "description": "Public transport requirement"
     # },
 ]
