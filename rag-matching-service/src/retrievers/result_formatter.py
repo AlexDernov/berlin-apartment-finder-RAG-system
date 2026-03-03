@@ -42,7 +42,7 @@ class LocalRanker:
         # Tolerance configuration for soft matching - MUSS mit query_builder übereinstimmen!
         self.room_tolerance = 0.5
         # Asymmetrische Preis-Toleranz:
-        self.price_down_tolerance = 200.0  # 200€ weniger (großzügig)
+        self.price_down_tolerance = 200  # 200€ weniger (großzügig)
         self.price_up_tolerance = 50.0     # Nur 50€ mehr (streng)
         self.size_tolerance = 5.0
 

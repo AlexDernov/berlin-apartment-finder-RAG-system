@@ -465,6 +465,31 @@ class QueryBuilder:
         # -----------------------------------------------------------------------
         filters_for_knn = structured_filters.copy() if structured_filters else []
 
+        # =====================================================================
+        # NEU: PRIORISIERE LOCATION-FILTER
+        # =====================================================================
+        # Trenne Location-Filter von anderen Filtern
+        location_filters = []
+        other_filters = []
+
+        for f in filters_for_knn:
+            filter_str = str(f)
+            # Erkenne Location-Filter (neighborhood, district, location_query)
+            if ('neighborhood' in filter_str or
+                'district' in filter_str or
+                    'location_query' in filter_str):
+                location_filters.append(f)
+                print(f"📍 Location filter detected: {filter_str[:100]}...")
+            else:
+                other_filters.append(f)
+
+        # Stelle sicher, dass Location-Filter zuerst kommen
+        filters_for_knn = location_filters + other_filters
+
+        if location_filters:
+            print(f"✅ Prioritized {len(location_filters)} location filters")
+        # =====================================================================
+
         # Two-stage approach for strict MUST NOT handling
         if must_not_clauses:
             print("\n🔧 USING TWO-STAGE APPROACH FOR MUST NOT")
@@ -509,6 +534,15 @@ class QueryBuilder:
             knn_query["filter"] = {"bool": {"must": filters_for_knn}}
             print(f"✅ KNN MUST filters applied: {len(filters_for_knn)}")
 
+            # Debug: Zeige die ersten paar Filter
+            print(f"   Filter order:")
+            for i, f in enumerate(filters_for_knn[:3]):
+                if 'neighborhood' in str(f):
+                    print(f"     {i+1}. [LOCATION] {str(f)[:80]}...")
+                elif 'terms' in str(f) and 'apartment_id' in str(f):
+                    print(f"     {i+1}. [ID FILTER] ...")
+                else:
+                    print(f"     {i+1}. {str(f)[:80]}...")
         # -----------------------------------------------------------------------
         # HYBRID OR PURE SEMANTIC SEARCH
         # -----------------------------------------------------------------------

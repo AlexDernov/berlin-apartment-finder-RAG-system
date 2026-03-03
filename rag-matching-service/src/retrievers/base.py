@@ -445,6 +445,17 @@ class ApartmentRetriever:
                     f"first tenant: {actual} instead of {expected}")
 
         # =================================================================
+        # NEIGHBORHOOD FILTER CHECK (STRENG!)
+        # =================================================================
+        if 'neighborhood' in filters:
+            expected = filters['neighborhood']
+            actual = apartment.get('neighborhood')
+            if actual and actual != expected:
+                violations.append(
+                    f"neighborhood: {actual} instead of {expected}")
+                print(f"⚠️ STRICT FILTER: Expected {expected}, got {actual}")
+
+        # =================================================================
         # 7. DISTRICT FILTERS CHECK
         # =================================================================
         if 'district' in filters:
@@ -452,13 +463,6 @@ class ApartmentRetriever:
             actual = apartment.get('district')
             if actual is not None and actual != expected:
                 violations.append(f"district: {actual} instead of {expected}")
-
-        if 'neighborhood' in filters:
-            expected = filters['neighborhood']
-            actual = apartment.get('neighborhood')
-            if actual is not None and actual != expected:
-                violations.append(
-                    f"neighborhood: {actual} instead of {expected}")
 
         if 'district_id' in filters:
             expected = filters['district_id']

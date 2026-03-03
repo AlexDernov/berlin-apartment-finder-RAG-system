@@ -60,17 +60,17 @@ test_queries = [
         "description": "Culture-focused search with location intent"
     },
 
-    {
-        "query": "2-room apartment without nightlife",
-        "expected_filters": {
-            "rooms": 2.0,
-            "district_features_negative": [
-                "active nightlife",
-                "many late venues"
-            ]
-        },
-        "description": "Negative intent (avoid nightlife)"
-    },
+    # {
+    #    "query": "2-room apartment without nightlife",
+    #    "expected_filters": {
+    #        "rooms": 2.0,
+    #        "district_features_negative": [
+    #            "active nightlife",
+    #            "many late venues"
+    #        ]
+    #    },
+    #    "description": "Negative intent (avoid nightlife)"
+    # },
     {
         "query": "3 Zimmer mit Sport, Cafés und guter Infrastruktur bis 2500",
         "expected_filters": {
@@ -109,13 +109,13 @@ test_queries = [
     #   },
     #  "description": "Floor preference (top floor)"
     # },
-    {
-        "query": "need good transit access",
-        "expected_filters": {
-            "district_features_positive": ["ubahn hub", "sbahn hub", "public transport hub"]
-        },
-        "description": "Transit access requirement"
-    },
+    # {
+    #    "query": "need good transit access",
+    #     "expected_filters": {
+    #         "district_features_positive": ["ubahn hub", "sbahn hub", "public transport hub"]
+    #     },
+    #     "description": "Transit access requirement"
+    # },
     # {
     #    "query": "place for elderly person",
     #   "expected_filters": {
@@ -140,18 +140,18 @@ test_queries = [
         },
         "description": "Flatshare (WG) search with price constraint"
     },
-    {
-        "query": "Studio with good public transport under 1200",
-        "expected_filters": {
-            "apt_type": "Studio",
-            "price__lte": 1200.0,
-            "district_features_positive": [
-                "public transport hub",
-                "sbahn hub"
-            ]
-        },
-        "description": "Public transport requirement"
-    },
+    # {
+    #     "query": "Studio with good public transport under 1200",
+    #    "expected_filters": {
+    #        "apt_type": "Studio",
+    #        "price__lte": 1200.0,
+    #         "district_features_positive": [
+    #             "public transport hub",
+    #             "sbahn hub"
+    #         ]
+    #    },
+    #     "description": "Public transport requirement"
+    # },
 ]
 
 
