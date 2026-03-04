@@ -12,6 +12,8 @@ from typing import List, Dict, Any, Optional
 import requests
 import json
 import time
+import re
+from functools import lru_cache
 
 
 class ResponseGenerator:
@@ -53,6 +55,11 @@ class ResponseGenerator:
         except:
             print("⚠️ Cannot connect to Ollama. Run: ollama serve")
 
+    @lru_cache(maxsize=32)
+    def _generate_cache_key(self, query: str, result_ids: str) -> str:
+        """Generate cache key from query and result IDs."""
+        return f"{query}:{result_ids}"
+
     def generate_response(
         self,
         query: str,
@@ -78,13 +85,21 @@ class ResponseGenerator:
         # Take top results (already ranked by score from retriever)
         top_results = results[:max_results]
 
-        if include_llm and self._is_ollama_available():
-            # Use LLM for enhanced descriptions
-            prompt = self._build_llm_prompt(query, top_results)
-            response = self._call_ollama(prompt)
-            return response
+        if include_llm:
+            try:
+                # Prüfe ob Ollama verfügbar ist
+                if not self._is_ollama_available():
+                    print("⚠️ Ollama nicht verfügbar, verwende Fallback-Formatter")
+                    return self.format_detailed(top_results, query)
+
+                # LLM versuchen
+                prompt = self._build_llm_prompt(query, top_results)
+                response = self._call_ollama(prompt)
+                return response
+            except Exception as e:
+                print(f"⚠️ LLM Fehler: {e}, verwende Fallback-Formatter")
+                return self.format_detailed(top_results, query)
         else:
-            # Use simple formatter (fallback)
             return self.format_detailed(top_results, query)
 
     def _is_ollama_available(self) -> bool:
@@ -152,19 +167,97 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
             "prompt": prompt,
             "stream": False,
             "options": {
-                "temperature": 0.7,
-                "num_predict": 1500  # Increased for more detailed responses
+                "temperature": 0.5,           # Sehr niedrig für konsistente, präzise Ausgaben
+                "num_predict": 800,            # Weniger Tokens = kürzere Antworten
+                # "top_k": 10,
+                # "top_p": 0.3,                   # Niedriger für fokussiertere Ausgaben
+                # "repeat_penalty": 1.3,          # Höhere Bestrafung für Wiederholungen
+                # "num_ctx": 2048,
+
             }
         }
 
         try:
-            response = requests.post(self.api_url, json=payload, timeout=30)
+            start_time = time.time()
+            response = requests.post(self.api_url, json=payload, timeout=120)
+            elapsed = time.time() - start_time
+
             if response.status_code == 200:
-                return response.json().get('response', '')
+                print(f"✅ LLM generiert in {elapsed:.2f} Sekunden")
+                raw_response = response.json().get('response', '')
+
+                # Post-Processing für bessere Ergebnisse
+                # cleaned_response = self._clean_llm_output(raw_response)
+                return raw_response
             else:
-                return f"Fehler bei der LLM-Anfrage: {response.status_code}\n\n{self.format_detailed(results, query)}"
+                error_msg = f"Fehler bei der LLM-Anfrage: {response.status_code}"
+                print(error_msg)
+                return error_msg
+        except requests.exceptions.Timeout:
+            print("⏱️ Ollama Timeout - dauert zu lange")
+            return "⏱️ Die LLM-Anfrage dauert zu lange. Bitte versuchen Sie es später erneut."
+        except requests.exceptions.ConnectionError:
+            print("🔌 Ollama Verbindungsfehler")
+            return "🔌 Ollama ist nicht erreichbar. Stellen Sie sicher, dass 'ollama serve' läuft."
         except Exception as e:
-            return f"Fehler bei der Verbindung zu Ollama: {e}\n\n{self.format_detailed(results, query)}"
+            print(f"❌ Ollama Fehler: {e}")
+            return f"❌ Fehler bei der LLM-Generierung: {e}"
+    '''
+    def _clean_llm_output(self, text: str) -> str:
+        """
+        Minimales Post-Processing der LLM-Ausgabe.
+        Entfernt nur offensichtliche Probleme, ohne die LLM-Kreativität einzuschränken.
+        """
+        if not text:
+            return text
+
+        # Entferne alle Zeilen, die mit typischen Einleitungen beginnen
+
+        lines = text.split('\n')
+        cleaned_lines = []
+
+        for line in lines:
+            line = line.strip()
+            # Entferne leere Zeilen und Einleitungen
+            if not line:
+                continue
+            if re.match(r'^(Einleitung|Abschluss|Hier|Für Ihre|Zusammenfassung)[:\s]', line, re.IGNORECASE):
+                continue
+            # Entferne Zeilen mit "Wohnung:" (wir wollen "Wohnung 1:" Format)
+            if line.startswith('Wohnung:') and not re.match(r'Wohnung \d+:', line):
+                continue
+            cleaned_lines.append(line)
+
+        # Stelle sicher, dass Wohnungen korrekt nummeriert sind
+        text = '\n'.join(cleaned_lines)
+        text = re.sub(r'Wohnung (\d+):', r'\nWohnung \1:', text)
+
+        # Entferne mehrfache Leerzeichen
+        text = ' '.join(text.split())
+
+        # Korrigiere häufige Fehler
+        replacements = {
+            "Wohngemeinschaft": "Wohnung",
+            "Wohngemeinschaften": "Wohnungen",
+            "dreistimmige": "3-Zimmer",
+            "zweistimmige": "2-Zimmer",
+            "vierstimmige": "4-Zimmer",
+            "fünfstimmige": "5-Zimmer",
+            "Sbahn": "S-Bahn",
+            "Ubahn": "U-Bahn",
+            "hohes Maß an Konvenienz": "gute Ausstattung",
+            "in der Nähe von": "nah an",
+            "für Ihre Bedürfnisse": "",
+            "von Vorteil sein könnte": "",
+            "ermöglicht": "bietet",
+            "unterstützt": "bietet",
+        }
+
+        for wrong, correct in replacements.items():
+            text = text.replace(wrong, correct)
+
+        return text
+    '''
 
     def format_detailed(self, results: List[Dict[str, Any]], query: str = "") -> str:
         """
@@ -214,9 +307,10 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
         output += f"    💰 Price: {price} EUR | 🛏️  Rooms: {rooms} | 📐 Size: {size} sqm\n"
 
         # Location
+        address = apt.get('address', 'N/A')
         district = apt.get('district', 'N/A')
         neighborhood = apt.get('neighborhood', 'N/A')
-        output += f"    📍 District: {district} | Neighborhood: {neighborhood}\n"
+        output += f"    📍Adress: {address} | District: {district} | Neighborhood: {neighborhood}\n"
 
         # Additional details (floor, type, first tenant)
         floor = apt.get('floor', 'N/A')
@@ -239,7 +333,7 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
         # Text preview
         text = apt.get('text', '')
         if text:
-            output += f"    📝 Text: {text[:150]}...\n"
+            output += f"    📝 Text: {text[:450]}...\n"
 
         output += "\n"
         return output
@@ -280,6 +374,7 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
             features_str = ', '.join(features[:3]) if features else '-'
 
             output += f"{i}. **{apt.get('apt_type', 'Wohnung')}** "
+            output += f" {apt.get('address', apt.get('address'))} \n"
             output += f"in {apt.get('neighborhood', apt.get('district', 'Berlin'))}\n"
             output += f"   💰 {apt.get('price', 'N/A')} EUR | 🛏️ {apt.get('rooms', 'N/A')} Zi. | 📐 {apt.get('size', 'N/A')} qm\n"
             output += f"   📍 {apt.get('district', 'N/A')} | {apt.get('neighborhood', 'N/A')}\n"
@@ -289,7 +384,7 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
         return output
 
 
-# Example usage (for testing)
+    # Example usage (for testing)
 if __name__ == "__main__":
     # This is just for demonstration - in production, results would come from ApartmentRetriever
     sample_results = [

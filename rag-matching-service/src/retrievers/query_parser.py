@@ -77,27 +77,29 @@ class QueryParser:
         # Room patterns (various languages and formats)
         self.room_patterns = [
             r"(\d+)\s*[-\s]*room",
-            r"(\d+)\s*[-\s]*bedroom",
+            r"(\d+)\s*[-\s]*rooms",
+            r'(\d+(?:[.,]\d+)?)\s*[-]?\s*(room|rooms|bedroom|bedrooms)',
             r"(\d+)\s*[-\s]*zimmer",
             r"(\d+)\s*[-\s]*rm",
             r"(\d+)\s*[-\s]*zi\.?",
+            r'(\d+(?:[.,]\d+)?)\s*[-]?\s*(zimmerwohnung|zimmerwhg|zimmer-wohnung)',
         ]
 
         # Price patterns (various formats and languages)
         self.price_patterns = [
-            r"under\s*\$?€?\s*(\d+)",
-            r"up\s+to\s+\$?€?\s*(\d+)",
-            r"max\s+\$?€?\s*(\d+)",
-            r"bis\s+(\d+)",
-            r"unter\s+(\d+)",
-            r"<\s*(\d+)",
-            r"under\s*(\d+)",
-            r"max\.?\s*(\d+)",
-            r"budget\s*(\d+)",
-            r"(\d+)\s*euro",
-            r"(\d+)\s*€",
-            r"price under (\d+)",
-            r"preis bis (\d+)",
+            r"under\s*\$?€?\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"up\s+to\s+\$?€?\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"max\s+\$?€?\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"bis\s+(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"unter\s+(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"<\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"under\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"max\.?\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"budget\s*(\d+(?:[.,]\d+)?)(?:\s*(?:€|euro|eur))?",
+            r"(\d+(?:[.,]\d+)?)\s*euro",
+            r"(\d+(?:[.,]\d+)?)\s*€",
+            r"price under (\d+(?:[.,]\d+)?)",
+            r"preis bis (\d+(?:[.,]\d+)?)",
             r"maximum (\d+)",
             r"höchstens (\d+)",
             r"not more than (\d+)",
@@ -125,21 +127,14 @@ class QueryParser:
 
         # Floor patterns (NEU!)
         self.floor_patterns = [
-            # German patterns
             r"(erdgeschoss|eg)\b",
             r"(dachgeschoss|dg)\b",
             r"(keller|untergeschoss|ug)\b",
-            r"(hochparterre|hochparterre)\b",
+            r"(hochparterre)\b",
             r"(souterrain)\b",
-            # English patterns
             r"(ground\s*floor|groundfloor)\b",
             r"(top\s*floor|topfloor|penthouse)\b",
             r"(basement|cellar)\b",
-            r"(lower\s*ground\s*floor|lGF)\b",
-            r"(upper\s*ground\s*floor|uGF)\b",
-            # Numbered floors
-            r"(\d+)[.]?\s*(floor|etage|stock|og)",
-            r"(floor|etage|stock|og)\s*(\d+)",
         ]
 
         # First tenant patterns (multiple languages)
@@ -214,19 +209,20 @@ class QueryParser:
         # STEP 2: GEO LOCATION DETECTION (Points of Interest)
         # ---------------------------------------------------------------------
         self._detect_geo_location(query_lower, filters)
+
         # ---------------------------------------------------------------------
-        # STEP 3: NUMERIC FILTER EXTRACTION
+        # STEP 3: FLOOR DETECTION
+        # ---------------------------------------------------------------------
+        self._extract_floor(query_lower, filters)
+
+        # ---------------------------------------------------------------------
+        # STEP 4: NUMERIC FILTER EXTRACTION
         # ---------------------------------------------------------------------
 
         self._extract_rooms(query_lower, filters)
         self._extract_price(query_lower, filters)
         self._extract_min_price(query_lower, filters)
         self._extract_size(query_lower, filters)
-
-        # ---------------------------------------------------------------------
-        # STEP 4: FLOOR DETECTION
-        # ---------------------------------------------------------------------
-        self._extract_floor(query_lower, filters)
 
         # ---------------------------------------------------------------------
         # STEP 5: APARTMENT TYPE DETECTION
@@ -572,38 +568,6 @@ class QueryParser:
                     return
                 except (ValueError, IndexError):
                     pass
-
-    def _extract_floor(self, query_lower: str, filters: Dict[str, Any]) -> None:
-        """Extract floor preferences from the query (NEU!)."""
-        for pattern in self.floor_patterns:
-            match = re.search(pattern, query_lower)
-            if match:
-                floor_value = None
-
-                # Check for text-based floor matches
-                if match.group(1):
-                    floor_text = match.group(1).lower()
-                    if any(x in floor_text for x in ["erdgeschoss", "eg", "ground"]):
-                        floor_value = "EG"
-                    elif any(x in floor_text for x in ["dachgeschoss", "dg", "top", "penthouse"]):
-                        floor_value = "top"
-                    elif any(x in floor_text for x in ["keller", "basement", "cellar"]):
-                        floor_value = "Keller"
-                    elif "hochparterre" in floor_text:
-                        floor_value = "hochparterre"
-                    elif "souterrain" in floor_text:
-                        floor_value = "souterrain"
-
-                # Check for numbered floors
-                elif match.group(2):
-                    floor_value = match.group(2)
-                elif match.group(3):
-                    floor_value = match.group(3)
-
-                if floor_value:
-                    filters["floor"] = floor_value
-                    print(f"✓ Floor detected: {floor_value}")
-                    break
 
     def _detect_first_tenant(self, query_lower: str, filters: Dict[str, Any]) -> None:
         """

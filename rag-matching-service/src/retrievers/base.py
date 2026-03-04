@@ -458,8 +458,6 @@ class ApartmentRetriever:
                 else:
                     violations.append(f"floor: {floor} instead of {expected}")
 
-        return violations
-
         # =================================================================
         # 5. APARTMENT TYPE FILTER CHECK
         # =================================================================

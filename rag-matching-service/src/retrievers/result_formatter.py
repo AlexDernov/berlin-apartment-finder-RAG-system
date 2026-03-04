@@ -526,6 +526,35 @@ class LocalRanker:
         print(f"    📊 LOKALER SCORE: {final_score:.3f}")
         return final_score
 
+    def _parse_distance(self, distance_str: str) -> float:
+        """
+        Parst Entfernungsangaben wie '3km' oder '1.5km' in Kilometer als Float.
+
+        Args:
+            distance_str: Entfernungsangabe (z.B. '3km', '1.5km', '500m')
+
+        Returns:
+            float: Entfernung in Kilometern
+        """
+        if not distance_str:
+            return 3.0  # Default
+
+        distance_str = distance_str.lower().strip()
+
+        try:
+            if distance_str.endswith('km'):
+                return float(distance_str[:-2])
+            elif distance_str.endswith('m'):
+                # Meter in Kilometer umrechnen
+                return float(distance_str[:-1]) / 1000
+            else:
+                # Wenn keine Einheit, nehmen wir Kilometer an
+                return float(distance_str)
+        except (ValueError, TypeError):
+            print(
+                f"⚠️ Could not parse distance: '{distance_str}', using default 3km")
+            return 3.0
+
 
 class ResultFormatter:
     """
@@ -572,6 +601,7 @@ class ResultFormatter:
             apartment_data = {
                 "apartment_id": apartment_id,
                 "chunk_id": src.get("chunk_id"),
+                "address": src.get("address"),
                 "text": src.get("text"),
                 "es_score": hit.get("_score", 0.0),
                 "price": src.get("price"),
