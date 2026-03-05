@@ -1,6 +1,8 @@
 from src.embedding_service import EmbeddingService
 from elasticsearch.helpers import bulk, BulkIndexError
 from elasticsearch import Elasticsearch
+from opensearchpy import OpenSearch                    # ← geändert
+from opensearchpy.helpers import bulk, BulkIndexError
 import json
 import os
 import math
@@ -123,7 +125,7 @@ def normalize_district_features(features_input: Any) -> List[str]:
 
 def generate_and_store_embeddings(
     chunks_path: str,
-    es: Elasticsearch,
+    es: OpenSearch,
     batch_size: int = 32,
     save_processed_chunks: bool = True
 ) -> Dict[str, List[float]]:
@@ -287,9 +289,22 @@ def generate_and_store_embeddings(
 # =============================================================================
 
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv()
 
-    es = Elasticsearch("http://localhost:9200")
+    access_key = os.getenv("ACCESS_KEY")
+    access_secret = os.getenv("ACCESS_SECRET")
+    cluster_url = os.getenv("CLUSTER_URL")
 
+    es = OpenSearch(
+        hosts=[{"host": cluster_url, "port": 443}],  # ← explizit Port 443
+        http_auth=(access_key, access_secret),
+        use_ssl=True,
+        verify_certs=False,
+        ssl_assert_hostname=False,
+        ssl_show_warn=False,
+        timeout=30,
+    )
     original_chunks_path = DATA_DIR / "apartment_chunks_v2.json"
 
     if not original_chunks_path.exists():

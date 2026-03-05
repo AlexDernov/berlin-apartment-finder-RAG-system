@@ -60,18 +60,18 @@ def init_retriever(feature_to_embedding):
 
 @st.cache_resource
 def init_response_generator():
-    """Initialize the response generator with phi3:mini only."""
+    """Initialize the response generator with llama3.2:3b only."""
     try:
-        # Teste ob phi3:mini verfügbar ist
+        # Teste ob llama3.2:3b verfügbar ist
         import requests
         r = requests.get("http://localhost:11434/api/tags", timeout=2)
         if r.status_code == 200:
             models = r.json().get('models', [])
-            phi_available = any('phi3:mini' in m['name'] for m in models)
+            phi_available = any('llama3.2:3b' in m['name'] for m in models)
             if phi_available:
-                print("✅ phi3:mini gefunden")
+                print("✅ llama3.2:3b gefunden")
             else:
-                print("⚠️ phi3:mini nicht gefunden")
+                print("⚠️ llama3.2:3b nicht gefunden")
         else:
             print("⚠️ Ollama nicht erreichbar")
     except:
@@ -79,7 +79,7 @@ def init_response_generator():
 
     # ResponseGenerator immer initialisieren (er hat Fallback)
     return ResponseGenerator(
-        model="phi3:mini",
+        model="llama3.2:3b",
         ollama_host="http://localhost:11434"
     )
 
@@ -107,15 +107,15 @@ with st.expander("🔧 Debug: Ollama-Verbindung testen"):
                 st.write(f"📦 Installierte Modelle:")
                 for m in models:
                     st.write(f"   - {m['name']}")
-                # Prüfe ob phi3:mini vorhanden ist
-                if any('phi3:mini' in m['name'] for m in models):
-                    st.success("✅ phi3:mini ist installiert!")
+                # Prüfe ob llama3.2:3b vorhanden ist
+                if any('llama3.2:3b' in m['name'] for m in models):
+                    st.success("✅ llama3.2:3b ist installiert!")
                 else:
                     st.warning(
-                        "⚠️ phi3:mini ist nicht installiert. Führe aus: ollama pull phi3:mini")
+                        "⚠️ llama3.2:3b ist nicht installiert. Führe aus: ollama pull llama3.2:3b")
             else:
                 st.warning(
-                    "⚠️ Keine Modelle installiert. Führe aus: ollama pull phi3:mini")
+                    "⚠️ Keine Modelle installiert. Führe aus: ollama pull llama3.2:3b")
         else:
             st.warning(
                 f"⚠️ Ollama-Server antwortet, aber mit Statuscode {r.status_code}")
@@ -127,7 +127,7 @@ So startest du Ollama:
 1. Terminal öffnen
 2. Ausführen: ollama serve
 3. Neues Terminal öffnen
-4. Ausführen: ollama pull phi3:mini
+4. Ausführen: ollama pull llama3.2:3b
 5. Streamlit-App neu starten
         """)
     except Exception as e:
@@ -216,7 +216,7 @@ with st.sidebar:
 
 # Info nur anzeigen wenn LLM aktiviert aber nicht verfügbar
 if use_llm:
-    st.caption("💡 LLM generiert persönliche Beschreibungen mit phi3:mini")
+    st.caption("💡 LLM generiert persönliche Beschreibungen mit llama3.2:3b")
 
 # ---------------------------------------------------------------------
 # Main search interface
@@ -349,8 +349,17 @@ if search_button and query:
         results = retriever.retrieve(
             query=query, k=num_results, filters=filters)
 
+        # =================================================================
+        # NEU: Feature-Targets aus dem Retriever holen
+        # =================================================================
+        target_features = None
+        if hasattr(retriever, 'last_feature_weights') and retriever.last_feature_weights:
+            target_features = list(retriever.last_feature_weights.keys())
+            print(f"🎯 Target features for ranking: {target_features}")
+
         # Store in session state
         st.session_state['results'] = results
+        st.session_state['target_features'] = target_features
 
         # LLM-Antwort zurücksetzen (wichtig bei neuer Suche)
         if 'llm_response' in st.session_state:
@@ -365,7 +374,8 @@ if search_button and query:
                         results=results,
                         # Max 5 für LLM (spart Zeit)
                         max_results=min(num_results, 5),
-                        include_llm=True
+                        include_llm=True,
+                        target_features=target_features
                     )
                     st.session_state['llm_response'] = llm_response
                 except Exception as e:
@@ -393,6 +403,7 @@ if search_button and query:
 # ---------------------------------------------------------------------
 if 'results' in st.session_state and st.session_state['results']:
     results = st.session_state['results']
+    target_features = st.session_state.get('target_features')
 
     st.success(f"✅ {len(results)} Wohnungen gefunden!")
 
@@ -406,7 +417,8 @@ if 'results' in st.session_state and st.session_state['results']:
                         query=query,
                         results=results,
                         max_results=min(num_results, 5),
-                        include_llm=True
+                        include_llm=True,
+                        target_features=target_features
                     )
                     st.session_state['llm_response'] = llm_response
                 except Exception as e:
@@ -419,7 +431,7 @@ if 'results' in st.session_state and st.session_state['results']:
                 st.markdown("---")
                 st.subheader("🤖 Persönliche Zusammenfassung")
                 st.markdown(st.session_state['llm_response'])
-                st.caption("💡 Generiert mit lokalem LLM (phi3:mini)")
+                st.caption("💡 Generiert mit lokalem LLM (llama3.2:3b)")
                 st.markdown("---")
 
     # Karte OBERHALB der Ergebnisse (volle Breite)

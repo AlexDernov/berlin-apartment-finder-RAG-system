@@ -29,17 +29,18 @@ class LocalRanker:
     def __init__(self):
         # Gewichtung der einzelnen Filter
         self.weights = {
-            'price': 0.35,      # Preis (höher gewichtet)
-            'rooms': 0.20,       # Zimmer
-            'size': 0.15,        # Größe
-            'first_tenant': 0.05,  # Erstbezug
+            'price': 0.20,      # Preis (höher gewichtet)
+            'rooms': 0.13,       # Zimmer
+            'size': 0.10,        # Größe
+            'feature_match': 0.30,  # NEU: Feature-Match (30% Gewichtung!)
+            'first_tenant': 0.04,  # Erstbezug
             'floor': 0.05,        # Etage
-            'apt_type': 0.08,     # Wohnungstyp
-            'district': 0.07,     # Bezirk
-            'neighborhood': 0.05,  # Kiez
+            'apt_type': 0.05,     # Wohnungstyp
+            'district': 0.04,     # Bezirk
+            'neighborhood': 0.04,  # Kiez
             'geo': 0.05,                # Geografische Lage
         }
-
+        self.target_features = []
         # Tolerance configuration for soft matching - MUSS mit query_builder übereinstimmen!
         self.room_tolerance = 0.5
         # Asymmetrische Preis-Toleranz:
@@ -49,6 +50,10 @@ class LocalRanker:
         self.size_tolerance = 5.0
 
         self.expected_values = {}
+
+    def set_target_features(self, target_features: List[str]):
+        """Setzt die gewünschten Features für den Feature-Match."""
+        self.target_features = target_features
 
     def set_expected_values(self, filters: Dict[str, Any]):
         """Setzt die erwarteten Werte aus den Query-Filtern."""
@@ -233,9 +238,25 @@ class LocalRanker:
         total_weight = 0.0
 
         print(f"\n    🔍 Lokale Score-Berechnung:")
+        # =================================================================
+        # NEU: FEATURE-MATCH SCORE (nach Preis, vor Zimmer)
+        # =================================================================
+        if self.target_features:
+            apartment_features = apartment.get('district_features', [])
+            feature_score, match_count, opposite_count = self._calculate_feature_match_score(
+                apartment_features, self.target_features
+            )
+            total_score += feature_score * self.weights['feature_match']
+            total_weight += self.weights['feature_match']
+
+            if match_count > 0 or opposite_count > 0:
+                info = f"{match_count}/{len(self.target_features)} Treffer"
+                if opposite_count > 0:
+                    info += f", {opposite_count} Gegenteile"
+                print(f"    ✨ Feature Match: {feature_score:.3f} ({info})")
 
         # =================================================================
-        # 1. PREIS-SCORE (mit asymmetrischer Toleranz)
+        # 1. PREIS-SCORE (mit relativer Toleranz)
         # =================================================================
         price = apartment.get('price')
         if price and price > 0 and 'target_price' in self.expected_values:
@@ -262,6 +283,7 @@ class LocalRanker:
             total_score += price_score * self.weights['price']
             total_weight += self.weights['price']
             print(f"    💰 Preis {price}€: Score {price_score:.3f} ({info})")
+            pass
 
         # =================================================================
         # 2. ZIMMER-SCORE (mit Toleranz)
@@ -526,6 +548,36 @@ class LocalRanker:
         print(f"    📊 LOKALER SCORE: {final_score:.3f}")
         return final_score
 
+    def _calculate_feature_match_score(self, apartment_features: List[str],
+                                       target_features: List[str]) -> float:
+        """
+        Berechnet wie gut die Apartment-Features zu den gewünschten passen.
+        """
+        if not target_features or not apartment_features:
+            return 0.5
+
+        matches = 0
+        opposites = 0
+
+        for target in target_features:
+            if target in apartment_features:
+                matches += 1
+            # Prüfe auf gegenteilige Features (z.B. "low public transport hub" vs "high public transport hub")
+            elif target.startswith('high ') and f"low {target[5:]}" in apartment_features:
+                opposites += 1  # Strafe für gegenteiliges Feature
+            elif target.startswith('low ') and f"high {target[4:]}" in apartment_features:
+                opposites += 1
+
+        if matches == 0 and opposites == 0:
+            return 0.3, 0, 0
+
+        # Basis-Score: 0.5 + (matches / len(target_features)) * 0.5
+        base_score = 0.5 + (matches / len(target_features)) * 0.5
+        # Strafe abziehen (maximal 0.5)
+        final_score = max(0.1, base_score - (opposites * 0.25))
+
+        return min(1.0, final_score), matches, opposites
+
     def _parse_distance(self, distance_str: str) -> float:
         """
         Parst Entfernungsangaben wie '3km' oder '1.5km' in Kilometer als Float.
@@ -570,7 +622,8 @@ class ResultFormatter:
         res: Dict[str, Any],
         k: int,
         query_filters: Optional[Dict[str, Any]] = None,
-        es_scores_available: bool = True
+        es_scores_available: bool = True,
+        target_features: Optional[List[str]] = None
     ) -> List[Dict[str, Any]]:
         """
         Convert Elasticsearch hits into a clean, de-duplicated list of apartments.
@@ -587,6 +640,8 @@ class ResultFormatter:
 
         if self.use_local_ranking and query_filters:
             self.local_ranker.set_expected_values(query_filters)
+            if target_features:
+                self.local_ranker.set_target_features(target_features)
 
         for hit in hits:
             src = hit.get("_source", {})

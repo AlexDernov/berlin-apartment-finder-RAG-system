@@ -276,6 +276,20 @@ class SmartRuleApplier:
                   f"{'safety ' if has_safety_context else ''}")
 
         # ---------------------------------------------------------------------
+        # DEFINIERE VERSCHIEDENE LEVEL VON NIGHTLIFE-FEATURES
+        # ---------------------------------------------------------------------
+        SEVERE_NIGHTLIFE = [
+            'active nightlife',
+            'many late venues',
+            'many bars'
+        ]
+
+        MODERATE_NIGHTLIFE = [
+            'many evening venues',
+            'dining and drinks hub',
+            'good venue selection'
+        ]
+        # ---------------------------------------------------------------------
         # Apply rules for each selected category
         # ---------------------------------------------------------------------
         for category, score in selected_categories_with_scores:
@@ -291,7 +305,7 @@ class SmartRuleApplier:
                         filters['district_features_negative'] = []
 
                     # Add all nightlife features to negatives
-                    for feature in self.NIGHTLIFE_FEATURES:
+                    for feature in SEVERE_NIGHTLIFE:
                         if feature not in filters['district_features_negative']:
                             filters['district_features_negative'].append(
                                 feature)
@@ -308,12 +322,25 @@ class SmartRuleApplier:
                     if 'district_features_negative' not in filters:
                         filters['district_features_negative'] = []
 
-                    for feature in self.NIGHTLIFE_FEATURES:
+                    for feature in SEVERE_NIGHTLIFE:
                         if feature not in filters['district_features_negative']:
                             filters['district_features_negative'].append(
                                 feature)
                             if feature not in negative_features:
                                 negative_features.append(feature)
+
+                    if score > 0.7:
+                        for feature in MODERATE_NIGHTLIFE:
+                            if feature not in filters['district_features_negative']:
+                                filters['district_features_negative'].append(
+                                    feature)
+                                if feature not in negative_features:
+                                    negative_features.append(feature)
+                        print(
+                            f"      ⚠️  Also blocking moderate nightlife (high confidence)")
+                    else:
+                        print(
+                            f"      ✅ Keeping moderate nightlife (cafes, dining) available")
 
             # RULE 3: Elderly-friendly context → block nightlife
             elif category == 'elderly_friendly':
@@ -325,7 +352,7 @@ class SmartRuleApplier:
                     if 'district_features_negative' not in filters:
                         filters['district_features_negative'] = []
 
-                    for feature in self.NIGHTLIFE_FEATURES:
+                    for feature in SEVERE_NIGHTLIFE:
                         if feature not in filters['district_features_negative']:
                             filters['district_features_negative'].append(
                                 feature)
@@ -336,6 +363,7 @@ class SmartRuleApplier:
         if filters.get('district_features_negative'):
             print(f"\n   📊 SMART RULES RESULT: {len(filters['district_features_negative'])} "
                   f"negative features total")
+            print(f"   Blocked: {filters['district_features_negative']}")
 
 
 class FeatureMatcher:
@@ -419,7 +447,21 @@ class FeatureMatcher:
             "nightlife", "nachtleben", "bars", "clubs", "party", "ausgehen",
             "evening", "late", "venues", "abend"
         ]
+        self.category_keywords = {}
+        for category, data in feature_categories.items():
+            # Extrahiere Keywords aus descriptions
+            descriptions = data.get("descriptions", [])
+            keywords = []
+            for desc in descriptions:
+                # Füge jedes description-Wort als Keyword hinzu
+                words = desc.lower().split()
+                keywords.extend(words)
 
+            # Entferne Duplikate und kurze Wörter
+            keywords = list(set([k for k in keywords if len(k) >= 3]))
+            self.category_keywords[category] = list(set(keywords))
+        print(
+            f"✅ Extracted keywords for {len(self.category_keywords)} categories")
         # Thresholds for matching decisions
         # Minimum similarity to consider query feature-relevant
         self.FEATURE_RELEVANCE_THRESHOLD = 0.35
@@ -691,7 +733,7 @@ class FeatureMatcher:
         # STEP 10: POPULATE FILTERS FOR ELASTICSEARCH
         # =========================================================================
         self._populate_filters(
-            filters, all_positive_features, negative_features)
+            filters, all_positive_features, negative_features, query_lower)
 
         # Build feature weights dictionary
         feature_weights = {}
@@ -721,6 +763,23 @@ class FeatureMatcher:
         phrases = []
         separators = r'[,]|\s+und\s+|\s+and\s+|\s+with\s+|\s+mit\s+'
         raw_phrases = re.split(separators, query_lower)
+
+        compound_terms = {
+            'verkehrsanbindung': 'public transport',  # Direkte Zuordnung
+            'verkehrs anbindung': 'public transport',
+            'nahverkehr': 'public transport',
+            'öffentliche verkehrsmittel': 'public transport',
+        }
+
+        # Prüfe zuerst auf zusammengesetzte Begriffe
+        for term, category in compound_terms.items():
+            if term in query_lower:
+                print(
+                    f"✓ Compound term detected: '{term}' → maps to {category}")
+                # Direkt als Phrase hinzufügen
+                phrases.append(term)
+                # Bei spezifischen Begriffen nur diese eine Phrase verwenden
+                return [term]
 
         for raw_phrase in raw_phrases:
             phrase = raw_phrase.strip()
@@ -773,9 +832,30 @@ class FeatureMatcher:
             phrase_embedding = self.embedder.embed_text(phrase)
             phrase_scores = []
 
+            keyword_matches = {}
+            phrase_lower = phrase.lower()
+
+            for category, keywords in self.category_keywords.items():
+                for keyword in keywords:
+                    if keyword in phrase_lower:
+                        keyword_matches[category] = keyword_matches.get(
+                            category, 0) + 1
+                        print(
+                            f"✓ Keyword match for '{phrase}': {category} (keyword: '{keyword}')")
+                        break  # Nur ein Keyword pro Kategorie zählen
+
             for category, category_embedding in self.category_embeddings.items():
                 similarity = self.cosine_similarity(
                     phrase_embedding, category_embedding)
+                # Boost basierend auf Keyword-Matches
+                if category in keyword_matches:
+                    match_count = keyword_matches[category]
+                    # Je mehr Keyword-Matches, desto höher der Boost
+                    boost = 1.0 + (match_count * 0.2)
+                    similarity = min(1.0, similarity * boost)
+                    print(
+                        f"   ⚡ BOOSTED {category}: {similarity:.3f} (boost: {boost:.1f}x)")
+
                 phrase_scores.append((category, similarity))
 
             phrase_scores.sort(key=lambda x: x[1], reverse=True)
@@ -1088,7 +1168,8 @@ class FeatureMatcher:
         self,
         filters: Dict[str, Any],
         all_positive_features: List,
-        negative_features: List[str]
+        negative_features: List[str],
+        query_lower: str = ""
     ) -> None:
         """
         Populate the filters dictionary with extracted features for Elasticsearch.

@@ -506,15 +506,13 @@ class QueryBuilder:
         filters_for_knn = structured_filters.copy() if structured_filters else []
 
         # =====================================================================
-        # NEU: PRIORISIERE LOCATION-FILTER
+        # PRIORISIERE LOCATION-FILTER
         # =====================================================================
-        # Trenne Location-Filter von anderen Filtern
         location_filters = []
         other_filters = []
 
         for f in filters_for_knn:
             filter_str = str(f)
-            # Erkenne Location-Filter (neighborhood, district, location_query)
             if ('neighborhood' in filter_str or
                 'district' in filter_str or
                     'location_query' in filter_str):
@@ -523,12 +521,10 @@ class QueryBuilder:
             else:
                 other_filters.append(f)
 
-        # Stelle sicher, dass Location-Filter zuerst kommen
         filters_for_knn = location_filters + other_filters
 
         if location_filters:
             print(f"✅ Prioritized {len(location_filters)} location filters")
-        # =====================================================================
 
         # Two-stage approach for strict MUST NOT handling
         if must_not_clauses:
@@ -556,66 +552,128 @@ class QueryBuilder:
         # -----------------------------------------------------------------------
         # PREPARE KNN QUERY
         # -----------------------------------------------------------------------
-
-        # Safely convert embedding to list format
         if hasattr(query_embedding, 'tolist'):
             query_vector = query_embedding.tolist()
         else:
             query_vector = list(query_embedding)
 
-        knn_query = {
-            "field": "embedding",
-            "query_vector": query_vector,
-            "k": k * 3,  # Retrieve extra candidates for improved local ranking
-            "num_candidates": self.KNN_NUM_CANDIDATES,
-        }
-
-        if filters_for_knn:
-            knn_query["filter"] = {"bool": {"must": filters_for_knn}}
-            print(f"✅ KNN MUST filters applied: {len(filters_for_knn)}")
-
-            # Debug: Zeige die ersten paar Filter
-            print(f"   Filter order:")
-            for i, f in enumerate(filters_for_knn[:3]):
-                if 'neighborhood' in str(f):
-                    print(f"     {i+1}. [LOCATION] {str(f)[:80]}...")
-                elif 'terms' in str(f) and 'apartment_id' in str(f):
-                    print(f"     {i+1}. [ID FILTER] ...")
-                else:
-                    print(f"     {i+1}. {str(f)[:80]}...")
         # -----------------------------------------------------------------------
-        # HYBRID OR PURE SEMANTIC SEARCH
+        # HYBRID OR PURE SEMANTIC SEARCH (OpenSearch 2.x KNN Syntax)
         # -----------------------------------------------------------------------
-        if should_clauses:
-            print(
-                f"✅ Adding {len(should_clauses)} boost clauses via function_score"
-            )
+        if should_clauses and filters_for_knn:
+            # CASE: Boosts + Filter + KNN
+            functions = []
+            for clause in should_clauses:
+                term_dict = clause["term"]["district_features.keyword"]
+                boost_value = term_dict.get("boost", 1.0)
+
+                function_clause = {
+                    "term": {
+                        "district_features.keyword": {
+                            "value": term_dict["value"]
+                        }
+                    }
+                }
+                functions.append({
+                    "filter": function_clause,
+                    "weight": boost_value
+                })
 
             search_body = {
-                "knn": knn_query,
                 "query": {
                     "function_score": {
-                        "query": {"match_all": {}},
-                        "functions": [
-                            {
-                                "filter": clause,
-                                "weight": clause["term"]["district_features.keyword"]["boost"]
+                        "query": {
+                            "bool": {
+                                "must": {
+                                    "knn": {
+                                        "embedding": {
+                                            "vector": query_vector,
+                                            "k": k * 3,
+                                        }
+                                    }
+                                },
+                                "filter": filters_for_knn
                             }
-                            for clause in should_clauses
-                        ],
-                        # How boost interacts with base KNN score
+                        },
+                        "functions": functions,
                         "boost_mode": "multiply",
-                        # How multiple boosts are combined
                         "score_mode": "sum"
                     }
                 },
                 "size": k,
                 "_source": {"excludes": ["embedding"]}
             }
-        else:
-            # Pure KNN search without feature boosting
+
+        elif should_clauses:
+            # CASE: Boosts + KNN (ohne Filter)
+            functions = []
+            for clause in should_clauses:
+                term_dict = clause["term"]["district_features.keyword"]
+                boost_value = term_dict.get("boost", 1.0)
+
+                function_clause = {
+                    "term": {
+                        "district_features.keyword": {
+                            "value": term_dict["value"]
+                        }
+                    }
+                }
+                functions.append({
+                    "filter": function_clause,
+                    "weight": boost_value
+                })
+
             search_body = {
-                "knn": knn_query,
+                "query": {
+                    "function_score": {
+                        "query": {
+                            "knn": {
+                                "embedding": {
+                                    "vector": query_vector,
+                                    "k": k * 3,
+                                }
+                            }
+                        },
+                        "functions": functions,
+                        "boost_mode": "multiply",
+                        "score_mode": "sum"
+                    }
+                },
+                "size": k,
+                "_source": {"excludes": ["embedding"]}
+            }
+
+        elif filters_for_knn:
+            # CASE: Filter + KNN (ohne Boosts)
+            search_body = {
+                "query": {
+                    "bool": {
+                        "must": {
+                            "knn": {
+                                "embedding": {
+                                    "vector": query_vector,
+                                    "k": k * 3,
+                                }
+                            }
+                        },
+                        "filter": filters_for_knn
+                    }
+                },
+                "size": k,
+                "_source": {"excludes": ["embedding"]}
+            }
+
+        else:
+            # CASE: Nur KNN
+            search_body = {
+                "query": {
+                    "knn": {
+                        "embedding": {
+                            "vector": query_vector,
+                            "k": k * 3,
+                        }
+                    }
+                },
                 "size": k,
                 "_source": {"excludes": ["embedding"]}
             }

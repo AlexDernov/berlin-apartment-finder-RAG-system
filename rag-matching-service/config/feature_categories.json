@@ -248,6 +248,7 @@
       "sicher",
       "ruhig",
       "friedlich",
+      "sicherheit",
       "wenig kriminalität"
     ],
     "conflicts_with": ["nightlife", "party_scene"],

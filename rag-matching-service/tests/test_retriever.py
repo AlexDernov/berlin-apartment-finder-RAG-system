@@ -83,11 +83,23 @@ test_queries = [
         },
         "description": "Multiple positive amenities"
     },
+    {
+        "query": "Studio mit guter Verkehrsanbindung ab 2. OG",
+        "expected_filters": {
+            "floor": 2,
+            "apt_type": "Penthouse",
+            "district_features_positive": [
+                "public transport hub",
+                "sbahn hub"
+            ]
+        },
+        "description": "Public transport requirement"
+    },
     # {
     #    "query": "2-room first tenant apartment under 1800",
-    #   "expected_filters": {
-    #      "rooms": 2.0,
-    #     "price__lte": 1800.0,
+    # "expected_filters": {
+    #     "rooms": 2.0,
+    #    "price__lte": 1800.0,
     #    "first_tenant": "yes"
     # },
     # "description": "First-tenant requirement"
@@ -98,12 +110,12 @@ test_queries = [
     #        "rooms": 5.0,
     #        "price__lte": 1000.0
     #     },
-    #    "description": "Edge case with unrealistic constraints"
+    #   "description": "Edge case with unrealistic constraints"
     # },
     #    {
-    #       "query": "top floor apartment with active nightlife",
-    #      "expected_filters": {
-    #        "apt_type": "Penthouse",
+    #      "query": "top floor apartment with active nightlife",
+    #     "expected_filters": {
+    # "apt_type": "Penthouse",
     #         "district_features_positive": ["active nightlife"]
     #   },
     #  "description": "Floor preference (top floor)"

@@ -1,7 +1,18 @@
+import requests
+import os
+from dotenv import load_dotenv
 from elasticsearch import Elasticsearch
+from opensearchpy import OpenSearch
+load_dotenv()
+
+access_key = os.getenv("ACCESS_KEY")
+access_secret = os.getenv("ACCESS_SECRET")
+cluster_url = os.getenv("CLUSTER_URL")
+
+# bonsai_url = f"https://{access_key}:{access_secret}@{cluster_url}"
 
 
-def create_apartment_index(es: Elasticsearch):
+def create_apartment_index(es: OpenSearch):
     """
     Create an Elasticsearch index for apartment chunks used in the RAG pipeline.
 
@@ -15,6 +26,11 @@ def create_apartment_index(es: Elasticsearch):
     """
 
     index_body = {
+        "settings": {
+            "index": {
+                "knn": True
+            }
+        },
         "mappings": {
             "properties": {
                 # ------------------------------------------------------------------
@@ -32,10 +48,13 @@ def create_apartment_index(es: Elasticsearch):
                 # ------------------------------------------------------------------
                 "text": {"type": "text"},
                 "embedding": {
-                    "type": "dense_vector",
-                    "dims": 384,            # Must match SentenceTransformer output
-                    "index": True,          # Enables KNN vector search
-                    "similarity": "cosine"  # Cosine similarity for semantic matching
+                    "type": "knn_vector",
+                    "dimension": 384,            # Must match SentenceTransformer output
+                    "method": {
+                        "name": "hnsw",           # Algorithmus
+                        "space_type": "cosinesimil",  # ← cosine similarity
+                        "engine": "nmslib"        # ← Standard Engine in OpenSearch
+                    }
                 },
 
                 # ------------------------------------------------------------------
@@ -54,10 +73,13 @@ def create_apartment_index(es: Elasticsearch):
                 # Exact feature matching
                 "district_features": {"type": "keyword"},
                 "district_feature_embeddings": {
-                    "type": "dense_vector",
-                    "dims": 384,
-                    "index": True,
-                    "similarity": "cosine"
+                    "type": "knn_vector",
+                    "dimension": 384,
+                    "method": {
+                        "name": "hnsw",
+                        "space_type": "cosinesimil",
+                        "engine": "nmslib"
+                    }
                 },
 
                 # ------------------------------------------------------------------
@@ -69,21 +91,63 @@ def create_apartment_index(es: Elasticsearch):
             }
         }
     }
-    es.indices.delete(index="apartments_v2", ignore=[400, 404])
-    # Create index if it does not already exist.
-    # ignore=400 prevents errors when the index is already present.
-    es.indices.create(
+    # Index löschen falls vorhanden
+    try:
+        es.indices.delete(index="apartments_v2")
+        print("🗑️  Alter Index gelöscht")
+    except Exception:
+        pass
+
+    # Index erstellen
+    response = es.indices.create(
         index="apartments_v2",
-        body=index_body,
-        ignore=400
+        body=index_body
     )
+    print(f"📋 Index create response: {response}")
 
 
 if __name__ == "__main__":
-    # Local Elasticsearch client (no authentication, dev setup)
-    es = Elasticsearch("http://localhost:9200")
+    print(f"Host: https://{cluster_url}")
+    print(f"Key: {access_key}")
 
-    # Create or validate index
-    create_apartment_index(es)
+    es = OpenSearch(
+        hosts=[{"host": cluster_url, "port": 443}],  # ← explizit Port 443
+        http_auth=(access_key, access_secret),
+        use_ssl=True,
+        verify_certs=False,
+        ssl_assert_hostname=False,
+        ssl_show_warn=False,
+        timeout=30,
+    )
 
-    print("✅ Elasticsearch index 'apartments_v2' created")
+    print(f"Verbinde mit: https://{cluster_url}")
+    print(f"Access Key: {access_key}")
+    print(f"Access Secret Länge: {len(access_secret)}")
+
+    # Verbindung testen
+    try:
+        info = es.info()
+        print(f"✅ Verbindung zu Bonsai hergestellt!")
+        print(f"Cluster: {info['cluster_name']}")
+        print(f"Version: {info['version']['number']}")
+    except Exception as e:
+        print(f"❌ Verbindungsfehler: {e}")
+        exit(1)
+
+    # Index erstellen
+    try:
+        create_apartment_index(es)
+        print("✅ Elasticsearch index 'apartments_v2' created")
+    except Exception as e:
+        print(f"❌ Fehler beim Erstellen des Index: {e}")
+        exit(1)
+
+    # Prüfen ob Index wirklich existiert  ← try/except statt direktes if
+    try:
+        exists = es.indices.exists(index="apartments_v2")
+        if exists:
+            print("✅ Index 'apartments_v2' existiert im Cluster")
+        else:
+            print("❌ Index 'apartments_v2' wurde nicht gefunden")
+    except Exception as e:
+        print(f"❌ Fehler beim Prüfen: {e}")

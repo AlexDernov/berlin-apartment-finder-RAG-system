@@ -25,18 +25,18 @@ class ResponseGenerator:
     Matches the detailed output format of test_retriever.py.
     """
 
-    def __init__(self, model: str = "phi3:mini", ollama_host: str = "http://localhost:11434"):
+    def __init__(self, model: str = "llama3.2:3b", ollama_host: str = "http://localhost:11434"):
         """
         Initialize the ResponseGenerator with Ollama configuration.
 
         Args:
-            model: Ollama model to use (phi3:mini, llama3.2:1b, mistral:7b, etc.)
+            model: Ollama model to use (llama3.2:3b, llama3.2:1b, mistral:7b, etc.)
             ollama_host: Ollama API endpoint
         """
         self.model = model
         self.ollama_host = ollama_host
         self.api_url = f"{ollama_host}/api/generate"
-
+        self.last_target_features = []
         # Test connection
         self._check_ollama()
 
@@ -65,7 +65,8 @@ class ResponseGenerator:
         query: str,
         results: List[Dict[str, Any]],
         max_results: int = 10,
-        include_llm: bool = True
+        include_llm: bool = True,
+        target_features: Optional[List[str]] = None
     ) -> str:
         """
         Generate a natural language response with apartment listings.
@@ -82,6 +83,7 @@ class ResponseGenerator:
         if not results:
             return self._format_no_results(query)
 
+        self.last_target_features = target_features or []
         # Take top results (already ranked by score from retriever)
         top_results = results[:max_results]
 
@@ -93,7 +95,8 @@ class ResponseGenerator:
                     return self.format_detailed(top_results, query)
 
                 # LLM versuchen
-                prompt = self._build_llm_prompt(query, top_results)
+                prompt = self._build_llm_prompt(
+                    query, top_results)
                 response = self._call_ollama(prompt)
                 return response
             except Exception as e:
@@ -117,12 +120,12 @@ class ResponseGenerator:
         The prompt includes all apartment details in a structured format,
         similar to how test_retriever.py displays results.
         """
-        prompt = f"""Du bist ein hilfreicher Wohnungsvermittler in Berlin. 
-Der Nutzer sucht mit folgender Anfrage: "{query}"
+        '''prompt = f"""Du bist ein hilfreicher Wohnungsvermittler in Berlin. 
+        Der Nutzer sucht mit folgender Anfrage: "{query}"
 
-Hier sind die top {len(results)} passenden Wohnungen, sortiert nach Relevanz (höchster Score zuerst):
+        Hier sind die top {len(results)} passenden Wohnungen, sortiert nach Relevanz (höchster Score zuerst):
 
-"""
+        """
         for i, apt in enumerate(results, 1):
             features = apt.get('district_features', [])
             features_str = '\n         • '.join(
@@ -157,6 +160,85 @@ Beschreibung:
 5. Füge am Ende einen hilfreichen Tipp hinzu, falls die Suchergebnisse nicht optimal sind
 
 Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."""
+
+        return prompt'''
+
+        target_features = self.last_target_features if hasattr(
+            self, 'last_target_features') else []
+        target_features_str = ", ".join(
+            target_features) if target_features else "keine spezifischen"
+        prompt = f"""
+        Du bist ein sachlicher Wohnungsassistent in Berlin.
+        Der Nutzer sucht mit folgender Anfrage: "{query}"
+        Besonders gewünschte Merkmale: {target_features_str}
+
+        Du darfst AUSSCHLIESSLICH Informationen verwenden, die explizit in den Daten stehen.
+        Erkläre für jede Wohnung, warum sie zur Suchanfrage passt - besonders in Bezug auf die gewünschten Merkmale.
+        Wenn gewünschte Merkmale nicht vorhanden sind, erwähne das ehrlich.
+        Wenn gegenteilige Merkmale vorhanden sind (z.B. "low public transport hub" statt "high"), erwähne auch das.
+
+        USER QUERY:
+        "{query}"
+
+        DATEN:
+        """
+
+        for i, apt in enumerate(results, 1):
+            # Prüfe ob die Wohnung die gewünschten Features hat
+            apt_features = apt.get('district_features', [])
+            feature_matches = []
+            opposite_matches = []
+
+            if target_features:
+                for target in target_features:
+                    if target in apt_features:
+                        feature_matches.append(f"✓ {target}")
+                    # Prüfe auf gegenteilige Features
+                    elif target.startswith('high ') and f"low {target[5:]}" in apt_features:
+                        opposite_matches.append(
+                            f"✗ {target} (nur niedrig vorhanden)")
+                    elif target.startswith('low ') and f"high {target[4:]}" in apt_features:
+                        opposite_matches.append(
+                            f"✗ {target} (hoch statt niedrig)")
+
+            feature_match_text = ""
+            if feature_matches:
+                feature_match_text += "      Vorhanden:\n      " + \
+                    "\n      ".join(feature_matches) + "\n"
+            if opposite_matches:
+                feature_match_text += "      Gegenteile:\n      " + \
+                    "\n      ".join(opposite_matches) + "\n"
+            if not feature_matches and not opposite_matches:
+                feature_match_text = "      Keine der gewünschten Merkmale"
+            prompt += f"""
+    WOHNUNG {i}:
+    Preis: {apt.get('price')}
+    Zimmer: {apt.get('rooms')}
+    Größe: {apt.get('size')}
+    Adresse:{apt.get('address')}
+    Bezirk: {apt.get('district')}
+    Kiez: {apt.get('neighborhood')}
+    Etage: {apt.get('floor')}
+    Typ: {apt.get('apt_type')}
+    Erstbezug: {apt.get('first_tenant')}
+    Features: {apt.get('district_features', [])}
+    Text: {apt.get('text', '')[:300]}
+    """
+
+        prompt += """
+
+    ANTWORTFORMAT:
+        1. Beginne mit einer kurzen Zusammenfassung: Wie viele Wohnungen wurden gefunden? Passen sie zu den gewünschten Merkmalen?
+        2. Für jede Wohnung:
+           - Grunddaten (Preis, Zimmer, Größe, Lage)
+           - Passt sie zu den gewünschten Merkmalen? Welche sind vorhanden?
+           - Gibt es gegenteilige Merkmale (z.B. "low" statt "high")?
+        3. Kurzer Tipp am Ende, falls die Suchergebnisse nicht optimal sind.
+
+        Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen.
+        Verwende Emojis für die wichtigsten Details.
+        Wichtig: Sei ehrlich wenn gewünschte Merkmale nicht vorhanden sind!
+        """
 
         return prompt
 
@@ -276,16 +358,38 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
 
         # Header with query info
         output = f"\n{'=' * 80}\n"
+
         if query:
             output += f"SUCHERGEBNISSE FÜR: \"{query}\"\n"
         else:
             output += "SUCHERGEBNISSE\n"
         output += f"{'=' * 80}\n"
+
+        target_features = self.last_target_features if hasattr(
+            self, 'last_target_features') else []
+
+        if target_features:
+            output += f"🎯 GESUCHTE MERKMALE: {', '.join(target_features)}\n"
+
+            # Zähle wie viele Wohnungen die gewünschten Features haben
+            feature_counts = {f: 0 for f in target_features}
+            for apt in results:
+                apt_features = apt.get('district_features', [])
+                for f in target_features:
+                    if f in apt_features:
+                        feature_counts[f] += 1
+
+            output += "📊 MERKMALE IN ERGEBNISSEN:\n"
+            for f, count in feature_counts.items():
+                percentage = (count / len(results)) * 100
+                output += f"   • {f}: {count}/{len(results)} Wohnungen ({percentage:.0f}%)\n"
+            output += "\n"
+
         output += f"📊 GEFUNDENE WOHNUNGEN: {len(results)}\n\n"
 
         # List each apartment with full details
         for i, apt in enumerate(results, 1):
-            output += self._format_single_apartment(apt, i)
+            output += self._format_single_apartment(apt, i, target_features)
 
         # Footer with summary
         output += f"\n{'─' * 80}\n"
@@ -293,7 +397,7 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
 
         return output
 
-    def _format_single_apartment(self, apt: Dict[str, Any], index: int) -> str:
+    def _format_single_apartment(self, apt: Dict[str, Any], index: int, target_features: Optional[List[str]] = None) -> str:
         """
         Format a single apartment with all details, matching test_retriever.py style.
         """
@@ -320,11 +424,29 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
 
         # District features
         features = apt.get('district_features', [])
+
+        if target_features:
+            matched = [f for f in target_features if f in features]
+            opposite = []
+            for f in target_features:
+                if f.startswith('high ') and f"low {f[5:]}" in features:
+                    opposite.append(f"✗ {f}")
+                elif f.startswith('low ') and f"high {f[4:]}" in features:
+                    opposite.append(f"✗ {f} (hoch statt niedrig)")
+
+            if matched:
+                output += f"    ✅ GEWÜNSCHTE MERKMALE GEFUNDEN: {', '.join(matched)}\n"
+            if opposite:
+                output += f"    ⚠️ GEGENTEILIGE MERKMALE: {', '.join(opposite)}\n"
+
         if features:
             output += f"    ✨ Features ({len(features)}):\n"
             # Show first 15 features (like test_retriever.py)
             for feat in features[:15]:
-                output += f"       • {feat}\n"
+                if target_features and feat in target_features:
+                    output += f"       • ✅ **{feat}**\n"
+                else:
+                    output += f"       • {feat}\n"
             if len(features) > 15:
                 output += f"       • ... und {len(features) - 15} weitere\n"
         else:

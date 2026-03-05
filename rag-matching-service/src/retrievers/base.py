@@ -3,6 +3,7 @@ Base retriever class for apartment search using hybrid retrieval strategies.
 Integrates structured filtering with semantic search capabilities.
 """
 from elasticsearch import Elasticsearch
+from opensearchpy import OpenSearch
 import numpy as np
 from typing import Any, Dict, List, Optional
 from pathlib import Path
@@ -15,6 +16,7 @@ from .apartment_type_detector import ApartmentTypeDetector
 from .feature_matcher import FeatureMatcher
 from .query_parser import QueryParser
 from .config_loader import ConfigLoader
+import os
 
 
 class ApartmentRetriever:
@@ -42,26 +44,35 @@ class ApartmentRetriever:
         5. Build and execute Elasticsearch query
         6. Format and return results
     """
+    from dotenv import load_dotenv
+    load_dotenv()
 
     def __init__(
         self,
-        es_host: str = "http://localhost:9200",
-        feature_to_embedding: Optional[Dict[str, np.ndarray]] = None,
+        es_host: str = None,
+        es_auth: tuple = None,
+        feature_to_embedding=None,
         config_path: str = "config",
     ):
-        """
-        Initialize the ApartmentRetriever with all necessary components.
+        access_key = os.getenv("ACCESS_KEY")
+        access_secret = os.getenv("ACCESS_SECRET")
+        cluster_url = os.getenv("CLUSTER_URL")
 
-        Args:
-            es_host: Elasticsearch host URL
-            feature_to_embedding: Optional pre-computed feature embeddings
-            config_path: Path to configuration files relative to project root
-        """
-        # -------------------------------------------------------------------------
-        # Initialize Core Services
-        # -------------------------------------------------------------------------
-        # Elasticsearch client for executing searches
-        self.es = Elasticsearch(es_host)
+        # Credentials aus .env falls nicht explizit übergeben
+        if es_host is None:
+            es_host = f"https://{os.getenv('CLUSTER_URL')}"
+        if es_auth is None:
+            es_auth = (os.getenv("ACCESS_KEY"), os.getenv("ACCESS_SECRET"))
+
+        self.es = OpenSearch(
+            hosts=[{"host": cluster_url, "port": 443}],  # ← explizit Port 443
+            http_auth=(access_key, access_secret),
+            use_ssl=True,
+            verify_certs=False,
+            ssl_assert_hostname=False,
+            ssl_show_warn=False,
+            timeout=30,
+        )
         # Embedding service for converting text to vector representations
         self.embedder = EmbeddingService()
         # Feature embeddings (either provided or loaded later)
@@ -241,7 +252,7 @@ class ApartmentRetriever:
         # Step 7: Execute Search
         # -------------------------------------------------------------------------
         # Run the query against Elasticsearch
-        response = self.es.search(index=self.index_name, **search_body)
+        response = self.es.search(index=self.index_name, body=search_body)
 
         # -------------------------------------------------------------------------
         # Step 8: Validate Results Against Filters

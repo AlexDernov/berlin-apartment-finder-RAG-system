@@ -506,6 +506,15 @@ class QueryParser:
             query_lower: Lowercase version of the user query
             filters: Filter dictionary to update with price constraints
         """
+        if re.search(r'ab\s+\d+\.?\s*(og|floor|etage|stock)', query_lower):
+            # Extrahiere stattdessen die Etagen-Information
+            floor_match = re.search(
+                r'ab\s+(\d+)\.?\s*(og|floor|etage|stock)', query_lower)
+            if floor_match:
+                filters["floor_min"] = int(floor_match.group(1))
+                print(f"✓ Minimum floor detected: ≥ {filters['floor_min']}")
+            return  # WICHTIG: Keine Preissuche mehr!
+
         for pattern in self.price_patterns:
             match = re.search(pattern, query_lower)
             if match:
