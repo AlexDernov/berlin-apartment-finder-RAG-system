@@ -116,7 +116,8 @@ class ApartmentRetriever:
             self.config_path
         )
         # Builds Elasticsearch queries based on intent and filters
-        self.query_builder = QueryBuilder(self.es)
+        self.query_builder = QueryBuilder(
+            es=self.es, index_name=self.index_name)
         # Formats search results for API response
         self.result_formatter = ResultFormatter(use_local_ranking=True)
 
@@ -223,7 +224,7 @@ class ApartmentRetriever:
         #   - negative_features: Features to explicitly exclude
         parsed_filters, feature_weights, negative_features = self.feature_matcher.match_district_features_semantic(
             query, parsed_filters)
-
+        self.last_feature_weights = feature_weights
         # -------------------------------------------------------------------------
         # Step 5: Determine Query Intent
         # -------------------------------------------------------------------------
@@ -244,7 +245,7 @@ class ApartmentRetriever:
             filters=parsed_filters,
             feature_weights=feature_weights,
             negative_features=negative_features,
-            k=k * 2,  # Retrieve more results for better local re-ranking
+            k=k * 10,  # Retrieve more results for better local re-ranking
             intent=intent,
         )
 
@@ -252,12 +253,27 @@ class ApartmentRetriever:
         # Step 7: Execute Search
         # -------------------------------------------------------------------------
         # Run the query against Elasticsearch
-        response = self.es.search(index=self.index_name, body=search_body)
+        response = self.es.search(index=self.index_name, body={
+            k: v for k, v in search_body.items() if not k.startswith("_")  # _valid_ids raus
+        })
 
         # -------------------------------------------------------------------------
         # Step 8: Validate Results Against Filters
         # -------------------------------------------------------------------------
         # Check if Elasticsearch returned any results
+
+        valid_ids = search_body.get("_valid_ids", [])
+
+        if valid_ids:
+            all_hits = response.get("hits", {}).get("hits", [])
+            filtered_hits = [
+                h for h in all_hits
+                if h.get("_id") in set(valid_ids)
+            ]
+            print(
+                f"   🔍 Post-filter: {len(all_hits)} → {len(filtered_hits)} apartments")
+            response["hits"]["hits"] = filtered_hits[:k * 2]
+            response["hits"]["total"]["value"] = len(filtered_hits)
 
         total_hits = response.get("hits", {}).get("total", {}).get("value", 0)
 

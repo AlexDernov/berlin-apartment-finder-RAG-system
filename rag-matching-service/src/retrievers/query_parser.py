@@ -528,6 +528,9 @@ class QueryParser:
 
     def _extract_min_price(self, query_lower: str, filters: Dict[str, Any]) -> None:
         """Extract minimum price constraints from the query (NEU!)."""
+        if re.search(r'ab\s+\d+\.?\s*(og|floor|etage|stock)', query_lower):
+            return
+
         for pattern in self.min_price_patterns:
             match = re.search(pattern, query_lower)
             if match:

@@ -114,13 +114,148 @@ class ResponseGenerator:
             return False
 
     def _build_llm_prompt(self, query: str, results: List[Dict[str, Any]]) -> str:
+        FEATURE_TRANSLATIONS = {
+            'high sport coverage': 'gutes Sportangebot',
+            'low sport coverage': 'wenig Sportangebot',
+            'gyms accessible': 'Fitnessstudios erreichbar',
+            'pools accessible': 'Schwimmbäder erreichbar',
+            'various sport activities': 'vielfältige Sportmöglichkeiten',
+            'many cafes': 'viele Cafés',
+            'dining and drinks hub': 'gutes Restaurant- und Barangebot',
+            'good venue selection': 'gute Auswahl an Locations',
+            'active nightlife': 'aktives Nachtleben',
+            'many evening venues': 'viele Abendlokale',
+            'many late venues': 'viele Spätlokale',
+            'many bars': 'viele Bars',
+            'public transport hub': 'gute ÖPNV-Anbindung',
+            'high public transport hub': 'sehr gute ÖPNV-Anbindung',
+            'low public transport hub': 'schlechte ÖPNV-Anbindung',
+            'sbahn hub': 'S-Bahn-Anbindung',
+            'uban hub': 'U-Bahn-Anbindung',
+            'bus tram hub': 'Bus/Tram-Anbindung',
+            'high bike infrastructure': 'gute Fahrradinfrastruktur',
+            'very high bike infrastructure': 'sehr gute Fahrradinfrastruktur',
+            'medium bike infrastructure': 'mittelmäßige Fahrradinfrastruktur',
+            'low bike infrastructure': 'schlechte Fahrradinfrastruktur',
+            'low crime rate': 'niedrige Kriminalitätsrate',
+            'safe streets': 'sichere Straßen',
+            'security': 'gute Sicherheitslage',
+            'strong pediatric care': 'gute Kinderarztversorgung',
+            'kindergartens': 'Kindergärten in der Nähe',
+            'schools nearby': 'Schulen in der Nähe',
+            'culture hub': 'kulturelles Angebot',
+            'art district': 'Kunstviertel',
+            'music district': 'Musikviertel',
+            'highly convenient': 'sehr gute Nahversorgung',
+            'daily convenience': 'gute Nahversorgung',
+            'shopping destination': 'Einkaufsmöglichkeiten',
+            'commercial hotspot': 'lebhaftes Geschäftsviertel',
+            'high hospital density': 'viele Krankenhäuser',
+            'full spectrum healthcare': 'umfassende Gesundheitsversorgung',
+            'many pharmacies': 'viele Apotheken',
+            'specialist hub': 'Fachärzte verfügbar',
+            'sunday pharmacy access': 'Sonntagsapotheke',
+            'core primary care hub': 'gute Grundversorgung',
+            'many dental clinics': 'viele Zahnarztpraxen',
+            'strong primary adult care': 'gute Erwachsenenmedizin',
+        }
+        target_features = self.last_target_features if hasattr(
+            self, 'last_target_features') else []
+        target_features_str = ", ".join(
+            FEATURE_TRANSLATIONS.get(f, f) for f in target_features
+        ) if target_features else "keine spezifischen"
+
+        apartments_text = ""
+        for i, apt in enumerate(results, 1):
+            apt_features = apt.get('district_features', [])
+
+            matched = [FEATURE_TRANSLATIONS.get(
+                f, f) for f in target_features if f in apt_features]
+            missing = [FEATURE_TRANSLATIONS.get(
+                f, f) for f in target_features if f not in apt_features]
+            unwanted = [FEATURE_TRANSLATIONS.get(f, f) for f in apt_features if f in [
+                'active nightlife', 'many bars', 'many late venues',
+                'low public transport hub', 'low sport coverage',
+                'low bike infrastructure'
+            ]]
+            all_features_translated = [
+                FEATURE_TRANSLATIONS.get(f, f) for f in apt_features]
+
+            match_lines = ""
+            if matched:
+                match_lines += f"✅ Vorhanden: {', '.join(matched)}\n    "
+            if missing:
+                match_lines += f"❌ Fehlt: {', '.join(missing)}\n    "
+            if unwanted:
+                match_lines += f"⚠️  Achtung: {', '.join(unwanted)}\n    "
+
+            apartments_text += f"""
+    ---
+    🏠 WOHNUNG {i}: {apt.get('apt_type', 'Wohnung')} in {apt.get('neighborhood', apt.get('district', 'N/A'))}
+
+        📋 Eckdaten:
+        • Preis:     {apt.get('price')} EUR/Monat
+        • Zimmer:    {apt.get('rooms')}
+        • Größe:     {apt.get('size')} m²
+        • Etage:     {apt.get('floor', 'N/A')}
+        • Typ:       {apt.get('apt_type', 'N/A')}
+        • Erstbezug: {'Ja' if apt.get('first_tenant') == 'yes' else 'Nein'}
+        • Lage:      {apt.get('neighborhood', 'N/A')}, {apt.get('district', 'N/A')}
+
+        🏘️ Merkmale der Gegend:
+        Alle: {', '.join(all_features_translated)}
+        {match_lines}
+        📝 Beschreibung:
+        {apt.get('text', '')[:400]}
+    """
+
+        prompt = f"""Du bist ein freundlicher und ehrlicher Berliner Wohnungsassistent.
+    Antworte ausschließlich auf Deutsch. Übersetze keine englischen Begriffe - nutze nur die deutschen Bezeichnungen die bereits in den Merkmalen stehen.
+
+    SUCHANFRAGE: "{query}"
+    GEWÜNSCHTE MERKMALE: {target_features_str}
+
+    GEFUNDENE WOHNUNGEN:
+    {apartments_text}
+
+    STRIKTE REGELN:
+    - Verwende NUR die deutschen Merkmalsbezeichnungen aus den Wohnungsdaten
+    - Erfinde KEINE Eigenschaften
+    - Kommentiere nicht die Zimmeranzahl außer der User hat explizit danach gefragt
+    - Spekuliere nicht über die Gegend über die gelisteten Merkmale hinaus
+
+    ANWEISUNGEN:
+    - Für jede Wohnung: 3-5 Sätze die erklären ob die GEWÜNSCHTEN MERKMALE vorhanden sind
+    - Beschreibe kurz die Wohnung selbst basierend auf der Beschreibung, denke bitte nichts dazu aus.
+    - Konzentriere dich dabei auf den positiven Merkmalen der Wohnung und der Gegend.
+    - Erwähne ✅ vorhandene gewünschte Merkmale positiv
+    - Erwähne ❌ fehlende gewünschte Merkmale ehrlich, also nur, wenn es deren Anbwesencheit in den Merkmalen erwähnt wurde, sonst, kanns du sagen, das die Informationen darüber fehlen.
+    - Erwähne ⚠️ negative Merkmale falls vorhanden
+
+    FORMAT:
+    ## 🔍 Zusammenfassung
+    [2-3 Sätze: Wie viele Wohnungen gefunden, haben sie die gewünschten Merkmale?]
+
+    ## 🏠 Wohnung 1: [Typ] in [Kiez]
+    **[Preis] EUR | [Zimmer] Zi | [Größe] m² | Etage [X]**
+    [3-5 Sätze Bewertung]
+
+    ## 🏠 Wohnung 2: ...
+
+    ## 💡 Empfehlung
+    [1-2 Sätze: Welche Wohnung empfehlen basierend auf den Merkmalen]
+    """
+        return prompt
+
+    '''
+    def _build_llm_prompt(self, query: str, results: List[Dict[str, Any]]) -> str:
         """
         Build a detailed prompt for the LLM to generate apartment descriptions.
 
         The prompt includes all apartment details in a structured format,
         similar to how test_retriever.py displays results.
         """
-        '''prompt = f"""Du bist ein hilfreicher Wohnungsvermittler in Berlin. 
+        prompt = f"""Du bist ein hilfreicher Wohnungsvermittler in Berlin. 
         Der Nutzer sucht mit folgender Anfrage: "{query}"
 
         Hier sind die top {len(results)} passenden Wohnungen, sortiert nach Relevanz (höchster Score zuerst):
@@ -161,7 +296,8 @@ Beschreibung:
 
 Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."""
 
-        return prompt'''
+        return prompt
+        """
 
         target_features = self.last_target_features if hasattr(
             self, 'last_target_features') else []
@@ -241,6 +377,7 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
         """
 
         return prompt
+    '''
 
     def _call_ollama(self, prompt: str) -> str:
         """Call Ollama API with prompt."""
@@ -504,7 +641,6 @@ Formatiere die Antwort klar und einladend mit Absätzen zwischen den Wohnungen."
             output += f"   📊 Relevanz: {apt.get('score', 0):.3f}\n\n"
 
         return output
-
 
     # Example usage (for testing)
 if __name__ == "__main__":

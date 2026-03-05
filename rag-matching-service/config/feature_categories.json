@@ -9,6 +9,14 @@
       "low public transport hub"
       
     ],
+    "feature_weights": {
+      "high public transport hub": 1.0,
+      "public transport hub": 0.85,
+      "uban hub": 0.65,
+      "sbahn hub": 0.65,
+      "bus tram hub": 0.65,
+      "low public transport hub": 0.0
+    },
     "descriptions": [
       "near subway",
       "near metro",
@@ -34,6 +42,12 @@
       "medium bike infrastructure",
       "low bike infrastructure"
     ],
+    "feature_weights": {
+      "very high bike infrastructure": 1.0,
+      "high bike infrastructure": 0.85,
+      "medium bike infrastructure": 0.5,
+      "low bike infrastructure": 0.0
+    },
     "descriptions": [
       "bike friendly",
       "cycling",
@@ -96,11 +110,17 @@
   },
   "family_friendly": {
     "features": [
-      "strong pediatric care",
       "low crime rate",
+      "strong pediatric care",
       "kindergartens",
       "schools nearby"
     ],
+    "feature_weights": {
+      "low crime rate": 1.0,
+      "strong pediatric care": 0.70,
+      "kindergartens": 0.85,
+      "schools nearby": 0.80
+    },
     "descriptions": [
       "family friendly",
       "kids",
@@ -120,10 +140,10 @@
   },
   "elderly_friendly": {
     "features": [
+      "low crime rate",
       "strong primary adult care",
       "many pharmacies",
       "core primary care hub",
-      "low crime rate",
       "sunday pharmacy access"
     ],
     "descriptions": [

@@ -638,6 +638,14 @@ class ResultFormatter:
 
         print(f"\n📊 LOKALES RANKING AKTIV: {self.use_local_ranking}")
 
+        # ── Fix 1: ES-Score Normalisierung ──────────────────────────────────────
+        all_es_scores = [h.get("_score", 0.0) for h in hits]
+        max_es_score = max(all_es_scores) if all_es_scores else 1.0
+        min_es_score = min(all_es_scores) if all_es_scores else 0.0
+        score_range = max_es_score - min_es_score if max_es_score != min_es_score else 1.0
+        print(f"   📊 ES Score Range: {min_es_score:.3f} – {max_es_score:.3f}")
+        # ───
+
         if self.use_local_ranking and query_filters:
             self.local_ranker.set_expected_values(query_filters)
             if target_features:
@@ -670,18 +678,28 @@ class ResultFormatter:
                 "district_features": src.get("district_features", []),
                 "geo": src.get("geo"),
             }
-
-            # Lokalen Score berechnen
+            # ── Fix 1: Normalisierter ES-Score (0.0 – 1.0) ──────────────────────
+            raw_es = apartment_data["es_score"]
+            normalized_es = (raw_es - min_es_score) / score_range
+            # ────────────────────────────────────────────────────────────────────
             if self.use_local_ranking and query_filters:
                 local_score = self.local_ranker.calculate_local_score(
                     apartment_data)
                 apartment_data["local_score"] = local_score
 
-                # Kombinierter Score (30% ES, 70% lokal)
-                if es_scores_available and apartment_data["es_score"] > 0:
-                    normalized_es = min(1.0, apartment_data["es_score"] / 2.0)
-                    combined_score = (normalized_es * 0.3) + \
-                        (local_score * 0.7)
+                if es_scores_available and raw_es > 0:
+                    has_price_filter = 'price__lte' in query_filters
+                    has_rooms_filter = 'rooms' in query_filters
+
+                    if has_price_filter or has_rooms_filter:
+                        # Strukturierte Filter → lokaler Score wichtiger
+                        combined_score = (normalized_es * 0.3) + \
+                            (local_score * 0.7)
+                    else:
+                        # Nur Feature-Filter → ES-Score wichtiger
+                        combined_score = (normalized_es * 0.6) + \
+                            (local_score * 0.4)
+
                     apartment_data["score"] = combined_score
                     print(
                         f"    🔄 Hybrid Score: ES={normalized_es:.3f} + lokal={local_score:.3f} = {combined_score:.3f}")

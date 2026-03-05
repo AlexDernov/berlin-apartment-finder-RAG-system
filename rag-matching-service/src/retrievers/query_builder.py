@@ -22,12 +22,12 @@ class QueryBuilder:
         - Negative blocking: Exclude any apartments containing these features
     """
 
-    def __init__(self, es):
+    def __init__(self, es, index_name):
         # Handle data inconsistencies (e.g., 'ubahn' vs 'uban' in indexed data)
         self.FEATURE_ALIASES = {
             'ubahn hub': 'uban hub',  # Map correct spelling → actual indexed value
         }
-
+        self.index_name = index_name
         self.es = es
 
         # Boost multipliers defining feature importance levels
@@ -122,6 +122,17 @@ class QueryBuilder:
                 }
             })
             print(f"✓ Rooms filter: {filters['rooms']} ±0.5")
+        # NEU: minimum rooms (ohne exakte Obergrenze)
+        elif "rooms__gte" in filters:
+            structured_filters.append({
+                "range": {
+                    "rooms": {
+                        "gte": filters["rooms__gte"] - 0.5,
+                    }
+                }
+            })
+            print(
+                f"✓ Rooms min filter: ≥ {filters['rooms__gte']} (family context)")
 
         # =================================================================
         # 2. PRICE FILTER (asymmetric tolerance)
@@ -354,7 +365,7 @@ class QueryBuilder:
 
             should_clauses.append({
                 "term": {
-                    "district_features.keyword": {
+                    "district_features": {
                         "value": search_feature,
                         "boost": final_boost
                     }
@@ -401,11 +412,10 @@ class QueryBuilder:
 
                     must_not_clauses.append({
                         "term": {
-                            "district_features.keyword": {
-                                "value": search_feature
-                            }
+                            "district_features": search_feature
                         }
-                    })
+                    }
+                    )
 
                     print(f"   ⛔ Excluding: '{search_feature}'")
 
@@ -423,15 +433,15 @@ class QueryBuilder:
         Used for two-stage filtering when combining KNN
         with strict negative feature blocking.
         """
-
+        print(f"   🔍 self.index_name = {self.index_name}")
         if not must_not_clauses:
             return None
 
         print("\n🔍 RETRIEVING APARTMENTS WITHOUT NEGATIVE FEATURES:")
 
-        for clause in must_not_clauses:
-            feature = clause['term']['district_features.keyword']['value']
-            print(f"   Excluding feature: '{feature}'")
+        # for clause in must_not_clauses:
+        # feature = clause['term']['district_features.keyword']['value']
+        #  print(f"   Excluding feature: '{feature}'")
 
         query = {
             "query": {
@@ -442,6 +452,26 @@ class QueryBuilder:
             "_source": ["apartment_id", "district_features"],
             "size": 10000
         }
+        print(f"   🔍 must_not_clauses: {must_not_clauses}")  # ← NEU
+
+        try:
+            result = self.es.search(index=self.index_name, body=query)
+            total = result['hits']['total']['value']
+            print(f"   📊 Raw hits from must_not query: {total}")  # ← NEU
+
+            valid_ids = []
+            for hit in result['hits']['hits']:
+                # ← _id statt _source apartment_id
+                valid_ids.append(hit['_id'])
+
+            print(f"   ✅ Valid IDs after check: {len(valid_ids)}")
+            return valid_ids if valid_ids else None
+
+        except Exception as e:
+            print(f"❌ Error: {e}")
+            return None
+
+        '''
 
         try:
             result = self.es.search(index="apartments_v2", body=query)
@@ -453,19 +483,27 @@ class QueryBuilder:
 
                 has_forbidden = False
                 for clause in must_not_clauses:
-                    forbidden_feature = clause['term']['district_features.keyword']['value']
+                    # Vorher:
+                    # forbidden_feature = clause['term']['district_features.keyword']['value']
+
+                    # Nachher:
+                    term = clause['term']['district_features']
+                    forbidden_feature = term if isinstance(
+                        term, str) else term['value']
+
                     if forbidden_feature in features:
                         has_forbidden = True
                         break
 
                 if not has_forbidden:
                     valid_ids.append(apt_id)
+        
 
-            return valid_ids
+            return valid_ids if valid_ids else None
 
         except Exception as e:
             print(f"❌ Error retrieving valid IDs: {e}")
-            return []
+            return None'''
 
     def _build_intent_query(
         self,
@@ -526,29 +564,31 @@ class QueryBuilder:
         if location_filters:
             print(f"✅ Prioritized {len(location_filters)} location filters")
 
+        '''
         # Two-stage approach for strict MUST NOT handling
         if must_not_clauses:
             print("\n🔧 USING TWO-STAGE APPROACH FOR MUST NOT")
             valid_ids = self._get_valid_apartment_ids(must_not_clauses)
 
-            if not valid_ids:
+            if valid_ids is None:
+                print("⚠️ No valid IDs found - searching without negative filter")
+            elif len(valid_ids) == 0:
                 print("❌ No apartments without negative features found")
-                return {
-                    "query": {"match_none": {}},
-                    "size": 0
-                }
+                return {"query": {"match_none": {}}, "size": 0}
+            else:
+                ids_filter = {"terms": {"apartment_id": valid_ids[:10000]}}
 
-            ids_filter = {
-                "terms": {
-                    "apartment_id": valid_ids[:10000]
-                }
-            }
+                # ── NEU: Nur ids_filter hinzufügen wenn auch andere Filter vorhanden ──
+                if location_filters or other_filters:
+                    filters_for_knn = location_filters + \
+                        [ids_filter] + other_filters
+                else:
+                    # Kein anderer Filter → ids_filter als post_filter übergeben
+                    filters_for_knn = [ids_filter]
+                # ─────────────────────────────────────────────────────────────────────
 
-            filters_for_knn = location_filters + [ids_filter] + other_filters
-            # neue verion => filters_for_knn.insert(0, ids_filter)
-
-            print("✅ MUST NOT applied via ID filter")
-            print(f"📊 Total filters applied: {len(filters_for_knn)}")
+                print("✅ MUST NOT applied via ID filter")
+                print(f"📊 Total filters applied: {len(filters_for_knn)}")'''
 
         # -----------------------------------------------------------------------
         # PREPARE KNN QUERY
@@ -562,17 +602,23 @@ class QueryBuilder:
         # HYBRID OR PURE SEMANTIC SEARCH (OpenSearch 2.x KNN Syntax)
         # -----------------------------------------------------------------------
         if should_clauses and filters_for_knn:
-            # CASE: Boosts + Filter + KNN
+
+            only_ids_filter = (
+                len(filters_for_knn) == 1 and
+                'terms' in filters_for_knn[0] and
+                'apartment_id' in filters_for_knn[0].get('terms', {})
+            )
+            # Boosts aufbauen (für beide Fälle gleich)
             functions = []
             for clause in should_clauses:
-                term_dict = clause["term"]["district_features.keyword"]
-                boost_value = term_dict.get("boost", 1.0)
-
+                term_dict = clause["term"]["district_features"]
+                boost_value = term_dict.get("boost", 1.0) if isinstance(
+                    term_dict, dict) else 1.0
+                feature_value = term_dict["value"] if isinstance(
+                    term_dict, dict) else term_dict
                 function_clause = {
                     "term": {
-                        "district_features.keyword": {
-                            "value": term_dict["value"]
-                        }
+                        "district_features": feature_value
                     }
                 }
                 functions.append({
@@ -580,47 +626,70 @@ class QueryBuilder:
                     "weight": boost_value
                 })
 
-            search_body = {
-                "query": {
-                    "function_score": {
-                        "query": {
-                            "bool": {
-                                "must": {
-                                    "knn": {
-                                        "embedding": {
-                                            "vector": query_vector,
-                                            "k": k * 3,
-                                        }
+            if only_ids_filter:
+                # Nur IDs + Boosts → KNN frei, IDs in base.py filtern
+                search_body = {
+                    "query": {
+                        "function_score": {
+                            "query": {
+                                "knn": {
+                                    "embedding": {
+                                        "vector": query_vector,
+                                        "k": k * 10,
                                     }
-                                },
-                                "filter": filters_for_knn
-                            }
-                        },
-                        "functions": functions,
-                        "boost_mode": "multiply",
-                        "score_mode": "sum"
-                    }
-                },
-                "size": k,
-                "_source": {"excludes": ["embedding"]}
-            }
+                                }
+                            },
+                            "functions": functions,
+                            "boost_mode": "multiply",
+                            "score_mode": "sum"
+                        }
+                    },
+                    "size": k * 10,
+                    "_source": {"excludes": ["embedding"]},
+                    "_forbidden_features": [
+                        c['term']['district_features'] if isinstance(c['term']['district_features'], str)
+                        else c['term']['district_features']['value']
+                        for c in must_not_clauses
+                    ]
+                }
+            else:
+                # Boosts + strukturelle Filter + KNN
+                search_body = {
+                    "query": {
+                        "function_score": {
+                            "query": {
+                                "bool": {
+                                    "must": {
+                                        "knn": {
+                                            "embedding": {
+                                                "vector": query_vector,
+                                                "k": k * 3,
+                                            }
+                                        }
+                                    },
+                                    "filter": filters_for_knn
+                                }
+                            },
+                            "functions": functions,
+                            "boost_mode": "multiply",
+                            "score_mode": "sum"
+                        }
+                    },
+                    "size": k,
+                    "_source": {"excludes": ["embedding"]}
+                }
 
         elif should_clauses:
             # CASE: Boosts + KNN (ohne Filter)
             functions = []
             for clause in should_clauses:
-                term_dict = clause["term"]["district_features.keyword"]
-                boost_value = term_dict.get("boost", 1.0)
-
-                function_clause = {
-                    "term": {
-                        "district_features.keyword": {
-                            "value": term_dict["value"]
-                        }
-                    }
-                }
+                term_dict = clause["term"]["district_features"]
+                boost_value = term_dict.get("boost", 1.0) if isinstance(
+                    term_dict, dict) else 1.0
+                feature_value = term_dict["value"] if isinstance(
+                    term_dict, dict) else term_dict
                 functions.append({
-                    "filter": function_clause,
+                    "filter": {"term": {"district_features": feature_value}},
                     "weight": boost_value
                 })
 
@@ -646,23 +715,48 @@ class QueryBuilder:
 
         elif filters_for_knn:
             # CASE: Filter + KNN (ohne Boosts)
-            search_body = {
-                "query": {
-                    "bool": {
-                        "must": {
-                            "knn": {
-                                "embedding": {
-                                    "vector": query_vector,
-                                    "k": k * 3,
-                                }
+            only_ids_filter = (
+                len(filters_for_knn) == 1 and
+                'terms' in filters_for_knn[0] and
+                'apartment_id' in filters_for_knn[0].get('terms', {})
+            )
+
+            if only_ids_filter:
+                search_body = {
+                    "query": {
+                        "knn": {
+                            "embedding": {
+                                "vector": query_vector,
+                                "k": k * 10,
                             }
-                        },
-                        "filter": filters_for_knn
-                    }
-                },
-                "size": k,
-                "_source": {"excludes": ["embedding"]}
-            }
+                        }
+                    },
+                    "size": k * 10,
+                    "_source": {"excludes": ["embedding"]},
+                    "_forbidden_features": [
+                        c['term']['district_features'] if isinstance(c['term']['district_features'], str)
+                        else c['term']['district_features']['value']
+                        for c in must_not_clauses
+                    ]
+                }
+            else:
+                search_body = {
+                    "query": {
+                        "bool": {
+                            "must": {
+                                "knn": {
+                                    "embedding": {
+                                        "vector": query_vector,
+                                        "k": k * 3,
+                                    }
+                                }
+                            },
+                            "filter": filters_for_knn
+                        }
+                    },
+                    "size": k,
+                    "_source": {"excludes": ["embedding"]}
+                }
 
         else:
             # CASE: Nur KNN
@@ -679,4 +773,14 @@ class QueryBuilder:
                 "_source": {"excludes": ["embedding"]}
             }
 
+        if must_not_clauses:
+            valid_ids = self._get_valid_apartment_ids(must_not_clauses)
+            if valid_ids:
+                ids_filter = {"ids": {"values": valid_ids[:10000]}}
+                filters_for_knn = location_filters + \
+                    [ids_filter] + other_filters
+                print("✅ MUST NOT applied via _id filter")
+                print(f"📊 Total filters applied: {len(filters_for_knn)}")
+        print(
+            f"🔍 FINAL SEARCH BODY: {json.dumps(search_body, indent=2)[:500]}")
         return search_body

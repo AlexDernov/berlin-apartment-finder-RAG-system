@@ -293,7 +293,7 @@ class SmartRuleApplier:
         # Apply rules for each selected category
         # ---------------------------------------------------------------------
         for category, score in selected_categories_with_scores:
-            # RULE 1: Safety context → block nightlife
+            '''# RULE 1: Safety context → block nightlife
             if category == 'safety':
                 if score >= self.SAFETY_HIGH_CONFIDENCE or has_safety_context:
                     print(f"   🚫 SMART RULE: Blocking nightlife "
@@ -312,7 +312,7 @@ class SmartRuleApplier:
                             if feature not in negative_features:
                                 negative_features.append(feature)
 
-            # RULE 2: Family-friendly context → block nightlife
+             # RULE 2: Family-friendly context → block nightlife
             elif category == 'family_friendly':
                 if score >= self.FAMILY_HIGH_CONFIDENCE or has_family_context:
                     print(f"   🚫 SMART RULE: Blocking nightlife "
@@ -357,7 +357,22 @@ class SmartRuleApplier:
                             filters['district_features_negative'].append(
                                 feature)
                             if feature not in negative_features:
-                                negative_features.append(feature)
+                                negative_features.append(feature)'''
+
+            # RULE 4: Family-friendly context → minimum 2 rooms
+            if category == 'family_friendly':
+                if score >= self.FAMILY_HIGH_CONFIDENCE or has_family_context:
+                    if 'rooms' not in filters:  # nur wenn User nicht explizit Zimmer angegeben hat
+                        filters['rooms__gte'] = 2.0
+                        print(f"   🏠 SMART RULE: Family context → minimum 2 rooms")
+
+            # RULE 5: Elderly-friendly context → maximum floor 2
+            elif category == 'elderly_friendly':
+                if score >= self.ELDERLY_HIGH_CONFIDENCE or has_elderly_context:
+                    # nur wenn User nicht explizit Etage angegeben hat
+                    if 'floor__max' not in filters and 'floor_min' not in filters:
+                        filters['floor__lte'] = 2
+                        print(f"   🏢 SMART RULE: Elderly context → max floor 2")
 
         # Summary of applied rules
         if filters.get('district_features_negative'):
@@ -997,6 +1012,8 @@ class FeatureMatcher:
 
         # Add features from selected categories
         for category, category_similarity, features in selected_categories:
+            feature_weights_config = self.feature_categories[category].get(
+                'feature_weights', {})
             if category in primary_categories:
                 # Primary categories: take ALL features
                 limit = len(features)
@@ -1007,8 +1024,17 @@ class FeatureMatcher:
                 print(f"\n📌 Secondary {category}: top-{limit} features")
 
             for feature in features[:limit]:
-                feature_scores[feature] = category_similarity
-                print(f"   + {feature} (sim: {category_similarity:.3f})")
+                # Hierarchie-Gewicht aus Config (default 1.0)
+                hierarchy_weight = feature_weights_config.get(feature, 1.0)
+
+                # Features mit Gewicht 0.0 → automatisch negativ
+                if hierarchy_weight == 0.0:
+                    continue  # Wird von _auto_block_negatives geblockt
+
+                weighted_score = category_similarity * hierarchy_weight
+                feature_scores[feature] = weighted_score
+                print(
+                    f"   + {feature} (sim: {category_similarity:.3f} × hierarchy: {hierarchy_weight} = {weighted_score:.3f})")
 
         # Add direct feature matches (boosted by 1.2x)
         for feature, feature_embedding in self.feature_to_embedding.items():
@@ -1118,13 +1144,15 @@ class FeatureMatcher:
         print(
             f"🛡️  Auto-blocking negative features from PRIMARY categories: {primary_categories}")
 
-        # Scan all features in these categories for negatives
-        for category in primary_categories:  # Only apply to high-confidence categories
-            category_features = self.feature_categories[category]['features']
+        all_relevant_categories = primary_categories.copy()
+        for cat, sim, _ in selected_categories:
+            if sim >= 0.5 and cat not in all_relevant_categories:
+                all_relevant_categories.append(cat)
 
+        for category in all_relevant_categories:
+            category_features = self.feature_categories[category]['features']
             for feature in category_features:
                 polarity = self.FEATURE_POLARITY.get(feature, "positive")
-
                 if polarity == "negative" and feature not in negative_features:
                     negative_features.append(feature)
                     print(f"   ⛔ Auto-blocked from {category}: {feature}")
