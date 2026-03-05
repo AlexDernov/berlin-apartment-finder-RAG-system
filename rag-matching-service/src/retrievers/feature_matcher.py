@@ -447,6 +447,7 @@ class FeatureMatcher:
             "nightlife", "nachtleben", "bars", "clubs", "party", "ausgehen",
             "evening", "late", "venues", "abend"
         ]
+
         self.category_keywords = {}
         for category, data in feature_categories.items():
             # Extrahiere Keywords aus descriptions
@@ -461,7 +462,8 @@ class FeatureMatcher:
             keywords = list(set([k for k in keywords if len(k) >= 3]))
             self.category_keywords[category] = list(set(keywords))
         print(
-            f"✅ Extracted keywords for {len(self.category_keywords)} categories")
+            f"✅ Extracted keywords for {len(self.category_keywords)} categories")  # evtl. hilfreich und muss nicht gelöscht werden
+
         # Thresholds for matching decisions
         # Minimum similarity to consider query feature-relevant
         self.FEATURE_RELEVANCE_THRESHOLD = 0.35
@@ -593,7 +595,8 @@ class FeatureMatcher:
                 - Dictionary mapping features to their contextual weights
                 - List of negative features to exclude
         """
-        feature_weights: Dict[str, float] = {}
+
+        '''feature_weights: Dict[str, float] = {}
         negative_features: List[str] = []
         # ---------------------------------------------------------------------
         # EARLY EXIT CONDITIONS
@@ -606,7 +609,19 @@ class FeatureMatcher:
         if not is_relevant:
             print("⚠️ Query not feature-relevant")
             return filters, feature_weights, negative_features
+        '''                                                               # <= die neue version,
+        # =>die alte verson:
+        # ---------------------------------------------------------------------
+        # EARLY EXIT CONDITIONS
+        # ---------------------------------------------------------------------
+        if not self.feature_to_embedding:
+            print("⚠️ No feature embeddings available")
+            return filters, {}, []
 
+        is_relevant, _ = self.is_feature_relevant_query(query)
+        if not is_relevant:
+            print("⚠️ Query not feature-relevant")
+            return filters, {}, []                                            # <= die alte
         # ---------------------------------------------------------------------
         # INTENT DETECTION
         # ---------------------------------------------------------------------
@@ -628,7 +643,7 @@ class FeatureMatcher:
         # =========================================================================
         phrases = self._extract_meaningful_phrases(query_lower)
         if not phrases:
-            return filters, feature_weights, negative_features
+            return filters, {}, []  # feature_weights, negative_features
 
         # =========================================================================
         # STEP 2: PHRASE-LEVEL CATEGORY RANKING
@@ -658,7 +673,7 @@ class FeatureMatcher:
 
         if not selected_categories:
             print(f"✓ No categories above threshold {category_threshold:.3f}")
-            return filters, feature_weights, negative_features
+            return filters, {}, []  # feature_weights, negative_features
 
         # =========================================================================
         # STEP 5: EXTRACT FEATURES FROM SELECTED CATEGORIES
@@ -671,7 +686,7 @@ class FeatureMatcher:
 
         if not feature_scores:
             print("✓ No features extracted from selected categories")
-            return filters, feature_weights, negative_features
+            return filters, {}, []  # = >. neue version feature_weights, negative_features
 
         # =========================================================================
         # STEP 6: CLASSIFY FEATURES AS POSITIVE OR NEGATIVE
@@ -733,7 +748,7 @@ class FeatureMatcher:
         # STEP 10: POPULATE FILTERS FOR ELASTICSEARCH
         # =========================================================================
         self._populate_filters(
-            filters, all_positive_features, negative_features, query_lower)
+            filters, all_positive_features, negative_features)
 
         # Build feature weights dictionary
         feature_weights = {}
@@ -954,7 +969,6 @@ class FeatureMatcher:
         self,
         selected_categories: List[Tuple],
         query_emb: np.ndarray,
-        query_lower: str,
         max_features_per_category: int = 3  # ← Изменено с None на 3
     ) -> Dict[str, float]:
         """
@@ -1075,7 +1089,7 @@ class FeatureMatcher:
 
     def _auto_block_negatives(
         self,
-        selected_categories: List[Tuple],
+        selected_categories: List[Tuple[str, float, List[str]]],
         negative_features: List[str],
         primary_categories: List[str],
     ) -> List[str]:
@@ -1168,8 +1182,7 @@ class FeatureMatcher:
         self,
         filters: Dict[str, Any],
         all_positive_features: List,
-        negative_features: List[str],
-        query_lower: str = ""
+        negative_features: List[str]
     ) -> None:
         """
         Populate the filters dictionary with extracted features for Elasticsearch.

@@ -544,7 +544,8 @@ class QueryBuilder:
                 }
             }
 
-            filters_for_knn.insert(0, ids_filter)
+            filters_for_knn = location_filters + [ids_filter] + other_filters
+            # neue verion => filters_for_knn.insert(0, ids_filter)
 
             print("✅ MUST NOT applied via ID filter")
             print(f"📊 Total filters applied: {len(filters_for_knn)}")
