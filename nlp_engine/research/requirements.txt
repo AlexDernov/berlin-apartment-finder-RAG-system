@@ -1,8 +1,0 @@
-streamlit
-gspread
-oauth2client
-
-sentence-transformers
-transformers
-datasets
-accelerate
